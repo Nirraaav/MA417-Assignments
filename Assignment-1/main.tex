@@ -1,0 +1,609 @@
+\documentclass{article}
+
+\newcommand{\myname}{Nirav Rajendra Bhattad}
+\newcommand{\myrollnumber}{23B3307}
+\newcommand{\topicname}{MA417: Assignment 1}
+
+\title{MA417: Assignment 1}
+\author{Nirav Rajendra Bhattad (23B3307)}
+\date{\today}
+
+\usepackage{nirav-cs409}
+
+\begin{document}
+
+\renewcommand{\theequation}{\arabic{equation}} % Reset equation numbering
+\setcounter{equation}{0} % Start equation numbering from 1
+
+\thispagestyle{empty}
+
+\maketitle
+% \tableofcontents
+
+\begin{question*}[1]
+	Let \( y: [a,b] \to \mathbb{R} \) be a continuous function which satisfies the following relation
+	\[
+	\frac{1}{2} y^2(t) \leq \frac{1}{2} y_0^2 + \int_a^t \Psi(s)y(s)\, \mathrm{d}s, \quad \forall t \in [a,b]
+	\]
+	Where \( a, b, y_0 \in \mathbb{R} \) and \( \Psi \) is a nonnegative continuous function on \( [a,b] \). Show that
+	\[
+	|y(t)| \leq |y_0| + \int_a^t \Psi(s)\, \mathrm{d}s.
+	\]
+\end{question*}
+
+% \begin{proof}
+% 	We are given
+% 	\[
+% 	\frac{1}{2}y^2(t) \le \frac{1}{2}y_0^2 + \int_a^t \Psi(s)y(s) \, ds \implies y^2(t) \le y_0^2 + 2\int_a^t \Psi(s)y(s) \, ds
+% 	\]
+% 	Since $y^2(t) = |y(t)|^2$ and $y_0^2 = |y_0|^2$, we have
+% 	\[
+% 	|y(t)|^2 \le |y_0|^2 + 2\int_a^t \Psi(s)y(s) \, ds
+% 	\]
+% 	We know that for any real number, $y(s) \le |y(s)|$. Since $\Psi(s)$ is a non-negative function ($\Psi(s) \ge 0$), it follows that $\Psi(s)y(s) \le \Psi(s)|y(s)|$. Integrating this from $a$ to $t$ preserves the inequality
+% 	\[
+% 	\int_a^t \Psi(s)y(s) \, ds \le \int_a^t \Psi(s)|y(s)| \, ds
+% 	\]
+% 	Substituting this back into our main inequality yields
+% 	\begin{equation} \label{eq:1}
+% 	|y(t)|^2 \le |y_0|^2 + 2\int_a^t \Psi(s)|y(s)| \, ds
+% 	\end{equation}
+
+% 	Let's define a new function, $f(t)$, for the right-hand side of inequality (\ref{eq:1})
+% 	\[
+% 	f(t) = |y_0|^2 + 2\int_a^t \Psi(s)|y(s)| \, ds \implies	|y(t)|^2 \le f(t) \implies |y(t)| \le \sqrt{f(t)}
+% 	\]
+% 	Note that $f(t)$ is non-negative since $|y_0|^2 \ge 0$ and the integrand $\Psi(s)|y(s)|$ is non-negative. Since $|y|$ (since $y$ is continuous) and $\Psi$ are continuous functions, we can differentiate $f(t)$ with respect to $t$ using the Fundamental Theorem of Calculus
+% 	\[
+% 	f'(t) = \frac{d}{dt} \left( |y_0|^2 + 2\int_a^t \Psi(s)|y(s)| \, ds \right) = 2\Psi(t)|y(t)|
+% 	\]
+% 	Now, we use the fact that $|y(t)| \le \sqrt{f(t)}$ to get $f'(t) \le 2\Psi(t)\sqrt{f(t)}$. Assuming $f(t) > 0$, we can rearrange this inequality
+% 	\[
+% 	\frac{f'(t)}{2\sqrt{f(t)}} \le \Psi(t)
+% 	\]
+% 	The left side is the derivative of $\sqrt{f(t)}$ with respect to $t$. So, we have
+% 	\[
+% 	\frac{d}{dt}\left(\sqrt{f(t)}\right) \le \Psi(t)
+% 	\]
+% 	Integrating both sides from $a$ to $t$
+% 	\[
+% 	\int_a^t \frac{d}{ds}\left(\sqrt{f(s)}\right) \, ds \le \int_a^t \Psi(s) \, ds \implies \sqrt{f(t)} - \sqrt{f(a)} \le \int_a^t \Psi(s) \, ds
+% 	\]
+% 	Note that
+% 	\[
+% 	f(a) = |y_0|^2 + 2\int_a^a \Psi(s)|y(s)| \, ds = |y_0|^2
+% 	\]
+% 	Therefore, $\sqrt{f(a)} = \sqrt{|y_0|^2} = |y_0|$. Substituting this back, we get
+% 	\[
+% 	\sqrt{f(t)} - |y_0| \le \int_a^t \Psi(s) \, ds \implies \sqrt{f(t)} \le |y_0| + \int_a^t \Psi(s) \, ds
+% 	\]
+% 	Finally, we recall that $|y(t)| \le \sqrt{f(t)}$. Combining this with our last result gives that
+% 	\[
+% 	|y(t)| \le |y_0| + \int_a^t \Psi(s) \, ds
+% 	\]
+% \end{proof}
+
+\begin{proof}
+	We are given
+	\[
+	\frac{1}{2}y^2(t) \le \frac{1}{2}y_0^2 + \int_a^t \Psi(s)y(s) \, ds \implies y^2(t) \le y_0^2 + 2\int_a^t \Psi(s)y(s) \, ds
+	\]
+	Since $y^2(t) = |y(t)|^2$ and $y_0^2 = |y_0|^2$, we have
+	\[
+	|y(t)|^2 \le |y_0|^2 + 2\int_a^t \Psi(s)y(s) \, ds
+	\]
+	We know that for any real number, $y(s) \le |y(s)|$. Since $\Psi(s)$ is a non-negative function ($\Psi(s) \ge 0$), it follows that $\Psi(s)y(s) \le \Psi(s)|y(s)|$. Integrating this from $a$ to $t$ preserves the inequality
+	\[
+	\int_a^t \Psi(s)y(s) \, ds \le \int_a^t \Psi(s)|y(s)| \, ds
+	\]
+	Substituting this back into our main inequality yields
+	\begin{equation} \label{eq:1}
+	|y(t)|^2 \le |y_0|^2 + 2\int_a^t \Psi(s)|y(s)| \, ds
+	\end{equation}
+
+	\subsubsection*{Case 1: $y_0 \neq 0$}
+	Let's define a new function, $f(t)$, for the right-hand side of inequality (\ref{eq:1})
+	\[
+	f(t) = |y_0|^2 + 2\int_a^t \Psi(s)|y(s)| \, ds \implies	|y(t)|^2 \le f(t) \implies |y(t)| \le \sqrt{f(t)}
+	\]
+
+	Since $y_0 \neq 0$, we have $|y_0|^2 > 0$. The integral term is non-negative 1because $\Psi(s) \ge 0$ and $|y(s)| \ge 0$. Therefore, $f(t) \ge |y_0|^2 > 0$ for all $t \in [a, b]$. So we can safely divide by $\sqrt{f(t)}$. Differentiating $f(t)$ using the Fundamental Theorem of Calculus gives:
+	\[
+	f'(t) = 2\Psi(t)|y(t)|
+	\]
+	Substituting $|y(t)| \le \sqrt{f(t)}$, we get the differential inequality:
+	\[
+	f'(t) \le 2\Psi(t)\sqrt{f(t)} \implies \frac{f'(t)}{2\sqrt{f(t)}} \le \Psi(t)
+	\]
+	Recognizing the left side as the derivative of $\sqrt{f(t)}$, we have:
+	\[
+	\frac{d}{dt}\left(\sqrt{f(t)}\right) \le \Psi(t)
+	\]
+	Integrating both sides from $a$ to $t$:
+	\[
+	\int_a^t \frac{d}{ds}\left(\sqrt{f(s)}\right) \, ds \le \int_a^t \Psi(s) \, ds \implies \sqrt{f(t)} - \sqrt{f(a)} \le \int_a^t \Psi(s) \, ds
+	\]
+	We find $f(a) = |y_0|^2 + \displaystyle\int_a^a \Psi(s)|y(s)| \, ds = |y_0|^2$, so $\sqrt{f(a)} = |y_0|$. Substituting this in:
+	\[
+	\sqrt{f(t)} \le |y_0| + \int_a^t \Psi(s) \, ds
+	\]
+	Since $|y(t)| \le \sqrt{f(t)}$, we arrive at the final result for this case:
+	\[
+	|y(t)| \le |y_0| + \int_a^t \Psi(s) \, ds
+	\]
+
+	\subsubsection*{Case 2: $y_0 = 0$}
+	$\forall \; \varepsilon > 0$, we have 
+	\[
+		\dfrac{1}{2} y^2(t) \leq \varepsilon + \int_a^t \Psi(s)y(s) \, ds
+	\]
+	Using the result from Case 1, we get 
+	\[
+		|y(t)| \leq \sqrt{2 \varepsilon} + \int_a^t \Psi(s) \, ds
+	\]
+	Now as we let $\varepsilon \to 0$, we have
+	\[
+		|y(t)| \leq \int_a^t \Psi(s) \, ds
+	\]
+
+	Thus, in both cases, we have shown the desired inequality.
+\end{proof}
+
+\begin{question*}[2]
+	Suppose $x(t), \Phi(t)$ are continuous functions that satisfy
+	\[
+	x(t) \leq x(\tau) + \int_{\tau}^t \Phi(s) x(s) \, ds
+	\]
+	for all $t, \tau \in (a,b)$. Show that for any fixed $t_0 \in (a,b)$,
+	\[
+	x(t) = x(t_0) e^{\displaystyle\int_{t_0}^t \Phi(s) \, ds}.
+	\]
+\end{question*}
+
+\begin{proof}
+	Since the inequality in the problem statement holds for all $t, \tau \in (a, b)$, replacing every $t$ with $\tau$ and every $\tau$ with $t$, we get
+	\[
+	x(\tau) \le x(t) + \int_{t}^{\tau} \Phi(s)x(s) \, ds \implies x(\tau) - \int_{t}^{\tau} \Phi(s)x(s) \, ds \le x(t)
+	\]
+	Flipping the limits of integration on the integral term, we get
+	\begin{equation} \label{eq:2}
+	x(\tau) + \int_{\tau}^{t} \Phi(s)x(s) \, ds \le x(t)
+	\end{equation}
+	Comparing the inequality in the problem statement and (\ref{eq:2}), we see that the expression $x(\tau) + \displaystyle \int_{\tau}^{t} \Phi(s)x(s) \, ds$ must be both greater than or equal to $x(t)$ and less than or equal to $x(t)$. The only way for this to be true is if they are equal
+	\[
+	x(t) = x(\tau) + \int_{\tau}^{t} \Phi(s)x(s) \, ds
+	\]
+
+	Now lets fix $\tau$ to be the specific constant $t_0 \in (a, b)$ as per the problem statement. So we get that
+	\[
+	x(t) = x(t_0) + \int_{t_0}^{t} \Phi(s)x(s) \, ds
+	\]
+	We differentiate this equation on both sides with respect to $t$, using the Fundamental Theorem of Calculus, to get
+	\[
+	\frac{d}{dt}x(t) = \frac{d}{dt} \left( x(t_0) + \int_{t_0}^{t} \Phi(s)x(s) \, ds \right) \implies x'(t) = 0 + \Phi(t)x(t) \implies \frac{x'(t)}{x(t)} = \Phi(t) \; \; (\text{Assuming } x(t) \neq 0)
+	\]
+	Now, we integrate both sides from $t_0$ to $t$:
+	\[
+	\int_{t_0}^{t} \frac{x'(s)}{x(s)} \, ds = \int_{t_0}^{t} \Phi(s) \, ds
+	\]
+	The left-hand side integrates to $\ln|x(s)|$
+	\[
+	\left[\ln\left|x(s)\right|\right]_{t_0}^{t} = \int_{t_0}^{t} \Phi(s) \, ds
+	\]
+	\[
+	\ln|x(t)| - \ln|x(t_0)| = \int_{t_0}^{t} \Phi(s) \, ds \implies \ln\left(\frac{|x(t)|}{|x(t_0)|}\right) = \int_{t_0}^{t} \Phi(s) \, ds
+	\]
+	Exponentiating both sides gives
+	\[
+	\dfrac{|x(t)|}{|x(t_0)|} = e^{\left(\displaystyle\int_{t_0}^{t} \Phi(s) \, ds\right)} \implies |x(t)| = |x(t_0)| e^{\left(\displaystyle\int_{t_0}^{t} \Phi(s) \, ds\right)}
+	\]
+	Since $x(t)$ is continuous and the exponential term is always positive, $x(t)$ can only change sign if it passes through zero. This would imply $x(t_0)=0$, in which case $x(t)=0$ for all $t$. If $x(t_0) \ne 0$, then $x(t)$ must have the same sign as $x(t_0)$ for all $t$. Therefore, we can remove the absolute value signs on both sides of the equation to get
+	\[
+		x(t) = x(t_0)e^{\left(\displaystyle\int_{t_0}^{t} \Phi(s) \, ds\right)}
+	\]
+	Now while integrating we assumed that $x(t) \neq 0$. However, if $x(t) = 0$ for some $t$, then we can argue that the solution we have satisfies the given ODE, and so by the uniqueness of solutions to ODEs, it must be the only solution. Thus, we can conclude that the solution is indeed of the form
+	\[
+		x(t) = x(t_0)e^{\left(\displaystyle\int_{t_0}^{t} \Phi(s) \, ds\right)}
+	\]
+\end{proof}
+
+\begin{question*}[4]
+	 If the Wronskian $W$ of the functions $f$ and $g$ satisfies, 
+	\[
+	W(f,g)(t) = 3e^{4t},
+	\]
+	and
+	\[
+	f(t) = e^{2t}
+	\]
+	for all $t \in \mathbb{R}$, find $g(t)$.
+\end{question*}
+
+\begin{proof}
+	The Wronskian of two differentiable functions $f(t)$ and $g(t)$ is defined by the determinant:
+	\[
+	W(f, g)(t) = \begin{vmatrix} f(t) & g(t) \\ f'(t) & g'(t) \end{vmatrix} = f(t)g'(t) - f'(t)g(t)
+	\]
+	First, we need to find the derivative of $f(t)$:
+	\[
+	f'(t) = \frac{d}{dt}(e^{2t}) = 2e^{2t}
+	\]
+	Now, we substitute $f(t)$, $f'(t)$, and the given Wronskian into the definition:
+	\[
+	(e^{2t})g'(t) - (2e^{2t})g(t) = 3e^{4t}
+	\]
+	The equation above is a first-order linear ordinary differential equation for the unknown function $g(t)$. We can solve it by arranging it into a perfect differential. To do this, we multiply the entire equation by $e^{-4t}$:
+	\[
+	e^{-4t}\left((e^{2t})g'(t) - (2e^{2t})g(t)\right) = e^{-4t}(3e^{4t})
+	\]
+	\[
+	e^{-2t}g'(t) - 2e^{-2t}g(t) = 3
+	\]
+	\[
+	\frac{d}{dt} \left( g(t)e^{-2t} \right) = 3
+	\]
+	To find $g(t)$, we integrate both sides with respect to $t$:
+	\[
+	\int \frac{d}{dt} \left( g(t)e^{-2t} \right) dt = \int 3 \, dt
+	\]
+	\[
+	g(t)e^{-2t} = 3t + C
+	\]
+	where $C$ is the constant of integration. Now, we isolate $g(t)$ by multiplying both sides by $e^{2t}$:
+	\[
+	g(t) = (3t + C)e^{2t}
+	\]
+	This is the general solution for the function $g(t)$. Any function of this form, for any constant $C \in \mathbb{R}$, will satisfy the given conditions.
+\end{proof}
+
+\begin{question*}[7]
+	Find a necessary and sufficient condition on the constants $a, b \in \mathbb{R}$ such that the ODE
+	\[
+	u''(t) + a u'(t) + b u(t) = 0, \quad t \in \mathbb{R}
+	\]
+	admits a bounded, nontrivial (i.e. $u(t) \neq 0$ for some $t \in \mathbb{R}$) solution.
+\end{question*}
+
+% \begin{proof}
+% 	The given equation is a second-order linear homogeneous ODE with constant coefficients. We can analyze it by defining a linear differential operator $L = \frac{d^2}{dt^2} + a\frac{d}{dt} + b$. The ODE is then $L(u) = 0$. \\
+
+% 	The solutions are determined by the roots of the characteristic equation $r^2 + ar + b = 0$. Let the roots be $r_1, r_2$. The operator $L$ can be factored as $L = \left(\frac{d}{dt} - r_1\right)\left(\frac{d}{dt} - r_2\right)$.	Let the roots be $r_{1,2}=\frac{-a\pm\sqrt{a^2-4b}}{2}$. The general solution is determined by the nature of these roots: \\
+
+% 	\noindent\textbf{(1) Distinct real roots.} If $a^2>4b$, then
+% 	\[
+% 	u(t)=C_1 e^{r_1 t}+C_2 e^{r_2 t}.
+% 	\]
+% 	If either $r_1\neq 0$ or $r_2\neq 0$, the corresponding exponential grows either as $t\to+\infty$ or as $t\to-\infty$. Any nontrivial linear combination is therefore unbounded on $\mathbb{R}$. Hence no nontrivial bounded solution exists in this case. \\
+
+% 	\noindent\textbf{(2) Repeated real root.} If $a^2=4b$, then $r_1=r_2=r=-\tfrac a2$ and
+% 	\[
+% 	u(t)=(C_1+C_2 t)e^{rt}.
+% 	\]
+% 	If $r\neq 0$ (equivalently $a\neq 0$), then $e^{rt}$ blows up in one time direction, so any nontrivial solution is unbounded. If $r=0$ (i.e.\ $a=0$ and $b=0$), then
+% 	\[
+% 	u(t)=C_1+C_2 t,
+% 	\]
+% 	which is bounded on $\mathbb{R}$ iff $C_2=0$, yielding nontrivial bounded \emph{constant} solutions. \\
+
+% 	\noindent\textbf{(3) Complex conjugate roots.} If $a^2<4b$, then $r_{1,2}=\lambda\pm i\mu$ with $\lambda=-\tfrac a2$ and $\mu=\tfrac{\sqrt{4b-a^2}}{2}$. The general solution is
+% 	\[
+% 	u(t)=e^{\lambda t}\big(C_1\cos(\mu t)+C_2\sin(\mu t)\big).
+% 	\]
+% 	This is bounded on all of $\mathbb{R}$ if and only if $\lambda=0$, i.e.\ $a=0$. In that case we must also have $\mu\neq 0$ so that the solution is non-trivial, which is equivalent to $b>0$, and then all solutions are purely oscillatory and bounded.
+
+% 	Combining the three cases, a nontrivial bounded solution on $\mathbb{R}$ exists precisely when
+% 	\[
+% 	\boxed{\,a=0 \text{ and } b\ge 0\,}.
+% 	\]
+% 	Indeed:
+% 	\begin{itemize}
+% 	\item If $a=0$ and $b>0$, the solutions are $u(t)=C_1\cos(\sqrt{b}\,t)+C_2\sin(\sqrt{b}\,t)$, all bounded, and non-trivial whenever either of $C_1$ or $C_2$ is non-zero.
+% 	\item If $a=0$ and $b=0$, the solutions are $u(t)=C_1+C_2 t$, and choosing $C_2=0$, $C_1\neq 0$ gives a nontrivial bounded solution.
+% 	\item If $a\neq 0$ or $b<0$, every nontrivial solution grows in at least one time direction and is thus unbounded on $\mathbb{R}$.
+% 	\end{itemize}
+% 	This proves the necessary and sufficient condition.
+% \end{proof}
+
+\begin{proof}
+	The given equation is a second-order linear homogeneous ODE with constant coefficients. We define a linear differential operator $L = \frac{d^2}{dt^2} + a\frac{d}{dt} + b$. The ODE is then $L(u) = 0$. The solutions can be found out using the roots of the characteristic equation. $r^2 + ar + b = 0$. Let the roots be $r_1, r_2$. The operator $L$ can be factored as $L = \left(\frac{d}{dt} - r_1\right)\left(\frac{d}{dt} - r_2\right)$. We do an analysis of the solutions based on the discriminant, $\Delta = a^2 - 4b$.
+
+	\subsubsection*{Case 1: $\Delta < 0$ (Complex Conjugate Roots)}
+
+	The roots are $r_{1, 2} = -\tfrac{a}{2} \pm i \tfrac{\sqrt{4b - a^2}}{2}$ and the general solution is
+	\[
+	u(t) = e^{-a t/2}\,(c_1\cos(\beta t) + c_2\sin(\beta t)).
+	\]
+	The term in the bracker is bounded (since it is sinusoidal), so for boundedness we require $e^{-a t/2}$ not to grow, i.e.\ $a=0$. Then as $\Delta < 0$, we have b$b>0$ which ensures purely imaginary roots, yielding bounded solutions.
+
+	\subsubsection*{Case 2: $\Delta = 0$ (Repeated Real Root)}
+
+	The solution is
+	\[
+	u(t) = (c_1 + c_2 t)e^{-a t/2}.
+	\]
+	If $a \neq 0$, solutions grow unboundedly (unless $c_1 = c_2 = 0$ giving us a trivial solution; If $a = 0$, then as $\Delta = 0$, we have $b = 0$ and $u(t) = c_1 + c_2 t$, which is bounded only for $c_2=0$, giving constant solutions.
+
+
+	\subsubsection*{Case 3: $\Delta > 0$ (Distinct Real Roots)}
+
+	The solution is
+	\[
+	u(t) = c_1 e^{r_1 t} + c_2 e^{r_2 t}, \quad r_{1,2} \in \mathbb{R}.
+	\]
+	If both $r_1$ and $r_2$ are non-zero, then the function is definitiely unbounded as it blows up at either $+\infty$ or $-\infty$. If one root is zero then we see that this occurs exactly when $b=0$, giving roots $0$ and $-a$. Then
+	\[
+	u(t) = c_1 + c_2 e^{-a t},
+	\]
+	which is bounded if $c_2=0$, i.e.\ constant solutions. Both roots cannot be $0$ as we are considering the case of distinct roots. \\
+
+	The above $3$ cases cover all possible scenarios for the roots of the characteristic equation, as we know that the coefficients $a$ and $b$ are in $\R$, so the roots can only be complex conjugate, or real and distinct, or real and repeated. Hence we see that non-trivial bounded solutions exist in three scenarios: \((a = 0,\; b > 0) \; \text{or} \; (a = 0,\; b = 0) \; \text{or} \; (b = 0). \) Thus, the necessary and sufficient condition is 
+	\[
+	\boxed{\, (a=0,\; b \geq 0) \;\; \text{or} \;\; (b=0). \,}
+	\]
+\end{proof}
+
+% \begin{proof}
+% 	The given equation is a second-order linear homogeneous ODE with constant coefficients. The nature of its solutions is determined by the roots of its characteristic equation:
+% 	\[
+% 	r^2 + ar + b = 0
+% 	\]
+% 	The roots, $r_1$ and $r_2$, are given by the quadratic formula:
+% 	\[
+% 	r = \frac{-a \pm \sqrt{a^2 - 4b}}{2}
+% 	\]
+% 	A solution $u(t)$ is \textbf{bounded} if there exists a constant $M > 0$ such that $|u(t)| \le M$ for all $t \in \mathbb{R}$. A solution is \textbf{nontrivial} if it is not identically zero. We need to find the conditions on $a$ and $b$ for which at least one such solution exists.
+
+% 	We will analyze the solutions based on the discriminant of the characteristic equation, $\Delta = a^2 - 4b$.
+
+% 	\subsection*{Case 1: $\Delta < 0$ (Complex Conjugate Roots)}
+
+% 	If $a^2 - 4b < 0$ (i.e., $b > a^2/4$), the roots are a complex conjugate pair:
+% 	\[
+% 	r = \frac{-a \pm i\sqrt{4b - a^2}}{2} = \alpha \pm i\beta
+% 	\]
+% 	where $\alpha = -a/2$ is the real part and $\beta = \frac{\sqrt{4b - a^2}}{2}$ is the imaginary part ($\beta > 0$).
+
+% 	The general solution to the ODE is:
+% 	\[
+% 	u(t) = e^{\alpha t} (c_1 \cos(\beta t) + c_2 \sin(\beta t))
+% 	\]
+% 	where $c_1$ and $c_2$ are arbitrary constants. This can be rewritten in amplitude-phase form as $u(t) = A e^{\alpha t} \cos(\beta t - \phi)$, where $A = \sqrt{c_1^2 + c_2^2}$.
+
+% 	For a nontrivial solution, we must have $A \neq 0$ (i.e., $c_1$ and $c_2$ are not both zero). The term $A \cos(\beta t - \phi)$ is oscillatory and bounded between $-A$ and $A$. Therefore, the boundedness of the entire solution $u(t)$ for all $t \in \mathbb{R}$ depends entirely on the exponential term $e^{\alpha t} = e^{-a/2 \cdot t}$.
+
+% 	\begin{itemize}
+% 	    \item If $\alpha > 0$ (i.e., $a < 0$), then $e^{\alpha t} \to \infty$ as $t \to \infty$. The solution is unbounded.
+% 	    \item If $\alpha < 0$ (i.e., $a > 0$), then $e^{\alpha t} \to \infty$ as $t \to -\infty$. The solution is unbounded.
+% 	    \item If $\alpha = 0$ (i.e., $a = 0$), then $e^{\alpha t} = 1$ for all $t$. The solution becomes $u(t) = A \cos(\beta t - \phi)$, which is bounded for all $t$.
+% 	\end{itemize}
+
+% 	Thus, a bounded, nontrivial solution exists in this case if and only if $\alpha = 0$, which means $\boldsymbol{a=0}$. The condition for this case, $\Delta < 0$, then becomes $0^2 - 4b < 0$, which simplifies to $\boldsymbol{b > 0}$.
+% 	So, the condition from this case is $\boldsymbol{a=0 \text{ and } b>0}$.
+
+% 	\subsection*{Case 2: $\Delta = 0$ (Repeated Real Root)}
+
+% 	If $a^2 - 4b = 0$ (i.e., $b = a^2/4$), there is one repeated real root $r = -a/2$. The general solution is:
+% 	\[
+% 	u(t) = (c_1 + c_2 t) e^{-a/2 \cdot t}
+% 	\]
+% 	For a nontrivial solution, $c_1$ and $c_2$ cannot both be zero.
+
+% 	\begin{itemize}
+% 	    \item If $a \neq 0$, then the exponent $-a/2$ is non-zero. The exponential term $e^{-a/2 \cdot t}$ will be unbounded as either $t \to \infty$ or $t \to -\infty$. The linear term $(c_1 + c_2 t)$ is also unbounded (if $c_2 \neq 0$). The product is unbounded. To get a bounded solution, we would need $c_1=c_2=0$, which is the trivial solution. Therefore, no nontrivial bounded solution exists if $a \neq 0$.
+% 	    \item If $\boldsymbol{a=0}$, the condition $b = a^2/4$ implies that $\boldsymbol{b=0}$. The repeated root is $r=0$. The general solution simplifies to:
+% 	    \[
+% 	    u(t) = c_1 + c_2 t
+% 	    \]
+% 	    This solution is unbounded as $t \to \pm\infty$ if $c_2 \neq 0$. However, we are free to choose the constants. We can choose $\boldsymbol{c_2 = 0}$ and $\boldsymbol{c_1 \neq 0}$. This gives the solution $u(t) = c_1$, which is a non-zero constant. This solution is both bounded and nontrivial.
+% 	\end{itemize}
+
+% 	Thus, the condition from this case is $\boldsymbol{a=0 \text{ and } b=0}$.
+
+% 	\subsection*{Case 3: $\Delta > 0$ (Distinct Real Roots)}
+
+% 	If $a^2 - 4b > 0$, there are two distinct real roots, $r_1$ and $r_2$. The general solution is:
+% 	\[
+% 	u(t) = c_1 e^{r_1 t} + c_2 e^{r_2 t}
+% 	\]
+% 	\begin{itemize}
+% 	    \item If both roots $r_1, r_2$ are non-zero: The term $e^{rt}$ is unbounded for $t \in \mathbb{R}$ if $r \neq 0$. To obtain a bounded solution, we would need to set the coefficients of any terms with non-zero exponents to zero. This would require $c_1=0$ and $c_2=0$, leading to the trivial solution.
+% 	    \item Therefore, for a nontrivial bounded solution to exist, at least one of the roots must be zero.
+% 	\end{itemize}
+
+% 	A root of the characteristic equation $r^2 + ar + b = 0$ is zero if and only if the constant term is zero. Thus, we must have $\boldsymbol{b=0}$.
+
+% 	If $b=0$, the characteristic equation becomes $r^2 + ar = 0 \implies r(r+a) = 0$. The roots are $r_1 = 0$ and $r_2 = -a$. The condition for this case, $\Delta > 0$, becomes $a^2 - 4(0) > 0 \implies a^2 > 0$, which means $\boldsymbol{a \neq 0}$.
+
+% 	The general solution for $b=0, a \neq 0$ is:
+% 	\[
+% 	u(t) = c_1 e^{0 \cdot t} + c_2 e^{-at} = c_1 + c_2 e^{-at}
+% 	\]
+% 	Since $a \neq 0$, the term $e^{-at}$ is unbounded on $\mathbb{R}$. However, we can choose $\boldsymbol{c_2=0}$ and $\boldsymbol{c_1 \neq 0}$. This yields the solution $u(t) = c_1$, which is a bounded and nontrivial constant function.
+
+% 	Thus, the condition from this case is $\boldsymbol{b=0 \text{ and } a \neq 0}$.
+
+% 	\section*{Synthesis and Final Condition}
+
+% 	We now collect the conditions derived from the three cases under which a bounded, nontrivial solution exists:
+% 	\begin{enumerate}
+% 	    \item From Case 1: $a=0$ and $b>0$.
+% 	    \item From Case 2: $a=0$ and $b=0$.
+% 	    \item From Case 3: $b=0$ and $a \neq 0$.
+% 	\end{enumerate}
+
+% 	Let's combine these conditions.
+% 	\begin{itemize}
+% 	    \item Conditions (1) and (2) can be combined into a single statement: $\boldsymbol{a=0 \text{ and } b \ge 0}$.
+% 	    \item Condition (3) is $\boldsymbol{b=0 \text{ and } a \neq 0}$. We note that the point $(a=0, b=0)$ is already included in our first combined statement. So we can simply state the condition as $\boldsymbol{b=0}$ for any $a \in \mathbb{R}$.
+% 	\end{itemize}
+
+% 	The final necessary and sufficient condition is the union of these two sets of possibilities. A bounded, nontrivial solution exists if and only if:
+% 	\[
+% 	(a=0 \text{ and } b \ge 0) \quad \text{OR} \quad (b=0)
+% 	\]
+% 	Geometrically, this corresponds to the non-negative $b$-axis and the entire $a$-axis in the $ab$-plane.
+% \end{proof}
+
+% \clearpage
+
+\begin{question*}[8]
+	Define for $t \in \mathbb{R}$,
+	\[
+	u_{i,j}(t) = t^j e^{\lambda_i t}, \quad 1 \leq i \leq m, \quad 0 \leq j \leq m_i,
+	\]
+	\[
+	v_{k,l}(t) = t^l e^{x_k t} \sin(y_k t), \quad 1 \leq k \leq n, \quad 0 \leq l \leq n_k,
+	\]
+	\[
+	w_{k,l}(t) = t^l e^{x_k t} \cos(y_k t), \quad 1 \leq k \leq n, \quad 0 \leq l \leq n_k.
+	\]
+	where $m, n, m_i, n_k$ are non-negative integers and $\lambda_i, i=1,\ldots,m; \, x_k, y_k, k=1,\ldots,n$ are given real numbers. Show that the functions $\{ u_{i,j}, v_{k,l}, w_{k,l} \}$ where $i,j,k,l$ vary as above are linearly independent. \\
+
+	(I felt that the question had a typo while defining the function $w_{k,l}$, so I have assumed it to be $w_{k,l}(t) = t^l e^{x_k t} \cos(y_k t)$, which is consistent with the context of the question. Even if my assumption is incorrect, it is just a different indexation of the same function, so the proof will still hold. One can revert back to the original question by just replacing $w_{k, l}$ by $w_{l, k}$ everywhere)
+\end{question*}
+
+\begin{proof}
+	We define the functions $z^{+}_{k,l}(t) = t^l e^{(x_k + i y_k)t}$ and $z^{-}_{k,l}(t) = t^l e^{(x_k - i y_k)t}$, which are complex-valued functions. The functions $u_{i,j}, z^{+}_{k,l}, z^{-}_{k,l}$ are all solutions of a linear ODE with constant coefficients. Let $D=\tfrac{d}{dt}$ and define the differential operator
+	\[
+	L(D)\;=\;\prod_{i=1}^{m}(D-\lambda_i)^{m_i+1}\;\prod_{k=1}^{n}\big(D-(x_k+i y_k)\big)^{n_k+1}\big(D-(x_k-i y_k)\big)^{n_k+1}.
+	\]
+	For any complex number $r$ and integer $p\ge1$, we have seen in class that the linear operator $(D-r)^p$ has the following property:
+	\[
+	(D-r)^p\big(t^{j}e^{rt}\big)=0\quad\text{for }j=0,1,\dots,p-1,
+	\]
+	hence $t^{j}e^{rt}$ is a solution of $(D-r)^p y=0$. This is because the operator $(D-r)^p$ annihilates all polynomials of degree less than $p$ multiplied by the exponential $e^{rt}$. 
+	Therefore, each of the functions
+	\[
+	u_{i,j}(t)=t^j e^{\lambda_i t}\quad (0\le j\le m_i),\qquad
+	z^{\pm}_{k,l}(t)=t^l e^{(x_k\pm i y_k)t}\quad (0\le l\le n_k)
+	\]
+	is annihilated by $L(D)$, i.e.\ $L(D)u_{i,j}=0$ and $L(D)z^{\pm}_{k,l}=0$.Now let
+	\[
+	N \;=\; \sum_{i=1}^{m}(m_i+1) \;+\; 2\sum_{k=1}^{n}(n_k+1).
+	\]
+	The operator $L(D)$ has order $N$, so its solution space $\mathcal{S}$ has dimension $N$. The $N$ functions
+	\[
+	\big\{\,u_{i,j}\,:\,1\le i\le m,\;0\le j\le m_i\,\big\}\;\cup\;
+	\big\{\,z^{+}_{k,l},z^{-}_{k,l}\,:\,1\le k\le n,\;0\le l\le n_k\,\big\}
+	\]
+	all lie in $\mathcal{S}$ and take the canonical form associated with the distinct roots and their multiplicities of the characteristic polynomial of $L$. By the theorem proven in class about the structure for linear ODEs with constant coefficients, they form a basis of $\mathcal{S}$; in particular, they are linearly independent over $\mathbb{C}$. Now passing onto real functions. Note that
+	\[
+	w_{k,l}(t) + i\,v_{k,l}(t) \;=\; t^l e^{x_k t}\big(\cos(y_k t)+ i\sin(y_k t)\big)
+	\;=\; t^l e^{(x_k+i y_k)t} \;=\; z^{+}_{k,l}(t),
+	\]
+	and similarly $w_{k,l}-i\,v_{k,l}=z^{-}_{k,l}$. Thus $\{u_{i,j}\}\cup\{v_{k,l},w_{k,l}\}$ is the real-linear image of the complex-independent family $\{u_{i,j}\}\cup\{z^{+}_{k,l},z^{-}_{k,l}\}$. Hence any real linear relation among $u_{i,j},v_{k,l},w_{k,l}$ would induce a complex linear relation among $u_{i,j},z^{+}_{k,l},z^{-}_{k,l}$, forcing all coefficients to vanish. Therefore the collection $\{u_{i,j},v_{k,l},w_{k,l}\}$ is linearly independent over $\mathbb{R}$. \\
+
+	Alternatively, as we have proved linear independence over $\mathbb C$ of the complex exponential-polynomial family, by seeing them as the exhaustive set of solutions of the linear ODE characterized by $L(D)$ with constant coefficients, we can also see that the functions
+	\[
+	\{\,t^j e^{\lambda_i t}\,\}\;\cup\;\{\,t^l e^{(x_k\pm i y_k)t}\,\},
+	\]
+	hence we can also see that their real and imaginary parts
+	\[
+	\{\,t^j e^{\lambda_i t}\,\}\;\cup\;\{\,t^l e^{x_k t}\cos(y_k t),\; t^l e^{x_k t}\sin(y_k t)\,\}
+	\]
+	are linearly independent over $\mathbb R$. Indeed, any real linear relation would also be a complex linear relation (viewing the real coefficients as complex numbers), which we just showed implies all coefficients are zero.
+\end{proof}
+
+% \begin{proof}
+% We give a self-contained, elementary explanation of each step in the argument.
+
+% \medskip
+% \noindent\textbf{Step 0: notation and reduction to complex exponentials.}
+% Write the whole family of functions compactly by introducing the distinct complex numbers
+% \[
+% \{\alpha_r\} \;=\; \{\lambda_i\}_{i=1}^m \;\cup\; \{x_k\pm i y_k\}_{k=1}^n,
+% \]
+% and for each $\alpha_r$ let $p_r(t)$ denote the polynomial which equals the appropriate power of $t$ appearing with that exponential. Concretely:
+% \[
+% \text{for real root }\lambda_i:\quad p_{(\lambda_i)}(t)=\sum_{j=0}^{m_i} a_{i,j}t^j,
+% \]
+% \[
+% \text{for complex pair }x_k\pm i y_k:\quad p_{(x_k\pm i y_k)}(t)=\sum_{l=0}^{n_k} b^{\pm}_{k,l} t^l,
+% \]
+% so that any (real) linear relation among the given real functions can be rewritten as the complex identity
+% \begin{equation}\label{eq:main-sum}
+% \sum_{r} p_r(t)\,e^{\alpha_r t}\equiv 0\qquad(\forall t\in\mathbb R),
+% \end{equation}
+% where the $\alpha_r$ are pairwise distinct complex numbers and each $p_r$ is a (complex) polynomial. (The passage from the real linear relation involving $t^l e^{x_k t}\cos(y_k t)$ and $t^l e^{x_k t}\sin(y_k t)$ to the complex form above is immediate, since
+% \[
+% t^l e^{x_k t}\cos(y_k t)=\tfrac12\big(t^l e^{(x_k+i y_k)t}+t^l e^{(x_k-i y_k)t}\big),
+% \]
+% and similarly for the sine.)
+
+% It suffices to show that from \eqref{eq:main-sum} we can deduce every polynomial $p_r\equiv 0$. That will imply the original real coefficients are all zero, hence linear independence.
+
+% \medskip
+% \noindent\textbf{Step 1: a basic annihilation identity.}
+% Fix a complex number $r$ and integer $p\ge1$. We claim
+% \[
+% (D-r)^p\big(t^j e^{rt}\big)=0\qquad\text{for }j=0,1,\dots,p-1,
+% \]
+% where $D=\dfrac{d}{dt}$. This is elementary: first compute
+% \[
+% D\big(t^j e^{rt}\big)=j t^{j-1}e^{rt}+r t^j e^{rt},
+% \]
+% so
+% \[
+% (D-r)\big(t^j e^{rt}\big)=j t^{j-1} e^{rt}.
+% \]
+% Applying $(D-r)$ again reduces the polynomial degree by $1$ each time, and after $j+1\le p$ applications we obtain zero. Thus the claim holds.
+
+% \medskip
+% \noindent\textbf{Step 2: apply a ‘‘kill-all-but-one’’ operator.}
+% Let the indices $r$ run over all distinct exponents appearing in \eqref{eq:main-sum}, and let $m_r$ be the maximal power index so that $p_r$ has degree $\le m_r$. For a fixed index $s$, consider the differential operator
+% \[
+% Q_s(D)\;=\;\prod_{r\neq s} (D-\alpha_r)^{\,m_r+1}.
+% \]
+% Apply $Q_s(D)$ to the identity \eqref{eq:main-sum}. For each $r\neq s$ the factor $(D-\alpha_r)^{m_r+1}$ annihilates $p_r(t)e^{\alpha_r t}$ by Step 1 (because $\deg p_r\le m_r$), so every summand with index $r\neq s$ becomes $0$. Hence we obtain
+% \[
+% Q_s(D)\big(p_s(t)e^{\alpha_s t}\big)\;=\;0.
+% \]
+% We now examine the left-hand side more closely.
+
+% \medskip
+% \noindent\textbf{Step 3: rewrite $Q_s(D)$ acting on the remaining term.}
+% For any complex constants $c$ and any polynomial $q(t)$,
+% \[
+% (D-c)\big(e^{\alpha_s t} q(t)\big)=e^{\alpha_s t}\big((D+\alpha_s-c)q(t)\big).
+% \]
+% Applying this observation factor-by-factor to $Q_s(D)$ we find
+% \[
+% Q_s(D)\big(p_s(t)e^{\alpha_s t}\big)
+% = e^{\alpha_s t}\;R_s(D)\,p_s(t),
+% \]
+% where
+% \[
+% R_s(D)\;=\;\prod_{r\neq s} (D + (\alpha_s-\alpha_r))^{\,m_r+1}
+% \]
+% is a differential operator with constant (nonzero) shifts $\alpha_s-\alpha_r$ in each factor. Therefore the equation $Q_s(D)(p_s e^{\alpha_s t})\equiv0$ is equivalent to
+% \[
+% R_s(D)\,p_s(t)\equiv 0.
+% \]
+
+% \medskip
+% \noindent\textbf{Step 4: show $R_s(D)$ has trivial kernel on polynomials.}
+% Each factor of $R_s(D)$ has the form $(D+c)^{k}$ with $c=\alpha_s-\alpha_r\neq 0$ (distinctness of the $\alpha_r$ ensures $c\ne0$). We claim that for $c\neq0$ the operator $(D+c)$ (and hence any power $(D+c)^k$) has trivial kernel on the vector space of polynomials. Indeed, if $(D+c)q=0$ then $q'+cq=0$, so $q(t)=Ce^{-ct}$; the only polynomial of that form is the zero polynomial, so $q\equiv0$. By induction on $k$ the same is true for $(D+c)^k$: if $(D+c)^k q=0$ then set $r=(D+c)^{k-1}q$, so $(D+c)r=0$, hence $r\equiv0$, and then $(D+c)^{k-1}q=0$; repeating yields $q\equiv0$.
+
+% Therefore the product operator $R_s(D)$ has trivial kernel on polynomials, so from $R_s(D)p_s\equiv0$ we conclude $p_s\equiv0$.
+
+% \medskip
+% \noindent\textbf{Step 5: conclude all $p_r$ vanish.}
+% The argument of Step 2--4 works for every choice of index $s$. Hence each polynomial $p_s$ must be identically zero. Therefore the identity \eqref{eq:main-sum} forces all polynomial coefficients to vanish, so there is no nontrivial complex linear relation among the functions $\{t^j e^{\alpha_r t}\}$.
+
+% \medskip
+% \noindent\textbf{Step 6: return to the real family.}
+% We have proved linear independence over $\mathbb C$ of the complex exponential--polynomial family
+% \[
+% \{\,t^j e^{\lambda_i t}\,\}\;\cup\;\{\,t^l e^{(x_k\pm i y_k)t}\,\},
+% \]
+% hence a fortiori their real and imaginary parts
+% \[
+% \{\,t^j e^{\lambda_i t}\,\}\;\cup\;\{\,t^l e^{x_k t}\cos(y_k t),\; t^l e^{x_k t}\sin(y_k t)\,\}
+% \]
+% are linearly independent over $\mathbb R$. Indeed, any real linear relation would also be a complex linear relation (viewing the real coefficients as complex numbers), which we just showed implies all coefficients are zero.
+
+% \medskip
+% \noindent\textbf{Conclusion.} The family $\{u_{i,j},v_{k,l},w_{k,l}\}$ is linearly independent over $\mathbb R$. \qedhere
+% \end{proof}
+
+\end{document}
