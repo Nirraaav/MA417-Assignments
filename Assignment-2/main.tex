@@ -1,0 +1,1029 @@
+\documentclass{article}
+
+\newcommand{\myname}{Nirav Rajendra Bhattad}
+\newcommand{\myrollnumber}{23B3307}
+\newcommand{\topicname}{MA417: Assignment 1}
+
+\title{MA417: Assignment 2}
+\author{Nirav Rajendra Bhattad (23B3307)}
+\date{\today}
+
+\usepackage{nirav-cs409}
+
+\setlist[itemize]{itemsep=3pt, topsep=5pt, leftmargin=15pt, after=\vspace{1pt}}
+
+\begin{document}
+
+\renewcommand{\theequation}{\arabic{equation}} % Reset equation numbering
+\setcounter{equation}{0} % Start equation numbering from 1
+
+\thispagestyle{empty}
+
+\maketitle
+
+\begin{question*}[1]
+	Find two linearly independent solutions of the form $\sum_{k=0}^{\infty} c_k t^k$ for the following ODEs:
+	\begin{enumerate}[itemsep=3pt,topsep=5pt]
+	    \item[(a)] $u''(t) - tu'(t) + u(t) = 0$.
+	    \item[(b)] $u''(t) + t^3 u'(t) + t^2 u(t) = 0$.
+	\end{enumerate}
+	Also, find for what values of $t$ the series converges.
+\end{question*}
+
+\begin{proof}[Solution (a)]
+	We assume a solution of the form
+	\[ u(t) = \sum_{k=0}^{\infty} c_k t^k \]
+	The first and second derivatives are:
+	\begin{align*}
+	    u'(t) &= \sum_{k=1}^{\infty} k c_k t^{k-1} \\
+	    u''(t) &= \sum_{k=2}^{\infty} k(k-1) c_k t^{k-2}
+	\end{align*}
+
+	Substituting these series into the differential equation gives
+	\[ \sum_{k=2}^{\infty} k(k-1) c_k t^{k-2} - t \sum_{k=1}^{\infty} k c_k t^{k-1} + \sum_{k=0}^{\infty} c_k t^k = 0 \]
+	\[ \sum_{k=2}^{\infty} k(k-1) c_k t^{k-2} - \sum_{k=1}^{\infty} k c_k t^k + \sum_{k=0}^{\infty} c_k t^k = 0 \]
+
+	To combine the sums, we shift the index of the first summation.
+	\[ \sum_{n=0}^{\infty} (n+2)(n+1) c_{n+2} t^n - \sum_{n=1}^{\infty} n c_n t^n + \sum_{n=0}^{\infty} c_n t^n = 0 \]
+
+	We separate the terms corresponding to $n=0$ and combine the remaining sums
+	\[ (2)(1)c_2 t^0 + c_0 t^0 + \sum_{n=1}^{\infty} \left[ (n+2)(n+1)c_{n+2} - n c_n + c_n \right] t^n = 0 \]
+	\[ (2c_2 + c_0) + \sum_{n=1}^{\infty} \left[ (n+2)(n+1)c_{n+2} - (n-1)c_n \right] t^n = 0 \]
+	For this power series to be zero for all $t$ in an interval, each coefficient must be zero.
+	\begin{align*}
+	    2c_2 + c_0 &= 0 \implies c_2 = -\frac{1}{2}c_0 \\
+	    (n+2)(n+1)c_{n+2} - (n-1)c_n &= 0 \quad \text{for } n \ge 1
+	\end{align*}
+	This gives the recurrence relation
+	\[ c_{n+2} = \frac{n-1}{(n+2)(n+1)} c_n, \quad n \ge 1 \]
+
+	The coefficients $c_0$ and $c_1$ are arbitrary constants. For the odd coefficients (starting with $c_1$):
+	\begin{itemize}
+	    \item $n=1: c_3 = \frac{1-1}{(3)(2)}c_1 = 0$
+	    \item $n=3: c_5 = \frac{3-1}{(5)(4)}c_3 = 0$
+	\end{itemize}
+	Thus, all odd coefficients $c_{2k+1}$ are zero for $k \ge 1$. \\
+
+	For the even coefficients (starting with $c_0$):
+	\begin{itemize}
+	    \item $c_2 = -\frac{1}{2}c_0$
+	    \item $n=2: c_4 = \frac{2-1}{(4)(3)}c_2 = \frac{1}{12} \left(-\frac{1}{2}c_0\right) = -\frac{1}{24}c_0$
+	    \item $n=4: c_6 = \frac{4-1}{(6)(5)}c_4 = \frac{3}{30} \left(-\frac{1}{24}c_0\right) = -\frac{1}{240}c_0$
+	\end{itemize}
+
+	The solution $u(t)$ is:
+	\begin{align*}
+	    u(t) &= c_0 + c_1 t + c_2 t^2 + c_3 t^3 + c_4 t^4 + \dots \\
+	    &= c_0 + c_1 t - \frac{1}{2}c_0 t^2 + 0 \cdot t^3 - \frac{1}{24}c_0 t^4 + \dots \\
+	    &= c_0 \left(1 - \frac{1}{2}t^2 - \frac{1}{24}t^4 - \dots\right) + c_1(t)
+	\end{align*}
+	The two linearly independent solutions are:
+	\begin{align*}
+	    u_1(t) &= t \\
+	    u_2(t) &= 1 - \frac{1}{2}t^2 - \frac{1}{24}t^4 - \frac{1}{240}t^6 - \dots
+	\end{align*}
+
+	To rigorously prove that $u_1(t)$ and $u_2(t)$ are linearly independent, we compute their Wronskian, $W(u_1, u_2)(t)$. If the Wronskian is non-zero for at least one point in their interval of convergence, the functions are linearly independent. We evaluate at the convenient point $t=0$.
+	\begin{align*}
+		u_1(t) &= 1 - \frac{1}{2}t^2 - \dots & \implies u_1(0) = 1 \\
+		u_1'(t) &= -t - \frac{1}{6}t^3 - \dots & \implies u_1'(0) = 0 \\
+		u_2(t) &= t & \implies u_2(0) = 0 \\
+		u_2'(t) &= 1 & \implies u_2'(0) = 1
+	\end{align*}
+	The Wronskian at $t=0$ is:
+	\[
+		W(u_1, u_2)(0) = \begin{vmatrix} u_1(0) & u_2(0) \\ u_1'(0) & u_2'(0) \end{vmatrix} = \begin{vmatrix} 1 & 0 \\ 0 & 1 \end{vmatrix} = (1)(1) - (0)(0) = 1
+	\]
+	Since $W(0) = 1 \neq 0$, the solutions $u_1(t)$ and $u_2(t)$ are linearly independent.
+
+	\subsubsection*{Radius of Convergence}
+	The standard form of the ODE is $u'' + P(t)u' + Q(t)u = 0$, where $P(t)=-t$ and $Q(t)=1$. Both $P(t)$ and $Q(t)$ are polynomials, which are analytic functions on the entire complex plane. A fundamental theorem of differential equations states that the radius of convergence of a power series solution centered at an ordinary point $t_0$ is at least as large as the distance from $t_0$ to the nearest singularity of $P(t)$ or $Q(t)$. Since there are no singularities in the finite plane, the radius of convergence is infinite. \\
+
+	Therefore, both series solutions converge for all $t \in \mathbb{R}$. We could also get the same conclusion using ratio test as follows: \\
+
+	For $u_2(t)$, the coefficients are given by
+	\[ c_{2k} = -\frac{2k-3}{2k(2k-1)}c_{2(k-1)} \]
+	Using the ratio test:
+	\[
+		\lim_{k \to \infty} \left| \frac{c_{2(k+1)}}{c_{2k}} \right| = \lim_{k \to \infty} \left| \frac{-\frac{2(k+1)-3}{2(k+1)(2(k+1)-1)}c_{2k}}{c_{2k}} \right| = \lim_{k \to \infty} \left| \frac{2k-1}{(2k+2)(2k+1)} \right| \leq \lim_{k \to \infty} \left| \frac{1}{2k + 2} \right| = 0
+	\]
+\end{proof}
+\begin{proof}[Solution (b)]
+	As before, we assume $u(t) = \sum_{k=0}^{\infty} c_k t^k$. The derivatives are:
+	\begin{align*}
+	    u'(t) &= \sum_{k=1}^{\infty} k c_k t^{k-1} \\
+	    u''(t) &= \sum_{k=2}^{\infty} k(k-1) c_k t^{k-2}
+	\end{align*}
+
+	Substituting these into the differential equation gives
+
+	\[ \sum_{k=2}^{\infty} k(k-1) c_k t^{k-2} + t^3 \sum_{k=1}^{\infty} k c_k t^{k-1} + t^2 \sum_{k=0}^{\infty} c_k t^k = 0 \]
+	\[ \sum_{k=2}^{\infty} k(k-1) c_k t^{k-2} + \sum_{k=1}^{\infty} k c_k t^{k+2} + \sum_{k=0}^{\infty} c_k t^{k+2} = 0 \]
+
+	We shift indices to obtain the same power $t^n$ in all sums, so that the new equation becomes
+	\[ \sum_{n=0}^{\infty} (n+2)(n+1)c_{n+2}t^n + \sum_{n=3}^{\infty} (n-2)c_{n-2}t^n + \sum_{n=2}^{\infty} c_{n-2}t^n = 0 \]
+
+	We separate the initial terms so all sums start at $n=3$.
+	\begin{itemize}
+	    \item $n=0: (2)(1)c_2 t^0 = 2c_2$
+	    \item $n=1: (3)(2)c_3 t^1 = 6c_3$
+	    \item $n=2: (4)(3)c_4 t^2 + c_0 t^2 = (12c_4 + c_0)t^2$
+	\end{itemize}
+	The equation is now
+	\[ 2c_2 + 6c_3 t + (12c_4 + c_0)t^2 + \sum_{n=3}^{\infty} \left[ (n+2)(n+1)c_{n+2} + (n-2)c_{n-2} + c_{n-2} \right]t^n = 0 \]
+	\[ 2c_2 + 6c_3 t + (12c_4 + c_0)t^2 + \sum_{n=3}^{\infty} \left[ (n+2)(n+1)c_{n+2} + (n-1)c_{n-2} \right]t^n = 0 \]
+	Setting the coefficients to zero:
+	\begin{align*}
+	    &c_2 = 0 \\
+	    &c_3 = 0 \\
+	    &12c_4 + c_0 = 0 \implies c_4 = -\frac{1}{12}c_0
+	\end{align*}
+	And the recurrence relation for $n \ge 3$
+	\[ (n+2)(n+1)c_{n+2} + (n-1)c_{n-2} = 0 \implies c_{n+2} = -\frac{n-1}{(n+2)(n+1)} c_{n-2} \]
+	Note that this is a four-step recurrence, relating $c_{k+4}$ to $c_k$. Note that $c_0$ and $c_1$ are arbitrary.
+	\begin{itemize}
+	    \item The sequence based on $c_0$: $c_{4k}$. We have $c_4 = -\frac{1}{12}c_0$. For $c_8$, we set $n=6$ in the recurrence: $c_8 = -\frac{5}{(8)(7)}c_4 = -\frac{5}{56}(-\frac{1}{12}c_0) = \frac{5}{672}c_0$.
+	    \item The sequence based on $c_1$: $c_{4k+1}$. For $c_5$, set $n=3$: $c_5 = -\frac{2}{(5)(4)}c_1 = -\frac{1}{10}c_1$. For $c_9$, set $n=7$: $c_9 = -\frac{6}{(9)(8)}c_5 = -\frac{1}{12}(-\frac{1}{10}c_1) = \frac{1}{120}c_1$.
+	    \item The sequence based on $c_2$: $c_{4k+2}$. Since $c_2=0$, for $n=4$, $c_6 = -\frac{3}{(6)(5)}c_2 = 0$. All coefficients $c_{4k+2}$ are zero.
+	    \item The sequence based on $c_3$: $c_{4k+3}$. Since $c_3=0$, for $n=5$, $c_7 = -\frac{4}{(7)(6)}c_3 = 0$. All coefficients $c_{4k+3}$ are zero.
+	\end{itemize}
+
+	The general solution $u(t)$ is:
+	\begin{align*}
+	    u(t) &= (c_0 + c_4 t^4 + c_8 t^8 + \dots) + (c_1 t + c_5 t^5 + c_9 t^9 + \dots) \\
+	    &= c_0 \left(1 - \frac{1}{12}t^4 + \frac{5}{672}t^8 - \dots\right) + c_1 \left(t - \frac{1}{10}t^5 + \frac{1}{120}t^9 - \dots\right)
+	\end{align*}
+	The two linearly independent solutions are:
+	\begin{align*}
+	    u_1(t) &= 1 - \frac{1}{12}t^4 + \frac{5}{672}t^8 - \dots \\
+	    u_2(t) &= t - \frac{1}{10}t^5 + \frac{1}{120}t^9 - \dots
+	\end{align*}
+
+	The standard form of the ODE is $u'' + P(t)u' + Q(t)u = 0$, where $P(t)=t^3$ and $Q(t)=t^2$. Both $P(t)$ and $Q(t)$ are polynomials, which are analytic functions on the entire complex plane. A fundamental theorem of differential equations states that the radius of convergence of a power series solution centered at an ordinary point $t_0$ is at least as large as the distance from $t_0$ to the nearest singularity of $P(t)$ or $Q(t)$. Since there are no singularities in the finite plane, the radius of convergence is infinite. \\
+
+	Therefore, both series solutions converge for all $t \in \mathbb{R}$. We could also get the same conclusion using ratio test as follows: \\
+
+	For $u_1(t)$, the coefficients are given by
+	\[ c_{4k} = -\frac{4k-3}{(4k)(4k-1)}c_{4(k-1)} \]
+	Using the ratio test:
+	\[
+		\lim_{k \to \infty} \left| \frac{c_{4(k+1)}}{c_{4k}} \right| = \lim_{k \to \infty} \left| \frac{-\frac{4(k+1)-3}{(4(k+1))(4(k+1)-1)}c_{4k}}{c_{4k}} \right| = \lim_{k \to \infty} \left| \frac{4k-1}{(4k+4)(4k+3)} \right| \leq \lim_{k \to \infty} \left| \frac{1}{4k + 3} \right| = 0
+	\]
+
+	For $u_2(t)$, the coefficients are given by
+	\[ c_{4k+1} = -\frac{4k-2}{(4k+1)(4k)}c_{4(k-1)+1} \]
+	Using the ratio test:
+	\[
+		\lim_{k \to \infty} \left| \frac{c_{4(k+1)+1}}{c_{4k+1}} \right| = \lim_{k \to \infty} \left| \frac{-\frac{4(k+1)-2}{(4(k+1)+1)(4(k+1))}c_{4k+1}}{c_{4k+1}} \right| = \lim_{k \to \infty} \left| \frac{4k-2}{(4k+5)(4k+4)} \right| \leq \lim_{k \to \infty} \left| \frac{1}{4k + 4} \right| = 0
+	\]
+
+	Hence, both series converge for all real $t$.
+\end{proof}
+
+\clearpage
+
+\begin{question*}[2]
+	Find the solution of the ODE
+	\[
+		(1+t^2)u''(t) + u(t) = 0, \quad u(0)=1, \quad u'(0)=1
+	\]
+	of the form $\displaystyle\sum_{k=0}^{\infty} c_k t^k$.
+\end{question*}
+
+\begin{proof}[Solution]
+	We assume a solution of the form
+	\[
+		u(t) = \sum_{k=0}^{\infty} c_k t^k
+	\]
+	for the given initial value problem. The first and second derivatives of this series are
+	\begin{align*}
+		u'(t) &= \sum_{k=1}^{\infty} k c_k t^{k-1} \\
+		u''(t) &= \sum_{k=2}^{\infty} k(k-1) c_k t^{k-2}
+	\end{align*}
+	Substituting these expressions into the differential equation $(1+t^2)u''(t) + u(t) = 0$
+	\[
+		(1+t^2)\sum_{k=2}^{\infty} k(k-1) c_k t^{k-2} + \sum_{k=0}^{\infty} c_k t^k = 0
+	\]
+	We distribute the $(1+t^2)$ term
+	\[
+		\sum_{k=2}^{\infty} k(k-1) c_k t^{k-2} + \sum_{k=2}^{\infty} k(k-1) c_k t^k + \sum_{k=0}^{\infty} c_k t^k = 0
+	\]
+
+	To combine the three series into a single one, we must align their indices so that they are all expressed in terms of $t^k$. Re-indexing the first sum, we get:
+	\[
+		\sum_{k=0}^{\infty} (k+2)(k+1) c_{k+2} t^k + \sum_{k=2}^{\infty} k(k-1) c_k t^k + \sum_{k=0}^{\infty} c_k t^k = 0
+	\]
+	To combine these, we separate the $k=0$ and $k=1$ terms from the sums that start at $k=0$.
+
+	\subsubsection*{For $k=0$:}
+	\[
+		(0+2)(0+1)c_2 t^0 + c_0 t^0 = (2c_2 + c_0)t^0
+	\]
+	\subsubsection*{For $k=1$:}
+	\[
+		(1+2)(1+1)c_3 t^1 + c_1 t^1 = (6c_3 + c_1)t^1
+	\]
+	\subsubsection*{For $k \geq 2$:} We can now combine all three series under a single summation starting from $k=2$:
+	\[
+		\sum_{k=2}^{\infty} \left[ (k+2)(k+1)c_{k+2} + k(k-1)c_k + c_k \right] t^k = \sum_{k=2}^{\infty} \left[ (k+2)(k+1)c_{k+2} + (k^2-k+1)c_k \right] t^k
+	\]
+	The full power series equation is:
+	\[
+		(2c_2 + c_0) + (6c_3 + c_1)t + \sum_{k=2}^{\infty} \left[ (k+2)(k+1)c_{k+2} + (k^2-k+1)c_k \right] t^k = 0
+	\]
+	Since the power series is identically zero everywhere, each coefficient must be zero for the equation to hold for all $t$ in the interval of convergence.
+	\begin{align*}
+		2c_2 + c_0 &= 0 \\
+		6c_3 + c_1 &= 0 \\
+		(k+2)(k+1)c_{k+2} + (k^2-k+1)c_k &= 0 \quad \text{for } k \geq 2
+	\end{align*}
+	From these, we derive the recurrence relations for the coefficients:
+	\begin{align*}
+		c_2 &= -\frac{1}{2}c_0 \\
+		c_3 &= -\frac{1}{6}c_1 \\
+		c_{k+2} &= -\frac{k^2-k+1}{(k+2)(k+1)}c_k \quad \text{for } k \geq 2
+	\end{align*}
+	We can check that the general formula also works for $k=0$ and $k=1$:
+	\begin{itemize}
+	    \item For $k=0$: $c_2 = -\frac{0^2-0+1}{(0+2)(0+1)}c_0 = -\frac{1}{2}c_0$. This is consistent.
+	    \item For $k=1$: $c_3 = -\frac{1^2-1+1}{(1+2)(1+1)}c_1 = -\frac{1}{6}c_1$. This is also consistent.
+	\end{itemize}
+	Thus, we have a single recurrence relation for all $k \geq 0$:
+	\[
+		c_{k+2} = -\frac{k^2-k+1}{(k+2)(k+1)}c_k
+	\]
+
+	The initial conditions are $u(0)=1$ and $u'(0)=1$. From the series for $u(t)$:
+	\[
+		u(0) = c_0 + c_1(0) + c_2(0)^2 + \dots = c_0
+	\]
+	Thus, $c_0 = 1$. From the series for $u'(t)$:
+	\[
+		u'(0) = c_1 + 2c_2(0) + 3c_3(0)^2 + \dots = c_1
+	\]
+	Thus, $c_1 = 1$. With $c_0=1$ and $c_1=1$, we use the recurrence relation to find the next few coefficients.
+
+	\subsubsection*{Even coefficients (determined by $c_0=1$):}
+	\begin{align*}
+		k=0: \quad c_2 &= -\frac{1}{2}c_0 = -\frac{1}{2} \\
+		k=2: \quad c_4 &= -\frac{2^2-2+1}{(2+2)(2+1)}c_2 = -\frac{3}{12}c_2 = -\frac{1}{4}c_2 = -\frac{1}{4}\left(-\frac{1}{2}\right) = \frac{1}{8} \\
+		k=4: \quad c_6 &= -\frac{4^2-4+1}{(4+2)(4+1)}c_4 = -\frac{13}{30}c_4 = -\frac{13}{30}\left(\frac{1}{8}\right) = -\frac{13}{240}
+	\end{align*}
+
+	\subsubsection*{Odd coefficients (determined by $c_1=1$):}
+	\begin{align*}
+		k=1: \quad c_3 &= -\frac{1^2-1+1}{(1+2)(1+1)}c_1 = -\frac{1}{6}c_1 = -\frac{1}{6} \\
+		k=3: \quad c_5 &= -\frac{3^2-3+1}{(3+2)(3+1)}c_3 = -\frac{7}{20}c_3 = -\frac{7}{20}\left(-\frac{1}{6}\right) = \frac{7}{120} \\
+		k=5: \quad c_7 &= -\frac{5^2-5+1}{(5+2)(5+1)}c_5 = -\frac{21}{42}c_5 = -\frac{1}{2}c_5 = -\frac{1}{2}\left(\frac{7}{120}\right) = -\frac{7}{240}
+	\end{align*}
+
+	Substituting the computed coefficients back into the series form $u(t) = \sum_{k=0}^{\infty} c_k t^k$:
+	\[
+		u(t) = c_0 + c_1 t + c_2 t^2 + c_3 t^3 + c_4 t^4 + c_5 t^5 + c_6 t^6 + c_7 t^7 + \dots
+	\]
+	\[
+		u(t) = 1 + t - \frac{1}{2}t^2 - \frac{1}{6}t^3 + \frac{1}{8}t^4 + \frac{7}{120}t^5 - \frac{13}{240}t^6 - \frac{7}{240}t^7 - \dots
+	\]
+	This is the power series solution to the initial value problem.
+\end{proof}
+
+\begin{question*}[3]
+	Consider the ODE
+	\[
+		(1-t^2)u''(t) - tu'(t) + \alpha^2 u(t) = 0
+	\]
+	where $\alpha$ is a constant.
+	\begin{enumerate}[itemsep=3pt,topsep=5pt]
+	    \item[(a)] Find two linearly independent power series solutions of this equation in $(-1,1)$.
+	    \item[(b)] Show that for every non-negative integer $\alpha=n$, there is a polynomial solution of degree $n$.
+	\end{enumerate}
+	\textbf{Remark:} The above ODE is called the \textit{Chebyshev equation} and the suitably normalized polynomial solution when $\alpha=n$ is called the \textit{Chebyshev Polynomial}.
+\end{question*}
+
+\begin{proof}[Solution]
+	We seek a power series solution of the form
+	\[
+		u(t) = \sum_{k=0}^{\infty} c_k t^k
+	\]
+	The derivatives are given by
+	\begin{align*}
+		u'(t) &= \sum_{k=1}^{\infty} k c_k t^{k-1} \\
+		u''(t) &= \sum_{k=2}^{\infty} k(k-1) c_k t^{k-2}
+	\end{align*}
+	Substituting these into the Chebyshev equation
+	\[
+		(1-t^2)\sum_{k=2}^{\infty} k(k-1) c_k t^{k-2} - t\sum_{k=1}^{\infty} k c_k t^{k-1} + \alpha^2 \sum_{k=0}^{\infty} c_k t^k = 0
+	\]
+	We distribute the terms and combine powers of $t$
+	\[
+		\sum_{k=2}^{\infty} k(k-1) c_k t^{k-2} - \sum_{k=2}^{\infty} k(k-1) c_k t^k - \sum_{k=1}^{\infty} k c_k t^k + \sum_{k=0}^{\infty} \alpha^2 c_k t^k = 0
+	\]
+	We re-index the first sum, after which the equation becomes
+	\[
+		\sum_{k=0}^{\infty} (k+2)(k+1) c_{k+2} t^k - \sum_{k=2}^{\infty} k(k-1) c_k t^k - \sum_{k=1}^{\infty} k c_k t^k + \sum_{k=0}^{\infty} \alpha^2 c_k t^k = 0
+	\]
+	We separate the terms for $k=0$ and $k=1$ so we can start all sums from $k=2$.
+
+	\subsubsection*{For $k=0$ (constant terms):}
+	\[
+		(0+2)(0+1)c_2 + \alpha^2 c_0 = 0 \implies 2c_2 + \alpha^2 c_0 = 0
+	\]
+	\subsubsection*{For $k=1$ (coefficients of $t$):}
+	\[
+		(1+2)(1+1)c_3 - 1 \cdot c_1 + \alpha^2 c_1 = 0 \implies 6c_3 + (\alpha^2 - 1)c_1 = 0
+	\]
+	\subsubsection*{For $k \geq 2$ (the general sum):}
+	\[
+		\sum_{k=2}^{\infty} \left[ (k+2)(k+1)c_{k+2} - k(k-1)c_k - kc_k + \alpha^2 c_k \right] t^k = 0
+	\]
+	Simplifying the expression inside the brackets
+	\[
+		(k+2)(k+1)c_{k+2} + (\alpha^2 - k(k-1) - k)c_k = (k+2)(k+1)c_{k+2} + (\alpha^2 - k^2)c_k
+	\]
+	Since the power series is identically zero everywhere, each coefficient must be zero. This gives us the recurrence relation. From the $k=0$ and $k=1$ terms:
+	\begin{align*}
+		c_2 &= -\frac{\alpha^2}{2}c_0 \\
+		c_3 &= -\frac{\alpha^2-1}{6}c_1 = \frac{1^2 - \alpha^2}{3 \cdot 2}c_1
+	\end{align*}
+	For $k \geq 2$, the recurrence relation is
+	\[
+		c_{k+2} = -\frac{\alpha^2 - k^2}{(k+2)(k+1)}c_k = \frac{k^2 - \alpha^2}{(k+2)(k+1)}c_k
+	\]
+	We can verify that this general formula also holds for $k=0$ and $k=1$. Therefore, for all $k \geq 0$
+	\[
+		c_{k+2} = \frac{k^2 - \alpha^2}{(k+2)(k+1)}c_k
+	\]
+	This relation links coefficients whose indices differ by 2, which leads to two separate series: one with even powers of $t$ (determined by $c_0$) and one with odd powers (determined by $c_1$).
+
+	\subsubsection*{Even Solution $(u_1(t))$}
+	We choose the initial conditions $c_0 = 1$ and $c_1 = 0$. This implies all odd-indexed coefficients are zero.
+	\begin{align*}
+		c_2 &= \frac{0^2 - \alpha^2}{2 \cdot 1} c_0 = -\frac{\alpha^2}{2!} \\
+		c_4 &= \frac{2^2 - \alpha^2}{4 \cdot 3} c_2 = \frac{2^2 - \alpha^2}{4 \cdot 3} \left( -\frac{\alpha^2}{2!} \right) = -\frac{\alpha^2(2^2-\alpha^2)}{4!} \\
+		c_6 &= \frac{4^2 - \alpha^2}{6 \cdot 5} c_4 = -\frac{\alpha^2(2^2-\alpha^2)(4^2-\alpha^2)}{6!} \\
+		&\vdots \\
+		c_{2m} &= -\frac{\alpha^2(2^2-\alpha^2)\cdots((2m-2)^2-\alpha^2)}{(2m)!}
+	\end{align*}
+	The even solution is
+	\[
+		u_1(t) = 1 - \frac{\alpha^2}{2!}t^2 - \frac{\alpha^2(2^2-\alpha^2)}{4!}t^4 - \frac{\alpha^2(2^2-\alpha^2)(4^2-\alpha^2)}{6!}t^6 - \dots
+	\]
+
+	\subsubsection*{Odd Solution $(u_2(t))$}
+	We choose the initial conditions $c_0 = 0$ and $c_1 = 1$. This implies all even-indexed coefficients are zero.
+	\begin{align*}
+		c_3 &= \frac{1^2 - \alpha^2}{3 \cdot 2} c_1 = \frac{1^2 - \alpha^2}{3!} \\
+		c_5 &= \frac{3^2 - \alpha^2}{5 \cdot 4} c_3 = \frac{(1^2-\alpha^2)(3^2-\alpha^2)}{5!} \\
+		c_7 &= \frac{5^2 - \alpha^2}{7 \cdot 6} c_5 = \frac{(1^2-\alpha^2)(3^2-\alpha^2)(5^2-\alpha^2)}{7!} \\
+		&\vdots \\
+		c_{2m+1} &= \frac{(1^2-\alpha^2)(3^2-\alpha^2)\cdots((2m-1)^2-\alpha^2)}{(2m+1)!}
+	\end{align*}
+	The odd solution is
+	\[
+		u_2(t) = t + \frac{1^2-\alpha^2}{3!}t^3 + \frac{(1^2-\alpha^2)(3^2-\alpha^2)}{5!}t^5 + \dots
+	\]
+	The solutions $u_1(t)$ and $u_2(t)$ are linearly independent because their Wronskian at $t=0$ is non-zero
+	\[
+		W(u_1, u_2)(0) = \begin{vmatrix} u_1(0) & u_2(0) \\ u_1'(0) & u_2'(0) \end{vmatrix} = \begin{vmatrix} 1 & 0 \\ 0 & 1 \end{vmatrix} = 1 \neq 0
+	\]
+
+	% now to prove that the radius of convergence is 1, around t=0
+	\subsubsection*{Radius of Convergence}
+
+	The standard form of the ODE is $u'' + P(t)u' + Q(t)u = 0$, where $P(t) = \frac{-t}{1-t^2}$ and $Q(t) = \frac{\alpha^2}{1-t^2}$. Both $P(t)$ and $Q(t)$ have singularities at $t = \pm 1$. The radius of convergence of a power series solution centered at an ordinary point $t_0$ is at least as large as the distance from $t_0$ to the nearest singularity of $P(t)$ or $Q(t)$. Since we are centering our series at $t_0=0$, the distance to the nearest singularity (at $t=1$ or $t=-1$) is 1. Therefore, the radius of convergence for both series solutions is at least 1. 
+
+	Now let $\alpha = n$, where $n$ is a non-negative integer. The recurrence relation becomes
+	\[
+		c_{k+2} = \frac{k^2 - n^2}{(k+2)(k+1)}c_k
+	\]
+	Observe the numerator term, $k^2 - n^2$. This term becomes zero when $k=n$ (since $k$ must be non-negative).
+	For $k=n$, we have
+	\[
+		c_{n+2} = \frac{n^2 - n^2}{(n+2)(n+1)}c_n = 0
+	\]
+	Since $c_{n+2}=0$, it follows from the recurrence relation that all subsequent coefficients in the same sequence (i.e., with the same parity) will also be zero
+	\[
+		c_{n+4} = \frac{(n+2)^2 - n^2}{(n+4)(n+3)}c_{n+2} = 0, \quad c_{n+6} = 0, \quad \text{and so on}
+	\]
+	This implies that one of the two series solutions must terminate, resulting in a polynomial. We analyze this based on the parity of $n$.
+
+	\subsubsection*{Case 1: $n$ is an even integer}
+	Let $n=2m$ for some integer $m \geq 0$. We choose the even solution, $u_1(t)$, by setting $c_0 \neq 0$ and $c_1=0$. The recurrence generates even-indexed coefficients $c_2, c_4, \dots, c_{2m}$. The next coefficient to be computed is $c_{2m+2}$, which corresponds to setting $k=2m=n$ in the recurrence
+	\[
+		c_{n+2} = c_{2m+2} = 0
+	\]
+	Since all subsequent even coefficients are zero, the series for $u_1(t)$ terminates. The highest power of $t$ with a potentially non-zero coefficient is $t^n$. Thus, the solution is a polynomial of degree $n$. The other solution, $u_2(t)$, remains an infinite series as the numerator $k^2-n^2$ is never zero for any odd integer $k$.
+
+	\subsubsection*{Case 2: $n$ is an odd integer}
+	Let $n=2m+1$ for some integer $m \geq 0$. We choose the odd solution, $u_2(t)$, by setting $c_0 = 0$ and $c_1 \neq 0$. The recurrence generates odd-indexed coefficients $c_3, c_5, \dots, c_{2m+1}$. The next coefficient to be computed is $c_{2m+3}$, which corresponds to setting $k=2m+1=n$
+	\[
+		c_{n+2} = c_{2m+3} = 0
+	\]
+	This causes the series for $u_2(t)$ to terminate, resulting in a polynomial of degree $n$. The even solution, $u_1(t)$, remains an infinite series as $k^2-n^2$ is never zero for an even integer $k$. \\
+
+	In conclusion, for any non-negative integer $\alpha=n$, one of the two linearly independent solutions to the Chebyshev equation is a polynomial of degree $n$.
+
+\end{proof}
+
+\begin{question*}[4]
+	Consider the ODE
+	\[
+		u''(t) - 2tu'(t) + 2\alpha u(t) = 0
+	\]
+	where $\alpha$ is a constant.
+	\begin{enumerate}[itemsep=3pt,topsep=5pt]
+	    \item[(a)] Find two linearly independent power series solutions of this equation in $\mathbb{R}$.
+	    \item[(b)] Show that for every non-negative integer $\alpha=n$, there is a polynomial solution of degree $n$.
+	    \item[(c)] Show that for $\alpha=n$, the function $H_n$ defined by
+	    \[
+	    	H_n(t) = (-1)^n e^{t^2} \frac{d^n}{dt^n}(e^{-t^2})
+	    \]
+	    is a polynomial solution of degree $n$.
+	\end{enumerate}
+	\textbf{Remark:} The above ODE is called the \textit{Hermite equation} and the $H_n$'s are called the \textit{Hermite Polynomials}.
+\end{question*}
+
+\begin{proof}[Solution]
+	We consider the Hermite equation $u''(t) - 2tu'(t) + 2\alpha u(t) = 0$. We assume a power series solution of the form
+
+	\[ u(t) = \sum_{k=0}^{\infty} c_k t^k \]
+
+	The derivatives are:
+
+	\[ u'(t) = \sum_{k=1}^{\infty} k c_k t^{k-1} \quad \text{and} \quad u''(t) = \sum_{k=2}^{\infty} k(k-1) c_k t^{k-2} \]
+
+	Substituting these into the ODE, we get:
+
+	\[ \sum_{k=2}^{\infty} k(k-1) c_k t^{k-2} - 2t \sum_{k=1}^{\infty} k c_k t^{k-1} + 2\alpha \sum_{k=0}^{\infty} c_k t^k = 0 \]
+
+	\[ \sum_{k=2}^{\infty} k(k-1) c_k t^{k-2} - \sum_{k=1}^{\infty} 2k c_k t^k + \sum_{k=0}^{\infty} 2\alpha c_k t^k = 0 \]
+
+	To combine the sums, we shift the index of the first sum.
+
+	\[ \sum_{n=0}^{\infty} (n+2)(n+1) c_{n+2} t^n - \sum_{k=1}^{\infty} 2k c_k t^k + \sum_{k=0}^{\infty} 2\alpha c_k t^k = 0 \]
+
+	Separating the $k=0$ terms, we get:
+
+	\[ (2c_2 + 2\alpha c_0) + \sum_{k=1}^{\infty} \left[ (k+2)(k+1)c_{k+2} - 2k c_k + 2\alpha c_k \right] t^k = 0 \]
+
+	For this equation to hold for all $t$, the coefficients of each power of $t$ must be zero. This yields the desired recurrence relation, solving which gives us the coefficients of the power series. \\
+
+	For $k=0$:
+
+	\[ 2c_2 + 2\alpha c_0 = 0 \implies c_2 = -\alpha c_0 \]
+
+	For $k \geq 1$:
+
+	\[ (k+2)(k+1)c_{k+2} - 2(k-\alpha)c_k = 0 \implies c_{k+2} = \frac{2(k-\alpha)}{(k+2)(k+1)}c_k \]
+
+	This recurrence relation also holds for $k=0$. The relation connects coefficients whose indices differ by 2, leading to separate solutions for even and odd powers of $t$.
+
+	\subsubsection*{Even Solution $(u_1(t))$:}
+
+	Let $c_0 = 1$ and $c_1 = 0$. All odd coefficients ($c_3, c_5, \dots$) will be zero.
+
+	\begin{align*}
+	c_2 &= \frac{2(-\alpha)}{2 \cdot 1} c_0 = -\alpha \\
+	c_4 &= \frac{2(2-\alpha)}{4 \cdot 3} c_2 = \frac{2(2-\alpha)}{12} (-\alpha) = -\frac{\alpha(2-\alpha)}{6} \\
+	c_{2m} &= \frac{2(2m-2-\alpha)}{(2m)(2m-1)} c_{2m-2}
+	\end{align*}
+
+	The even solution is:
+
+	\[ u_1(t) = 1 - \alpha t^2 - \frac{\alpha(2-\alpha)}{6} t^4 - \dots \]
+
+	\subsubsection*{Odd Solution $(u_2(t))$:}
+
+	Let $c_0 = 0$ and $c_1 = 1$. All even coefficients ($c_2, c_4, \dots$) will be zero.
+
+	\begin{align*}
+	c_3 &= \frac{2(1-\alpha)}{3 \cdot 2} c_1 = \frac{1-\alpha}{3} \\
+	c_5 &= \frac{2(3-\alpha)}{5 \cdot 4} c_3 = \frac{2(3-\alpha)}{20} \left(\frac{1-\alpha}{3}\right) = \frac{(1-\alpha)(3-\alpha)}{30} \\
+	c_{2m+1} &= \frac{2(2m-1-\alpha)}{(2m+1)(2m)} c_{2m-1}
+	\end{align*}
+
+	The odd solution is:
+
+	\[ u_2(t) = t + \frac{1-\alpha}{3} t^3 + \frac{(1-\alpha)(3-\alpha)}{30} t^5 + \dots \]
+
+	These two solutions, $u_1(t)$ and $u_2(t)$, are linearly independent, as their Wronskian is non-zero, which we can see as follows:
+
+	\[ W(u_1, u_2)(0) = \begin{vmatrix}
+	u_1(0) & u_2(0) \\
+	u_1'(0) & u_2'(0)
+	\end{vmatrix} = \begin{vmatrix}
+	1 & 0 \\
+	0 & 1
+	\end{vmatrix} = 1 \neq 0 \]
+	Thus, the general solution of the Hermite equation is:
+
+	\[ u(t) = C_1 u_1(t) + C_2 u_2(t) \]
+	where $C_1$ and $C_2$ are arbitrary constants. \\
+
+	Now let $\alpha = n$, where $n$ is a non-negative integer. The recurrence relation from part (a) becomes:
+
+	\[ c_{k+2} = \frac{2(k-n)}{(k+2)(k+1)}c_k \]
+
+	Observe the numerator term $(k-n)$. When $k=n$, we have:
+
+	\[ c_{n+2} = \frac{2(n-n)}{(n+2)(n+1)}c_n = 0 \]
+
+	Since $c_{n+2}=0$, it follows from the recurrence that all subsequent coefficients in the same sequence (i.e., $c_{n+4}, c_{n+6}, \dots$) will also be zero. This means one of the series solutions terminates, resulting in a polynomial. \\
+
+	We consider two cases based on the parity of $n$:
+	\begin{itemize}
+	    \item {Case 1: $n$ is an even integer.} \\
+	    
+	    Let $n=2m$ for some integer $m \geq 0$. We choose the even solution by setting $c_0 \neq 0$ and $c_1=0$. All odd coefficients are zero. The even coefficients are generated until $c_{2m} = c_n$. The next even coefficient is $c_{n+2} = c_{2m+2}$, which is zero. Thus, all higher even coefficients are zero. The series terminates, and the solution is a polynomial of degree $n$.
+	    
+	    \item {Case 2: $n$ is an odd integer.} \\
+	    
+	    Let $n=2m+1$ for some integer $m \geq 0$. We choose the odd solution by setting $c_0=0$ and $c_1 \neq 0$. All even coefficients are zero. The odd coefficients are generated until $c_{2m+1} = c_n$. The next odd coefficient is $c_{n+2} = c_{2m+3}$, which is zero. The series terminates, and the solution is a polynomial of degree $n$.
+	\end{itemize}
+
+	In both cases, for any non-negative integer $\alpha=n$, one of the two linearly independent solutions reduces to a polynomial of degree $n$. \\
+
+	Now we show that $H_n(t) = (-1)^n e^{t^2} \frac{d^n}{dt^n}(e^{-t^2})$ is a polynomial solution of degree $n$ for $\alpha=n$. For that, we need to show $2$ things: 
+
+	\begin{enumerate}[itemsep=3pt,topsep=5pt]
+	    \item $H_n(t)$ is a polynomial of degree $n$.
+	    \item $H_n(t)$ satisfies the Hermite equation $u'' - 2tu' + 2nu = 0$, i.e, the given ODE with $\alpha=n$.
+	\end{enumerate}
+
+	\vspace{5pt}
+
+	Let's examine the derivative term $$\dfrac{d^n}{dt^n}\left(e^{-t^2}\right)$$ By repeated application of the chain and product rules, we can see that the $n^{\text{th}}$ derivative of $e^{-t^2}$ has the form $P_n(t)e^{-t^2}$, where $P_n(t)$ is a polynomial of degree $n$. The argument is proven rigorously by establishing the form of the $n$-th derivative of $e^{-t^2}$ using mathematical induction. \\
+
+	We claim that $\dfrac{d^n}{dt^n}(e^{-t^2}) = P_n(t)e^{-t^2}$, where $P_n(t)$ is a polynomial of degree $n$ with a leading term of $(-2t)^n$.
+
+	\subsubsection*{Base Case $(n=1)$}
+	\[
+	\frac{d}{dt}(e^{-t^2}) = (-2t)e^{-t^2}
+	\]
+	Here, ${P_1(t)=-2t}$ is a polynomial of degree 1 with leading term $(-2t)^1$. The statement holds.
+
+	\subsubsection*{Inductive Step}
+	Assume the statement holds for an integer $k \geq 1$. We find the $(k+1)^{\text{th}}$ derivative using the product rule:
+	\begin{align*}
+	\frac{d^{k+1}}{dt^{k+1}}(e^{-t^2}) &= \frac{d}{dt} \left( P_k(t)e^{-t^2} \right) \\
+	&= P_k'(t)e^{-t^2} + P_k(t)(-2t e^{-t^2}) \\
+	&= \left( P_k'(t) - 2t P_k(t) \right)e^{-t^2}
+	\end{align*}
+	The new polynomial is ${P_{k+1}(t) = P_k'(t) - 2t P_k(t)}$. By the inductive hypothesis, $\text{deg}(P_k) = k$, so $\text{deg}(P_k') = k-1$ and $\text{deg}(-2t P_k) = k+1$. Therefore, ${\text{deg}(P_{k+1}) = k+1}$. The leading term of $P_{k+1}(t)$ is determined by the $-2t P_k(t)$ term
+	\[
+	\text{Leading Term} = -2t \cdot (\text{leading term of } P_k(t)) = -2t \cdot (-2t)^k = {(-2t)^{k+1}}
+	\]
+	Thus, the statement holds for $k+1$. By the principle of induction, the property is true for all integers $n \geq 1$. Substituting this result into the definition of the Hermite polynomial $H_n(t)$
+	\[
+	H_n(t) = (-1)^n e^{t^2} \frac{d^n}{dt^n}(e^{-t^2}) = (-1)^n e^{t^2} \left( P_n(t)e^{-t^2} \right) = {(-1)^n P_n(t)}
+	\]
+	Since $P_n(t)$ is a polynomial of degree $n$, $H_n(t)$ must also be a {polynomial of degree $n$}. Its leading term is
+	\[
+	(-1)^n \times (\text{leading term of } P_n(t)) = (-1)^n (-2t)^n = ((-1)(-2))^n t^n = {2^n t^n}
+	\]
+
+	Therefore,
+	\[ H_n(t) = (-1)^n e^{t^2} \left( P_n(t)e^{-t^2} \right) = (-1)^n P_n(t) \]
+	Since $P_n(t)$ is a polynomial of degree $n$, $H_n(t)$ is also a polynomial of degree $n$. The leading term is $(-1)^n(-2t)^n = 2^n t^n$. \\
+
+	Now let $f(t) = e^{-t^2}$. Then $f'(t) = -2t e^{-t^2} = -2t f(t)$. This gives the first-order ODE
+	\[ f'(t) + 2tf(t) = 0 \]
+	We differentiate this equation $(n+1)$ times with respect to $t$, using the Leibniz rule for the product $2tf(t)$
+	\[ \frac{d^{n+1}}{dt^{n+1}}(f') + \frac{d^{n+1}}{dt^{n+1}}(2tf) = 0 \]
+	\[ f^{(n+2)} + \sum_{k=0}^{n+1} \binom{n+1}{k} (2t)^{(k)} f^{(n+1-k)} = 0 \]
+	The derivatives of $2t$ are $(2t)'=2$ and $(2t)^{(k)}=0$ for $k \geq 2$. So the sum has only two non-zero terms
+	\[ f^{(n+2)} + \binom{n+1}{0}(2t)f^{(n+1)} + \binom{n+1}{1}(2)f^{(n)} = 0 \]
+	\[ f^{(n+2)} + 2t f^{(n+1)} + 2(n+1) f^{(n)} = 0 \]
+	Now, let $u(t) = H_n(t) = (-1)^n e^{t^2} f^{(n)}(t)$. We want to show that $u'' - 2tu' + 2nu = 0$. \\
+
+	Let's express $f^{(n)}, f^{(n+1)}, f^{(n+2)}$ in terms of $u(t)$.
+	\[ f^{(n)} = (-1)^n e^{-t^2} u \]
+	Differentiating this expression:
+	\begin{align*}
+	f^{(n+1)} &= (-1)^n \left( -2t e^{-t^2} u + e^{-t^2} u' \right) \\
+	f^{(n+2)} &= (-1)^n \left( (-2e^{-t^2} + 4t^2e^{-t^2})u - 2te^{-t^2}u' - 2te^{-t^2}u' + e^{-t^2}u'' \right) \\
+	&= (-1)^n e^{-t^2} \left( (4t^2-2)u - 4tu' + u'' \right)
+	\end{align*}
+	Substitute these into the relation $f^{(n+2)} + 2t f^{(n+1)} + 2(n+1) f^{(n)} = 0$.
+	\begin{align*}
+	0 &= (-1)^n e^{-t^2} \left[ ((4t^2-2)u - 4tu' + u'') + 2t(-2tu + u') + 2(n+1)u \right] \\
+	0 &= (-1)^n e^{-t^2} \left[ (4t^2-2)u - 4tu' + u'' - 4t^2u + 2tu' + 2nu + 2u \right]
+	\end{align*}
+	Now, we combine the terms inside the brackets:
+	\begin{align*}
+	0 &= (-1)^n e^{-t^2} \left[ u'' + (-4t+2t)u' + (4t^2-2-4t^2+2n+2)u \right] \\
+	0 &= (-1)^n e^{-t^2} \left[ u'' - 2tu' + 2nu \right]
+	\end{align*}
+	Since $(-1)^n e^{-t^2}$ is never zero, the term in the brackets must be zero
+	\[ u'' - 2tu' + 2nu = 0 \]
+	This is precisely the Hermite equation with $\alpha=n$. Thus, $H_n(t)$ is a polynomial solution of degree $n$.
+\end{proof}
+
+\begin{question*}[5]
+	Find all solutions of the ODE
+	\[
+		t^2 u''(t) + 2tu'(t) - 6u(t) = 0, \quad t>0
+	\]
+\end{question*}
+
+\begin{proof}[Solution]
+	We see that the structure of the coefficients, where the power of $t$ in each term matches the order of the derivative, identifies the given differential equations as a \textit{Cauchy-Euler equation}. \\
+
+	For a Cauchy-Euler equation, we seek solutions of the form
+	\[
+		u(t) = t^r
+	\]
+	where $r$ is a constant to be determined. We compute the first and second derivatives of this assumed solution:
+	\begin{align*}
+		u'(t) &= \frac{d}{dt}(t^r) = rt^{r-1} \\
+		u''(t) &= \frac{d}{dt}(rt^{r-1}) = r(r-1)t^{r-2}
+	\end{align*}
+
+	We substitute $u(t)$, $u'(t)$, and $u''(t)$ into the original ODE:
+	\[
+		t^2 \left( r(r-1)t^{r-2} \right) + 2t \left( rt^{r-1} \right) - 6 \left( t^r \right) = 0
+	\]
+	Simplifying the terms by combining the powers of $t$:
+	\[
+		r(r-1)t^r + 2rt^r - 6t^r = 0
+	\]
+	We can factor out the common term $t^r$:
+	\[
+		\left[ r(r-1) + 2r - 6 \right] t^r = 0
+	\]
+	Since we are given that $t > 0$, the term $t^r$ is non-zero for any finite $r$. Therefore, for the equation to hold, the expression in the brackets must be zero. This gives us the \textit{auxiliary (or characteristic) equation}:
+	\[
+		r(r-1) + 2r - 6 = 0
+	\]
+	We solve the quadratic equation for $r$:
+	\begin{align*}
+		r^2 - r + 2r - 6 &= 0 \\
+		r^2 + r - 6 &= 0
+	\end{align*}
+	Factoring the quadratic polynomial:
+	\[
+		(r+3)(r-2) = 0
+	\]
+	This yields two distinct, real roots:
+	\[
+		r_1 = -3 \quad \text{and} \quad r_2 = 2
+	\]
+	For a Cauchy-Euler equation, when the auxiliary equation yields two distinct real roots $r_1$ and $r_2$, the two fundamental (linearly independent) solutions are $u_1(t) = t^{r_1}$ and $u_2(t) = t^{r_2}$.
+	In our case, the two fundamental solutions are:
+	\begin{align*}
+		u_1(t) &= t^{-3} = \frac{1}{t^3} \\
+		u_2(t) &= t^2
+	\end{align*}
+	The general solution is the linear combination of these two fundamental solutions:
+	\[
+		u(t) = c_1 u_1(t) + c_2 u_2(t)
+	\]
+	where $c_1$ and $c_2$ are arbitrary constants.
+	Therefore, the general solution to the ODE is:
+	\[
+		\boxed{u(t) = c_1 t^{-3} + c_2 t^2}
+	\]
+	To ensure our solution is correct, we can verify that our fundamental solutions $u_1(t)$ and $u_2(t)$ individually satisfy the ODE.
+
+	\subsubsection*{Verifying $u_1(t) = t^{-3}$:}
+	\begin{align*}
+		u_1'(t) &= -3t^{-4} \\
+		u_1''(t) &= 12t^{-5}
+	\end{align*}
+	Substituting into the ODE:
+	\[
+		t^2(12t^{-5}) + 2t(-3t^{-4}) - 6(t^{-3}) = 12t^{-3} - 6t^{-3} - 6t^{-3} = 0
+	\]
+	The solution is correct.
+
+	\subsubsection*{Verifying $u_2(t) = t^2$:}
+	\begin{align*}
+		u_2'(t) &= 2t \\
+		u_2''(t) &= 2
+	\end{align*}
+	Substituting into the ODE:
+	\[
+		t^2(2) + 2t(2t) - 6(t^2) = 2t^2 + 4t^2 - 6t^2 = 0
+	\]
+	This solution is also correct. Since the ODE is linear and homogeneous, any linear combination of these solutions is also a solution.
+\end{proof}
+
+\begin{question*}[6]
+	Find all solutions of the form
+	\[
+		u(t) = |t|^r \sum_{k=0}^{\infty} c_k t^k
+	\]
+	for the ODE
+	\[
+		t^2 u''(t) + tu'(t) + \left(t^2 - \frac{1}{4}\right)u(t) = 0, \quad |t| > 0
+	\]
+\end{question*}
+
+\begin{proof}[Solution]
+	The given differential equation is a form of \textit{Bessel's equation}, $t^2 u'' + tu' + (t^2 - \nu^2)u = 0$, with $\nu^2 = 1/4$. The point $t=0$ is a \textit{regular singular point}, as we can write the ODE as 
+
+	\[
+		u'' + \frac{1}{t}u' + \left(1 - \frac{1/4}{t^2}\right)u = 0
+	\]
+
+	Now comparing with the normal form of a second-order linear ODE, we have $p(t) = 1/t$ and $q(t) = 1 - 1/(4t^2)$. The functions $tp(t) = 1$ and $t^2 q(t) = t^2 - 1/4$ are analytic at $t=0$, confirming that $t=0$ is indeed a regular singular point. \\
+
+	Now we use the \textit{Frobenius method} to find solutions of the form
+
+	\[
+		u(t) = |t|^r \sum_{k=0}^{\infty} c_k t^k
+	\]
+	where $r$ is a constant to be determined and $c_0 \neq 0$. The absolute value is included to ensure the solution is valid for both positive and negative values of $t$. We will first solve for $t>0$ and then extend the solution to $t<0$. \\	
+
+	For simplicity, we first find the solution for $t>0$, where $|t|=t$. The assumed solution form becomes:
+	\[
+		u(t) = t^r \sum_{k=0}^{\infty} c_k t^k = \sum_{k=0}^{\infty} c_k t^{k+r}
+	\]
+	where we assume $c_0 \neq 0$. We compute the derivatives:
+	\begin{align*}
+		u'(t) &= \sum_{k=0}^{\infty} (k+r) c_k t^{k+r-1} \\
+		u''(t) &= \sum_{k=0}^{\infty} (k+r)(k+r-1) c_k t^{k+r-2}
+	\end{align*}
+
+	Substituting these series into the ODE:
+	\[
+		t^2 \sum_{k=0}^{\infty} (k+r)(k+r-1) c_k t^{k+r-2} + t \sum_{k=0}^{\infty} (k+r) c_k t^{k+r-1} + \left(t^2 - \frac{1}{4}\right) \sum_{k=0}^{\infty} c_k t^{k+r} = 0
+	\]
+	Distributing the coefficients into the sums:
+	\[
+		\sum_{k=0}^{\infty} (k+r)(k+r-1) c_k t^{k+r} + \sum_{k=0}^{\infty} (k+r) c_k t^{k+r} - \frac{1}{4} \sum_{k=0}^{\infty} c_k t^{k+r} + \sum_{k=0}^{\infty} c_k t^{k+r+2} = 0
+	\]
+	We combine the terms with the same power of $t$:
+	\[
+		\sum_{k=0}^{\infty} \left[ (k+r)(k+r-1) + (k+r) - \frac{1}{4} \right] c_k t^{k+r} + \sum_{k=0}^{\infty} c_k t^{k+r+2} = 0
+	\]
+	Simplifying the expression in the brackets:
+	\[
+		(k+r)^2 - (k+r) + (k+r) - \frac{1}{4} = (k+r)^2 - \frac{1}{4}
+	\]
+	The equation becomes:
+	\[
+		\sum_{k=0}^{\infty} \left[ (k+r)^2 - \frac{1}{4} \right] c_k t^{k+r} + \sum_{k=0}^{\infty} c_k t^{k+r+2} = 0
+	\]
+	The \textbf{indicial equation} is found by setting the coefficient of the lowest power of $t$ to zero. The lowest power is $t^r$, which occurs in the first sum when $k=0$
+	\[
+		\left[ (0+r)^2 - \frac{1}{4} \right] c_0 = 0
+	\]
+	Since we assumed $c_0 \neq 0$, we must have:
+	\[
+		r^2 - \frac{1}{4} = 0 \implies r = \pm \frac{1}{2}
+	\]
+	The two possible values for the exponent are $r_1 = 1/2$ and $r_2 = -1/2$. \\
+
+	To find the relation between coefficients, we shift the index of the second sum so that the powers of $t$ match. 
+	\[
+		\sum_{k=0}^{\infty} \left[ (k+r)^2 - \frac{1}{4} \right] c_k t^{k+r} + \sum_{k=2}^{\infty} c_{k-2} t^{k+r} = 0
+	\]
+	We write out the terms for $k=0$ and $k=1$ from the first sum:
+	\[
+		\underbrace{\left[r^2 - \frac{1}{4}\right]c_0 t^r}_{k=0} + \underbrace{\left[(1+r)^2 - \frac{1}{4}\right]c_1 t^{1+r}}_{k=1} + \sum_{k=2}^{\infty} \left( \left[(k+r)^2 - \frac{1}{4}\right]c_k + c_{k-2} \right) t^{k+r} = 0
+	\]
+	By the identity principle, all coefficients must be zero.
+	\begin{enumerate}[itemsep=3pt,topsep=5pt]
+		\item $k=0$: $(r^2 - 1/4)c_0 = 0$ (the indicial equation).
+		\item $k=1$: $((1+r)^2 - 1/4)c_1 = 0$.
+		\item $k \geq 2$: $[(k+r)^2 - 1/4]c_k + c_{k-2} = 0 \implies c_k = -\frac{c_{k-2}}{(k+r)^2 - 1/4}$.
+	\end{enumerate}
+
+	Let $r = 1/2$.
+	\begin{itemize}[itemsep=3pt,topsep=5pt]
+		\item From the $k=1$ condition: $((1+\frac{1}/{2})^2 - \frac{1}{4})c_1 = (\frac{9}{4} - \frac{1}{4})c_1 = 2c_1 = 0 \implies c_1 = 0$.
+		\item The recurrence relation becomes: $c_k = -\frac{c_{k-2}}{(k+1/2)^2 - 1/4} = -\frac{c_{k-2}}{k^2+k} = -\frac{c_{k-2}}{k(k+1)}$.
+	\end{itemize}
+	Since $c_1=0$, the recurrence implies that all odd-indexed coefficients are zero ($c_3 = c_5 = \dots = 0$). We calculate the even-indexed coefficients, choosing $c_0=1$ for normalization.
+	\begin{align*}
+		c_2 &= -\frac{c_0}{2(3)} = -\frac{1}{3!} \\
+		c_4 &= -\frac{c_2}{4(5)} = -\frac{(-1/3!)}{20} = \frac{1}{120} = \frac{1}{5!} \\
+		c_6 &= -\frac{c_4}{6(7)} = -\frac{(1/5!)}{42} = -\frac{1}{5040} = -\frac{1}{7!}
+	\end{align*}
+	The general even coefficient is $c_{2m} = \frac{(-1)^m}{(2m+1)!}$. The series solution is:
+	\[
+		u_1(t) = t^{1/2} \sum_{m=0}^{\infty} c_{2m} t^{2m} = t^{1/2} \sum_{m=0}^{\infty} \frac{(-1)^m}{(2m+1)!} t^{2m}
+	\]
+	We can recognize this series. By multiplying and dividing by $t$, we get:
+	\[
+		u_1(t) = t^{-1/2} \sum_{m=0}^{\infty} \frac{(-1)^m}{(2m+1)!} t^{2m+1} = t^{-1/2} \sin(t)
+	\]
+
+	Now let $r = -1/2$.
+	\begin{itemize}[itemsep=3pt,topsep=5pt]
+		\item From the $k=1$ condition: $((1-1/2)^2 - 1/4)c_1 = (1/4 - 1/4)c_1 = 0 \cdot c_1 = 0$. This equation is satisfied for any value of $c_1$. Since we seek a second solution linearly independent from the sine-based solution, we again set $c_1=0$.
+		\item The recurrence relation becomes: $c_k = -\frac{c_{k-2}}{(k-1/2)^2 - 1/4} = -\frac{c_{k-2}}{k^2-k} = -\frac{c_{k-2}}{k(k-1)}$.
+	\end{itemize}
+	Since $c_1=0$, all odd coefficients are again zero. We calculate the even coefficients with $c_0=1$.
+	\begin{align*}
+		c_2 &= -\frac{c_0}{2(1)} = -\frac{1}{2!} \\
+		c_4 &= -\frac{c_2}{4(3)} = -\frac{(-1/2!)}{12} = \frac{1}{24} = \frac{1}{4!} \\
+		c_6 &= -\frac{c_4}{6(5)} = -\frac{(1/4!)}{30} = -\frac{1}{720} = -\frac{1}{6!}
+	\end{align*}
+	The general even coefficient is $c_{2m} = \frac{(-1)^m}{(2m)!}$. The series solution is:
+	\[
+		u_2(t) = t^{-1/2} \sum_{m=0}^{\infty} c_{2m} t^{2m} = t^{-1/2} \sum_{m=0}^{\infty} \frac{(-1)^m}{(2m)!} t^{2m}
+	\]
+	This is the Taylor series for $\cos(t)$, so:
+	\[
+		u_2(t) = t^{-1/2} \cos(t)
+	\]
+
+	The analysis for $t>0$ yielded two linearly independent solutions, $u_1(t) = t^{-1/2}\sin(t)$ and $u_2(t) = t^{-1/2}\cos(t)$. Now to extend the solution to the $t < 0$ case, we note that the ODE is invariant under the transformation $t \to -t$, because we have only even powers of $t$ in the coefficients of the solution. Thus, the same form of solutions holds for $t<0$, with the absolute value ensuring the correct behavior. Therefore, the general solution for $|t| > 0$ is:
+	\[
+		u(t) = c_1 |t|^{-1/2} \sin(t) + c_2 |t|^{-1/2} \cos(t)
+	\]
+	where $c_1$ and $c_2$ are arbitrary constants.
+\end{proof}
+
+\clearpage
+
+\begin{question*}[7]
+	Consider the ODE
+	\[
+		tu''(t) + (1-t)u'(t) + \alpha u(t) = 0
+	\]
+	where $\alpha$ is a constant.
+	\begin{enumerate}[itemsep=3pt,topsep=5pt]
+	    \item[(a)] Show that this equation has a regular singular point at $t=0$.
+	    \item[(b)] Compute the indicial polynomial and its roots.
+	    \item[(c)] Find a solution $u$ of the form
+	    \[
+	    	u(t) = |t|^r \sum_{k=0}^{\infty} c_k t^k, \quad |t|>0
+	    \]
+	    \item[(d)] Show that for every non-negative integer $\alpha=n$, there is a polynomial solution of degree $n$.
+	    \item[(e)] Show that for $\alpha=n$, the function $L_n$ defined by
+	    \[
+	    	L_n(t) = e^t \frac{d^n}{dt^n} (t^n e^{-t})
+	    \]
+	    is a polynomial solution of degree $n$.
+	\end{enumerate}
+	\textbf{Remark:} The above ODE is called the \textit{Laguerre equation} and the $L_n$'s are called the \textit{Laguerre Polynomials}.
+\end{question*}
+
+\begin{proof}[Solution]
+	To analyze the point $t=0$, we first write the ODE in the standard form $u'' + P(t)u' + Q(t)u = 0$ by dividing by $t$:
+	\[
+		u''(t) + \frac{1-t}{t}u'(t) + \frac{\alpha}{t}u(t) = 0
+	\]
+	Here, $P(t) = \frac{1-t}{t}$ and $Q(t) = \frac{\alpha}{t}$.
+	A point $t_0$ is a singular point if either $P(t)$ or $Q(t)$ is not analytic at $t_0$. In this case, both $P(t)$ and $Q(t)$ are singular at $t=0$, so $t=0$ is a singular point. \\
+
+	For a singular point $t_0$ to be a \textit{regular} singular point, the functions $(t-t_0)P(t)$ and $(t-t_0)^2Q(t)$ must both be analytic at $t_0$. Here, $t_0 = 0$. We check the limits as $t \to 0$:
+	\begin{align*}
+		p_0 &= \lim_{t \to 0} t P(t) = \lim_{t \to 0} t \left(\frac{1-t}{t}\right) = \lim_{t \to 0} (1-t) = 1 \\
+		q_0 &= \lim_{t \to 0} t^2 Q(t) = \lim_{t \to 0} t^2 \left(\frac{\alpha}{t}\right) = \lim_{t \to 0} (\alpha t) = 0
+	\end{align*}
+	Since both limits are finite, the functions $tP(t) = 1-t$ and $t^2Q(t) = \alpha t$ are analytic at $t=0$. Therefore, $t=0$ is a regular singular point of the Laguerre equation. \\
+
+	Now since $t=0$ is a regular singular point, we can use the Frobenius method. We seek a solution of the form $u(t) = t^r \sum_{k=0}^{\infty} c_k t^k = \sum_{k=0}^{\infty} c_k t^{k+r}$ for $t>0$. The derivatives are:
+	\[
+		u'(t) = \sum_{k=0}^{\infty} (k+r)c_k t^{k+r-1}, \quad u''(t) = \sum_{k=0}^{\infty} (k+r)(k+r-1)c_k t^{k+r-2}
+	\]
+	Substituting into the ODE $tu'' + (1-t)u' + \alpha u = 0$:
+	\[
+		t\sum_{k=0}^{\infty} (k+r)(k+r-1)c_k t^{k+r-2} + (1-t)\sum_{k=0}^{\infty} (k+r)c_k t^{k+r-1} + \alpha\sum_{k=0}^{\infty} c_k t^{k+r} = 0
+	\]
+	Distributing terms:
+	\[
+		\sum_{k=0}^{\infty} (k+r)(k+r-1)c_k t^{k+r-1} + \sum_{k=0}^{\infty} (k+r)c_k t^{k+r-1} - \sum_{k=0}^{\infty} (k+r)c_k t^{k+r} + \sum_{k=0}^{\infty} \alpha c_k t^{k+r} = 0
+	\]
+	The indicial equation is found from the coefficient of the lowest power of $t$. The lowest power is $t^{r-1}$, which occurs only when $k=0$ in the first two sums. Setting the coefficient of this term to zero gives:
+	\[
+		[r(r-1) + r]c_0 = 0
+	\]
+	Assuming $c_0 \neq 0$, the \textbf{indicial polynomial} is $r(r-1)+r$. The indicial equation is:
+	\[
+		r^2 - r + r = 0 \implies r^2 = 0
+	\]
+	The roots of the indicial equation are $r_1 = r_2 = 0$, a case of repeated roots. \\
+
+	We use the root $r=0$ to find one solution. For $r=0$, the series equation becomes:
+	\[
+		\sum_{k=0}^{\infty} k(k-1)c_k t^{k-1} + \sum_{k=0}^{\infty} k c_k t^{k-1} - \sum_{k=0}^{\infty} k c_k t^k + \sum_{k=0}^{\infty} \alpha c_k t^k = 0
+	\]
+	Combining the first two sums and factoring the last two:
+	\[
+		\sum_{k=0}^{\infty} k^2 c_k t^{k-1} + \sum_{k=0}^{\infty} (\alpha-k) c_k t^k = 0
+	\]
+	We combine the sums by shifting the index of the first sum:
+	\[
+		\sum_{k=0}^{\infty} \left[ (k+1)^2 c_{k+1} + (\alpha-k) c_k \right] t^k = 0
+	\]
+	For the solution to be zero everywhere, all the coefficients must be zero, giving the recurrence relation:
+	\[
+		(k+1)^2 c_{k+1} + (\alpha-k) c_k = 0 \implies c_{k+1} = \frac{k-\alpha}{(k+1)^2} c_k, \quad \text{for } k \geq 0
+	\]
+	Let's choose $c_0=1$ for a particular solution.
+	\begin{align*}
+		c_1 &= \frac{-\alpha}{1^2}c_0 = -\alpha \\
+		c_2 &= \frac{1-\alpha}{2^2}c_1 = \frac{(1-\alpha)(-\alpha)}{4} = \frac{\alpha(\alpha-1)}{4} \\
+		c_3 &= \frac{2-\alpha}{3^2}c_2 = \frac{(2-\alpha)\alpha(\alpha-1)}{36} = -\frac{\alpha(\alpha-1)(\alpha-2)}{36}
+	\end{align*}
+	The general coefficient is given by the product:
+	\[
+		c_k = \frac{(k-1-\alpha)}{k^2} c_{k-1} = \dots = \frac{(k-1-\alpha)\cdots(0-\alpha)}{(k!)^2} c_0 = \frac{(-1)^k \alpha(\alpha-1)\cdots(\alpha-k+1)}{(k!)^2}c_0 = \frac{(-1)^k}{k!} \binom{\alpha}{k} c_0
+	\]
+	The series solution is:
+	\[
+		u(t) = \sum_{k=0}^{\infty} c_k t^k = c_0 \sum_{k=0}^{\infty} \frac{(-1)^k}{k!} \binom{\alpha}{k} t^k
+	\]
+
+	Now let $\alpha=n$, where $n$ is a non-negative integer. The recurrence relation becomes:
+	\[
+		c_{k+1} = \frac{k-n}{(k+1)^2} c_k
+	\]
+	Consider the numerator $k-n$. When $k=n$, we have:
+	\[
+		c_{n+1} = \frac{n-n}{(n+1)^2} c_n = 0
+	\]
+	Since $c_{n+1}=0$, every subsequent coefficient must also be zero, because $c_{k+2}$ is a product of $c_{k+1}$ with a real factor, and so on.
+	\[
+		c_{n+2} = \frac{n+1-n}{(n+2)^2} c_{n+1} = 0, \quad c_{n+3} = 0, \dots
+	\]
+	The series solution terminates. Provided $c_n \neq 0$, the solution is a polynomial of degree $n$. The coefficient $c_n$ is:
+	\[
+		c_n = \frac{(-1)^n n(n-1)\cdots(1)}{(n!)^2}c_0 = \frac{(-1)^n n!}{(n!)^2}c_0 = \frac{(-1)^n}{n!}c_0
+	\]
+	Since $n$ is a non-negative integer, $n!$ is well-defined and non-zero. If we choose $c_0 \neq 0$, then $c_n \neq 0$. Thus, for $\alpha=n$, there exists a polynomial solution of degree precisely $n$. \\
+
+	We must show two things for $L_n(t) = e^t \frac{d^n}{dt^n} (t^n e^{-t})$:
+	\begin{enumerate}[itemsep=3pt,topsep=5pt]
+		\item $L_n(t)$ is a polynomial of degree $n$.
+		\item $L_n(t)$ satisfies the Laguerre equation $t u'' + (1-t)u' + n u = 0$, i.e., $L_n(t)$ is a solution of the Laguerre equation for $\alpha=n$.
+	\end{enumerate}
+
+	We use the general Leibniz rule for the $n$-th derivative of a product $(fg)^{(n)} = \sum_{k=0}^n \binom{n}{k} f^{(k)} g^{(n-k)}$. Let $f(t)=e^{-t}$ and $g(t)=t^n$.
+	The derivatives are $f^{(k)}(t) = (-1)^k e^{-t}$ and $g^{(n-k)}(t) = \frac{d^{n-k}}{dt^{n-k}}(t^n) = \frac{n!}{k!}t^k$.
+	\begin{align*}
+		\frac{d^n}{dt^n} (t^n e^{-t}) &= \sum_{k=0}^n \binom{n}{k} ((-1)^k e^{-t}) \left(\frac{n!}{k!}t^k\right) \\
+		&= e^{-t} \sum_{k=0}^n \frac{n!}{k!(n-k)!} (-1)^k \frac{n!}{k!} t^k
+	\end{align*}
+	Let's denote the sum by $P_n(t)$. This is a polynomial in $t$. The highest power of $t$ is $t^n$, occurring when $k=n$. The coefficient of $t^n$ is $\binom{n}{n}(-1)^n \frac{n!}{n!} = (-1)^n$. So $P_n(t)$ is a polynomial of degree $n$.
+	Now, substituting this back into the definition of $L_n(t)$:
+	\[
+		L_n(t) = e^t \left( e^{-t} P_n(t) \right) = P_n(t)
+	\]
+	Thus, $L_n(t)$ is a polynomial of degree $n$. \\
+
+	Now let $v(t) = t^n e^{-t}$. We seek a simple ODE that $v(t)$ satisfies.
+	\[
+		v'(t) = nt^{n-1}e^{-t} - t^n e^{-t}
+	\]
+	Multiplying by $t$ gives:
+	\[
+		tv'(t) = nt^n e^{-t} - t^{n+1}e^{-t} = n v(t) - t v(t) = (n-t)v(t)
+	\]
+	So, $v(t)$ satisfies the first-order ODE:
+	\[
+		tv' - (n-t)v = 0
+	\]
+	We now differentiate this equation $(n+1)$ times with respect to $t$, using the Leibniz rule.
+	\begin{align*}
+		\frac{d^{n+1}}{dt^{n+1}}(tv') - \frac{d^{n+1}}{dt^{n+1}}((n-t)v) &= 0 \\
+		\left[t v^{(n+2)} + (n+1)v^{(n+1)}\right] - \left[(n-t)v^{(n+1)} - (n+1)v^{(n)}\right] &= 0 \\
+		t v^{(n+2)} + (n+1)v^{(n+1)} - (n-t)v^{(n+1)} + (n+1)v^{(n)} &= 0 \\
+		t v^{(n+2)} + (t+1)v^{(n+1)} + (n+1)v^{(n)} &= 0
+	\end{align*}
+	This is a key identity that must be satisfied by $v(t) = t^n e^{-t}$.
+	Now let $u(t) = L_n(t) = e^t v^{(n)}(t)$. We compute its derivatives:
+	\begin{align*}
+		u'(t) &= e^t v^{(n)}(t) + e^t v^{(n+1)}(t) \\
+		u''(t) &= e^t v^{(n)}(t) + 2e^t v^{(n+1)}(t) + e^t v^{(n+2)}(t)
+	\end{align*}
+	Substitute these into the left-hand side of the Laguerre equation, $tu'' + (1-t)u' + nu$:
+	\begin{align*}
+		&t \left[e^t(v^{(n)} + 2v^{(n+1)} + v^{(n+2)})\right] + (1-t)\left[e^t(v^{(n)} + v^{(n+1)})\right] + n \left[e^t v^{(n)}\right] \\
+		&= e^t \left[ t(v^{(n)} + 2v^{(n+1)} + v^{(n+2)}) + (1-t)(v^{(n)} + v^{(n+1)}) + n v^{(n)} \right]
+	\end{align*}
+	We collect terms based on the derivative of $v$:
+	\begin{align*}
+		&= e^t \left[ t v^{(n+2)} + (2t + 1-t)v^{(n+1)} + (t + 1-t + n)v^{(n)} \right] \\
+		&= e^t \left[ t v^{(n+2)} + (t+1)v^{(n+1)} + (n+1)v^{(n)} \right]
+	\end{align*}
+	From our previous differentiation, we proved that the expression in the brackets is identically zero.
+	\[
+		= e^t [0] = 0
+	\]
+	This confirms that $u(t)=L_n(t)$ satisfies the Laguerre equation for $\alpha=n$. Since we already showed it is a polynomial of degree $n$, the proof is complete.
+\end{proof}
+
+% \begin{question*}[8]
+% 	Consider the differential equation
+% 	\[
+% 		2t(1+t)u''(t) + (3+t)u'(t) - tu(t) = 0
+% 	\]
+% 	\begin{enumerate}[itemsep=3pt,topsep=5pt]
+% 	    \item[(a)] Check if $t=0$ and $t=-1$ are regular singular points.
+% 	    \item[(b)] Find the indicial equations and their roots at both singular points $t=0$ and $t=-1$.
+% 	    \item[(c)] Find two linearly independent solutions of the ODE around $t=0$, i.e., for $0 < |t| < R$, for some $R > 0$.
+% 	    \item[(d)] Find a solution of the ODE around $t=-1$, i.e., for $0 < |t+1| < \rho$, for some $\rho > 0$. Can another linearly independent solution be found around $t=-1$?
+% 	\end{enumerate}
+% \end{question*}
+
+% \begin{proof}[Solution]
+
+% \end{proof}
+
+\end{document}
