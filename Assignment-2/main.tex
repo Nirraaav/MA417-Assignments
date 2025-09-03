@@ -97,7 +97,7 @@
 	Since $W(0) = 1 \neq 0$, the solutions $u_1(t)$ and $u_2(t)$ are linearly independent.
 
 	\subsubsection*{Radius of Convergence}
-	The standard form of the ODE is $u'' + P(t)u' + Q(t)u = 0$, where $P(t)=-t$ and $Q(t)=1$. Both $P(t)$ and $Q(t)$ are polynomials, which are analytic functions on the entire complex plane. A fundamental theorem of differential equations states that the radius of convergence of a power series solution centered at an ordinary point $t_0$ is at least as large as the distance from $t_0$ to the nearest singularity of $P(t)$ or $Q(t)$. Since there are no singularities in the finite plane, the radius of convergence is infinite. \\
+	The standard form of the ODE is $u'' + P(t)u' + Q(t)u = 0$, where $P(t)=-t$ and $Q(t)=1$. Both $P(t)$ and $Q(t)$ are polynomials, which are analytic functions on the entire complex plane. We know from a theorem proved in class that that the radius of convergence of a power series solution centered at an ordinary point $t_0$ is at least as large as the distance from $t_0$ to the nearest singularity of $P(t)$ or $Q(t)$. Since there are no singularities in the finite plane, the radius of convergence is infinite. \\
 
 	Therefore, both series solutions converge for all $t \in \mathbb{R}$. We could also get the same conclusion using ratio test as follows: \\
 
@@ -153,13 +153,31 @@
 	    u(t) &= (c_0 + c_4 t^4 + c_8 t^8 + \dots) + (c_1 t + c_5 t^5 + c_9 t^9 + \dots) \\
 	    &= c_0 \left(1 - \frac{1}{12}t^4 + \frac{5}{672}t^8 - \dots\right) + c_1 \left(t - \frac{1}{10}t^5 + \frac{1}{120}t^9 - \dots\right)
 	\end{align*}
-	The two linearly independent solutions are:
+	The two solutions are:
 	\begin{align*}
 	    u_1(t) &= 1 - \frac{1}{12}t^4 + \frac{5}{672}t^8 - \dots \\
 	    u_2(t) &= t - \frac{1}{10}t^5 + \frac{1}{120}t^9 - \dots
 	\end{align*}
 
-	The standard form of the ODE is $u'' + P(t)u' + Q(t)u = 0$, where $P(t)=t^3$ and $Q(t)=t^2$. Both $P(t)$ and $Q(t)$ are polynomials, which are analytic functions on the entire complex plane. A fundamental theorem of differential equations states that the radius of convergence of a power series solution centered at an ordinary point $t_0$ is at least as large as the distance from $t_0$ to the nearest singularity of $P(t)$ or $Q(t)$. Since there are no singularities in the finite plane, the radius of convergence is infinite. \\
+	We prove that they are linearly independent in the same way as in part (a). We compute the Wronskian $W(u_1, u_2)(t)$ and evaluate it at $t=0$.
+
+	\begin{align*}
+		u_1(t) &= 1 - \frac{1}{12}t^4 + \dots & \implies u_1(0) = 1 \\
+		u_1'(t) &= -\frac{1}{3}t^3 + \dots & \implies u_1'(0) = 0 \\
+		u_2(t) &= t - \frac{1}{10}t^5 + \dots & \implies u_2(0) = 0 \\
+		u_2'(t) &= 1 - \frac{1}{2}t^4 + \dots & \implies u_2'(0) = 1
+	\end{align*}
+
+	The Wronskian at $t=0$ is:
+	\[
+		W(u_1, u_2)(0) = \begin{vmatrix} u_1(0) & u_2(0) \\ u_1'(0) & u_2'(0) \end{vmatrix} = \begin{vmatrix} 1 & 0 \\ 0 & 1 \end{vmatrix} = (1)(1) - (0)(0) = 1
+	\]
+
+	Since $W(0) = 1 \neq 0$, the solutions $u_1(t)$ and $u_2(t)$ are linearly independent.
+
+	\subsubsection*{Radius of Convergence}
+
+	The standard form of the ODE is $u'' + P(t)u' + Q(t)u = 0$, where $P(t)=t^3$ and $Q(t)=t^2$. Both $P(t)$ and $Q(t)$ are polynomials, which are analytic functions on the entire complex plane. We know from a theorem proved in class that that the radius of convergence of a power series solution centered at an ordinary point $t_0$ is at least as large as the distance from $t_0$ to the nearest singularity of $P(t)$ or $Q(t)$. Since there are no singularities in the finite plane, the radius of convergence is infinite. \\
 
 	Therefore, both series solutions converge for all $t \in \mathbb{R}$. We could also get the same conclusion using ratio test as follows: \\
 
@@ -180,7 +198,7 @@
 	Hence, both series converge for all real $t$.
 \end{proof}
 
-\clearpage
+% \clearpage
 
 \begin{question*}[2]
 	Find the solution of the ODE
@@ -390,7 +408,7 @@
 	% now to prove that the radius of convergence is 1, around t=0
 	\subsubsection*{Radius of Convergence}
 
-	The standard form of the ODE is $u'' + P(t)u' + Q(t)u = 0$, where $P(t) = \frac{-t}{1-t^2}$ and $Q(t) = \frac{\alpha^2}{1-t^2}$. Both $P(t)$ and $Q(t)$ have singularities at $t = \pm 1$. The radius of convergence of a power series solution centered at an ordinary point $t_0$ is at least as large as the distance from $t_0$ to the nearest singularity of $P(t)$ or $Q(t)$. Since we are centering our series at $t_0=0$, the distance to the nearest singularity (at $t=1$ or $t=-1$) is 1. Therefore, the radius of convergence for both series solutions is at least 1. 
+	The standard form of the ODE is $u'' + P(t)u' + Q(t)u = 0$, where $P(t) = \frac{-t}{1-t^2}$ and $Q(t) = \frac{\alpha^2}{1-t^2}$. Both $P(t)$ and $Q(t)$ have singularities at $t = \pm 1$. The radius of convergence of a power series solution centered at an ordinary point $t_0$ is at least as large as the distance from $t_0$ to the nearest singularity of $P(t)$ or $Q(t)$. Since we are centering our series at $t_0=0$, the distance to the nearest singularity (at $t=1$ or $t=-1$) is 1. Therefore, the radius of convergence for both series solutions is at least 1. \\
 
 	Now let $\alpha = n$, where $n$ is a non-negative integer. The recurrence relation becomes
 	\[
@@ -531,7 +549,7 @@
 	Since $c_{n+2}=0$, it follows from the recurrence that all subsequent coefficients in the same sequence (i.e., $c_{n+4}, c_{n+6}, \dots$) will also be zero. This means one of the series solutions terminates, resulting in a polynomial. \\
 
 	We consider two cases based on the parity of $n$:
-	\begin{itemize}
+	\begin{itemize}[itemsep=3pt,topsep=10pt]
 	    \item {Case 1: $n$ is an even integer.} \\
 	    
 	    Let $n=2m$ for some integer $m \geq 0$. We choose the even solution by setting $c_0 \neq 0$ and $c_1=0$. All odd coefficients are zero. The even coefficients are generated until $c_{2m} = c_n$. The next even coefficient is $c_{n+2} = c_{2m+2}$, which is zero. Thus, all higher even coefficients are zero. The series terminates, and the solution is a polynomial of degree $n$.
@@ -837,7 +855,7 @@
 	where $c_1$ and $c_2$ are arbitrary constants.
 \end{proof}
 
-\clearpage
+% \clearpage
 
 \begin{question*}[7]
 	Consider the ODE
