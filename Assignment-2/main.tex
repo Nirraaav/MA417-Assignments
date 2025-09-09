@@ -97,7 +97,9 @@
 	Since $W(0) = 1 \neq 0$, the solutions $u_1(t)$ and $u_2(t)$ are linearly independent.
 
 	\subsubsection*{Radius of Convergence}
-	The standard form of the ODE is $u'' + P(t)u' + Q(t)u = 0$, where $P(t)=-t$ and $Q(t)=1$. Both $P(t)$ and $Q(t)$ are polynomials, which are analytic functions on the entire complex plane. We know from a theorem proved in class that that the radius of convergence of a power series solution centered at an ordinary point $t_0$ is at least as large as the distance from $t_0$ to the nearest singularity of $P(t)$ or $Q(t)$. Since there are no singularities in the finite plane, the radius of convergence is infinite. \\
+	% The standard form of the ODE is $u'' + P(t)u' + Q(t)u = 0$, where $P(t)=-t$ and $Q(t)=1$. Both $P(t)$ and $Q(t)$ are polynomials, which are analytic functions on the entire complex plane. We know from a theorem proved in class that that the radius of convergence of a power series solution centered at an ordinary point $t_0$ is at least as large as the distance from $t_0$ to the nearest singularity of $P(t)$ or $Q(t)$. Since there are no singularities in the finite plane, the radius of convergence is infinite. \\
+
+	Since all coefficient functions in the ODE are analytic, the series we obtain as solution to the ODE will converge for all $t \in \R$ by the result on uniqueness and analyticity of solutions to linear ODEs with analytic coefficients, which we proved in class.	Another way to see this is as follows: The standard form of the ODE is $u'' + P(t)u' + Q(t)u = 0$, where $P(t)=-t$ and $Q(t)=1$. Both $P(t)$ and $Q(t)$ are polynomials, which are analytic functions on the entire complex plane. We know from a theorem proved in class that that the radius of convergence of a power series solution centered at an ordinary point $t_0$ is at least as large as the distance from $t_0$ to the nearest singularity of $P(t)$ or $Q(t)$. Since there are no singularities in the finite plane, the radius of convergence is infinite. \\
 
 	Therefore, both series solutions converge for all $t \in \mathbb{R}$. We could also get the same conclusion using ratio test as follows: \\
 
@@ -177,7 +179,7 @@
 
 	\subsubsection*{Radius of Convergence}
 
-	The standard form of the ODE is $u'' + P(t)u' + Q(t)u = 0$, where $P(t)=t^3$ and $Q(t)=t^2$. Both $P(t)$ and $Q(t)$ are polynomials, which are analytic functions on the entire complex plane. We know from a theorem proved in class that that the radius of convergence of a power series solution centered at an ordinary point $t_0$ is at least as large as the distance from $t_0$ to the nearest singularity of $P(t)$ or $Q(t)$. Since there are no singularities in the finite plane, the radius of convergence is infinite. \\
+	Since all coefficient functions in the ODE are analytic, the series we obtain as solution to the ODE will converge for all $t \in \R$ by the result on uniqueness and analyticity of solutions to linear ODEs with analytic coefficients, which we proved in class. Another way to see the same result is as follows: The standard form of the ODE is $u'' + P(t)u' + Q(t)u = 0$, where $P(t)=t^3$ and $Q(t)=t^2$. Both $P(t)$ and $Q(t)$ are polynomials, which are analytic functions on the entire complex plane. We know from a theorem proved in class that that the radius of convergence of a power series solution centered at an ordinary point $t_0$ is at least as large as the distance from $t_0$ to the nearest singularity of $P(t)$ or $Q(t)$. Since there are no singularities in the finite plane, the radius of convergence is infinite. \\
 
 	Therefore, both series solutions converge for all $t \in \mathbb{R}$. We could also get the same conclusion using ratio test as follows: \\
 
@@ -302,7 +304,7 @@
 	\[
 		u(t) = 1 + t - \frac{1}{2}t^2 - \frac{1}{6}t^3 + \frac{1}{8}t^4 + \frac{7}{120}t^5 - \frac{13}{240}t^6 - \frac{7}{240}t^7 - \dots
 	\]
-	This is the power series solution to the initial value problem.
+	This is the power series solution to the initial value problem. For finding radius of convergence of the power series, we use the following argument: The standard form of the ODE is $u'' + P(t)u' + Q(t)u = 0$, where $P(t)=0$ and $Q(t)=\frac{1}{1+t^2}$. Both $P(t)$ and $Q(t)$ are analytic functions on the entire complex plane except for singularities of $Q(t)$ at $t=i$ and $t=-i$. We know from a theorem proved in class that that the radius of convergence of a power series solution centered at an ordinary point $t_0$ can be proved to be exactly equal to the distance from $t_0$ to the nearest singularity of $P(t)$ or $Q(t)$. Since the nearest singularities to $t_0=0$ are at $t=i$ and $t=-i$, both at a distance of 1 from the origin, the radius of convergence is 1. \\
 \end{proof}
 
 \begin{question*}[3]
@@ -408,7 +410,7 @@
 	% now to prove that the radius of convergence is 1, around t=0
 	\subsubsection*{Radius of Convergence}
 
-	The standard form of the ODE is $u'' + P(t)u' + Q(t)u = 0$, where $P(t) = \frac{-t}{1-t^2}$ and $Q(t) = \frac{\alpha^2}{1-t^2}$. Both $P(t)$ and $Q(t)$ have singularities at $t = \pm 1$. The radius of convergence of a power series solution centered at an ordinary point $t_0$ is at least as large as the distance from $t_0$ to the nearest singularity of $P(t)$ or $Q(t)$. Since we are centering our series at $t_0=0$, the distance to the nearest singularity (at $t=1$ or $t=-1$) is 1. Therefore, the radius of convergence for both series solutions is at least 1. \\
+	The standard form of the ODE is $u'' + P(t)u' + Q(t)u = 0$, where $P(t) = \frac{-t}{1-t^2}$ and $Q(t) = \frac{\alpha^2}{1-t^2}$. Both $P(t)$ and $Q(t)$ have singularities at $t = \pm 1$. The radius of convergence of a power series solution centered at an ordinary point $t_0$ is equal to the distance from $t_0$ to the nearest singularity of $P(t)$ or $Q(t)$. Since we are centering our series at $t_0=0$, the distance to the nearest singularity (at $t=1$ or $t=-1$) is 1. Therefore, the radius of convergence for both series solutions is 1. Hence the power series solutions converge for all $t \in (-1,1)$. \\
 
 	Now let $\alpha = n$, where $n$ is a non-negative integer. The recurrence relation becomes
 	\[
@@ -439,7 +441,7 @@
 	\]
 	This causes the series for $u_2(t)$ to terminate, resulting in a polynomial of degree $n$. The even solution, $u_1(t)$, remains an infinite series as $k^2-n^2$ is never zero for an even integer $k$. \\
 
-	In conclusion, for any non-negative integer $\alpha=n$, one of the two linearly independent solutions to the Chebyshev equation is a polynomial of degree $n$.
+	In conclusion, for any non-negative integer $\alpha=n$, one of the two linearly independent solutions to the Chebyshev equation is a polynomial of degree $n$. 
 
 \end{proof}
 
@@ -669,7 +671,7 @@
 	\[
 		\left[ r(r-1) + 2r - 6 \right] t^r = 0
 	\]
-	Since we are given that $t > 0$, the term $t^r$ is non-zero for any finite $r$. Therefore, for the equation to hold, the expression in the brackets must be zero. This gives us the \textit{auxiliary (or characteristic) equation}:
+	Since we are given that $t > 0$, the term $t^r$ is non-zero for any finite $r$. Therefore, for the equation to hold, the expression in the brackets must be zero. This gives us the \textit{characteristic equation}:
 	\[
 		r(r-1) + 2r - 6 = 0
 	\]
@@ -678,10 +680,6 @@
 		r^2 - r + 2r - 6 &= 0 \\
 		r^2 + r - 6 &= 0
 	\end{align*}
-	Factoring the quadratic polynomial:
-	\[
-		(r+3)(r-2) = 0
-	\]
 	This yields two distinct, real roots:
 	\[
 		r_1 = -3 \quad \text{and} \quad r_2 = 2
@@ -689,7 +687,7 @@
 	For a Cauchy-Euler equation, when the auxiliary equation yields two distinct real roots $r_1$ and $r_2$, the two fundamental (linearly independent) solutions are $u_1(t) = t^{r_1}$ and $u_2(t) = t^{r_2}$.
 	In our case, the two fundamental solutions are:
 	\begin{align*}
-		u_1(t) &= t^{-3} = \frac{1}{t^3} \\
+		u_1(t) &= t^{-3} \\
 		u_2(t) &= t^2
 	\end{align*}
 	The general solution is the linear combination of these two fundamental solutions:
@@ -850,9 +848,9 @@
 
 	The analysis for $t>0$ yielded two linearly independent solutions, $u_1(t) = t^{-1/2}\sin(t)$ and $u_2(t) = t^{-1/2}\cos(t)$. Now to extend the solution to the $t < 0$ case, we note that the ODE is invariant under the transformation $t \to -t$, because we have only even powers of $t$ in the coefficients of the solution. Thus, the same form of solutions holds for $t<0$, with the absolute value ensuring the correct behavior. Therefore, the general solution for $|t| > 0$ is:
 	\[
-		u(t) = c_1 |t|^{-1/2} \sin(t) + c_2 |t|^{-1/2} \cos(t)
+		u(t) = C_1 |t|^{-1/2} \sin(t) + C_2 |t|^{-1/2} \cos(t)
 	\]
-	where $c_1$ and $c_2$ are arbitrary constants.
+	where $C_1$ and $C_2$ are arbitrary constants.
 \end{proof}
 
 % \clearpage
