@@ -1,0 +1,215 @@
+\documentclass{article}
+
+\newcommand{\myname}{Nirav Rajendra Bhattad}
+\newcommand{\myrollnumber}{23B3307}
+\newcommand{\topicname}{MA417: Assignment 3}
+
+\title{MA417: Assignment 3}
+\author{Nirav Rajendra Bhattad (23B3307)}
+\date{\today}
+
+\usepackage{nirav}
+
+\begin{document}
+
+\renewcommand{\theequation}{\arabic{equation}} % Reset equation numbering
+\setcounter{equation}{0} % Start equation numbering from 1
+
+\thispagestyle{empty}
+
+\maketitle
+% \tableofcontents
+
+\begin{question*}[1]
+	Discuss the uniqueness and existence of solutions for the following ODEs. Also determine the maximal intervals of existence.
+	\begin{enumerate}
+	    \item[(a)] $y' = y^{\frac{1}{2}}, \quad y(0) = 1$.
+	    \item[(b)] $y' = y^{\frac{1}{3}}, \quad y(0) = 1$.
+	\end{enumerate}
+\end{question*}
+
+We will first establish the local existence of a solution for each IVP using Peano's Existence Theorem, and then we will analyze uniqueness using the Picard-Lindelöf Theorem and determine the maximal interval of existence using the blow-up/escape alternative (Theorem 7.5 in Prof. Mukherjee's Notes)
+
+\begin{proof}[Solution for part (a)]
+	The IVP is of the form $y' = f(t, y)$ with $f(t, y) = \sqrt{y}$ and the initial condition $(t_0, y_0) = (0, 1)$.
+
+	\begin{enumerate}
+	    \item \textbf{Existence}: We apply Peano's Existence Theorem. The function $f(t, y) = \sqrt{y}$ is continuous for $y \ge 0$. We define a Peano rectangle $\mathcal{R}$ around the initial point $(0, 1)$ by choosing $a=1$ and $b=\frac{1}{2}$.
+	    $$ \mathcal{R} = \left\{(t, y) : |t - 0| \le 1, |y - 1| \le \frac{1}{2} \right\} = [-1, 1] \times [\frac{1}{2}, \frac{3}{2}] $$
+	    On this rectangle, $f$ is continuous. We find the bound $M$:
+	    $$ M = \sup_{(t,y) \in \mathcal{R}} ||f(t,y)|| = \sup_{y \in [\frac{1}{2}, \frac{3}{2}]} \sqrt{y} = \sqrt{\frac{3}{2}} $$
+	    The theorem guarantees a solution exists for at least the time interval $h = \min\{a, \frac{b}{M}\}$.
+	    $$ h = \min\left\{1, \frac{\frac{1}{2}}{\sqrt{\frac{3}{2}}}\right\} = \min\left\{1, \frac{1}{2\sqrt{\frac{3}{2}}}\right\} = \min\left\{1, \frac{1}{\sqrt{6}}\right\} = \frac{1}{\sqrt{6}} $$
+	    Thus, existence of at least one solution is guaranteed on the interval $[ -\frac{1}{\sqrt{6}}, \frac{1}{\sqrt{6}} ]$.
+
+	    \item \textbf{Uniqueness}: To prove uniqueness, we check the stronger conditions of the Picard-Lindelöf Theorem. The partial derivative of $f$ is:
+	    $$ \frac{\partial f}{\partial y} = \frac{1}{2\sqrt{y}} $$
+	    This derivative is continuous and bounded on our chosen rectangle $\mathcal{R}$, since $y \ge \frac{1}{2} > 0$. This implies $f$ is locally Lipschitz in $y$. Therefore, the local solution is unique.
+	\end{enumerate}
+
+	% \paragraph{Solving the Initial Value Problem}
+	Now we solve the Initial Value Problem. Notice that the ODE is separable. For $y>0$:
+	\begin{align*}
+	    \frac{dy}{dt} &= y^{\frac{1}{2}} \implies \int y^{-\frac{1}{2}} dy = \int dt \implies 2y^{\frac{1}{2}} = t + C
+	\end{align*}
+	Applying the initial condition $y(0) = 1$: $2(1)^{\frac{1}{2}} = 0 + C \implies C = 2$.
+	The unique solution is: $y(t) = \left( \frac{t+2}{2} \right)^2 = \frac{1}{4}(t+2)^2$. \\
+
+	The maximal solution exists on an interval $(\alpha, \beta)$. The domain where $f$ is locally Lipschitz is $D = \mathbb{R} \times (0, \infty)$. As $t \to -2^+$, our solution $y(t)$ approaches $0$, so the trajectory $(t, y(t))$ approaches the boundary of $D$. By Theorem 7.5 of Prof. Mukherjee's Notes (escape to the boundary), the interval cannot extend past $t=-2$, so $\alpha = -2$. The solution does not blow up for any finite $t>0$, so $\beta = \infty$. The maximal interval of existence is $(-2, \infty)$.
+\end{proof}
+
+\begin{proof}[Solution for part (b)]
+	The IVP has $f(t, y) = y^{\frac{1}{3}}$ with $(t_0, y_0) = (0, 1)$.
+
+	\begin{enumerate}
+	    \item \textbf{Existence}: We use Peano's Existence Theorem. The function $f(t, y) = y^{\frac{1}{3}}$ is continuous everywhere. We choose the same Peano rectangle as before, with $a=1$ and $b=\frac{1}{2}$:
+	    $$ \mathcal{R} = [-1, 1] \times [\frac{1}{2}, \frac{3}{2}] $$
+	    On this rectangle, we find the bound $M$:
+	    $$ M = \sup_{(t,y) \in \mathcal{R}} ||f(t,y)|| = \sup_{y \in [\frac{1}{2}, \frac{3}{2}]} y^{\frac{1}{3}} = \left(\frac{3}{2}\right)^{\frac{1}{3}} $$
+	    A solution is guaranteed to exist for the time interval $h = \min\{a, \frac{b}{M}\}$.
+	    $$ h = \min\left\{1, \frac{\frac{1}{2}}{(\frac{3}{2})^{1/3}}\right\} = \frac{1}{2(\frac{3}{2})^{1/3}} $$
+	    Thus, existence is guaranteed on $[-h, h]$.
+
+	    \item \textbf{Uniqueness}: The partial derivative is $\frac{\partial f}{\partial y} = \frac{1}{3}y^{-\frac{2}{3}}$, which is continuous and bounded on $\mathcal{R}$ since $y$ is bounded away from $0$. Therefore, $f$ is locally Lipschitz, and by the Picard-Lindelöf Theorem, the local solution is unique.
+	\end{enumerate}
+
+	Now we solve the Initial Value Problem. Notice that the ODE is separable. For $y \neq 0$:
+	\begin{align*}
+	\frac{dy}{dt} &= y^{\frac{1}{3}} \implies \int y^{-\frac{1}{3}} dy = \int dt \implies \frac{3}{2}y^{\frac{2}{3}} = t + C
+	\end{align*}
+	Applying the initial condition $y(0) = 1$: $\frac{3}{2}(1)^{\frac{2}{3}} = 0 + C \implies C = \frac{3}{2}$.
+	The unique solution is: $y(t) = \left( \frac{2}{3}t + 1 \right)^{\frac{3}{2}}$. \\
+
+	The domain where $f$ is locally Lipschitz is $D = \mathbb{R} \times (\mathbb{R} \; \setminus \; \{0\})$. The solution is real and positive for $t > -\frac{3}{2}$. As $t \to (-\frac{3}{2})^+$, the solution $y(t)$ approaches $0$, so the trajectory approaches the boundary of the domain component $\mathbb{R} \times (0, \infty)$. By Theorem 7.5 of Prof. Mukherjee's Notes (escape to the boundary), $\alpha = -\frac{3}{2}$. The solution does not blow up for finite $t>0$, so $\beta = \infty$. The maximal interval of existence is $(-\frac{3}{2}, \infty)$.
+\end{proof}
+
+\begin{question*}[2]
+	\begin{enumerate}
+	    \item[(a)] Let $\sigma$ be a $C^1(\mathbb{R})$ function satisfying the inequality
+	    $$ |\sigma'(x)| \le K \sigma(x), \quad -\infty < x < \infty, $$
+	    where $K > 0$ is a constant. Then show that
+	    $$ \sigma(a)e^{-K|x-a|} \le \sigma(x) \le \sigma(a)e^{K|x-a|}, \quad \text{for any } a \in (-\infty, +\infty). $$
+	    
+	    \item[(b)] Consider the IVP
+	    $$ y'(x) = f(x, y(x)), \quad y(x_0) = y_0, $$
+	    where $f: \mathbb{R} \times \mathbb{R} \to \mathbb{R}$ satisfies $|f(x, y_1) - f(x, y_2)| \le K|y_1 - y_2|$ for all $x, y_1, y_2 \in \mathbb{R}$ and is continuous in $x$. Prove that the IVP has a unique solution. (Hint: Can one choose a suitable $\sigma$ in (a)?).
+	    
+	    \item[(c)] Suppose the function $f$ in (b) satisfies $|f(x, y_1) - f(x, y_2)| \le K|y_1 - y_2||\log|y_1 - y_2||$ and is continuous in $x$. What can you say about existence and uniqueness of solutions?
+	\end{enumerate}
+\end{question*}
+
+\begin{proof}[Proof for part (a)]
+	We are given a $C^1$ function $\sigma(x)$ such that $|\sigma'(x)| \le K\sigma(x)$ for some constant $K>0$. Note that we must have $\sigma(x) \ge 0$ for all $x$. If $\sigma(a)=0$ for some $a$, our proof will show that $\sigma(x)=0$ for all $x$, in which case the desired inequality holds trivially. \\
+
+	The given inequality is equivalent to the pair of differential inequalities:
+	\begin{align}
+	    \sigma'(x) &\le K\sigma(x) \label{eq:a1} \\
+	    \sigma'(x) &\ge -K\sigma(x) \label{eq:a2}
+	\end{align}
+
+	From \eqref{eq:a1}, we have $\sigma'(x) - K\sigma(x) \le 0$. Multiplying by the integrating factor $e^{-Kx}$ gives $$\frac{d}{dx} \left( \sigma(x)e^{-Kx} \right) \le 0$$. This implies that the function $g(x) = \sigma(x)e^{-Kx}$ is non-increasing. \\
+
+	From \eqref{eq:a2}, we have $\sigma'(x) + K\sigma(x) \ge 0$. Multiplying by the integrating factor $e^{Kx}$ gives $$\frac{d}{dx} \left( \sigma(x)e^{Kx} \right) \ge 0$$. This implies that the function $h(x) = \sigma(x)e^{Kx}$ is non-decreasing. \\
+
+	We now consider two cases for any $a \in \mathbb{R}$.
+
+	\textbf{Case 1: $x \ge a$}.
+	\begin{itemize}
+	    \item Since $g(x)$ is non-increasing, $g(x) \le g(a) \implies \sigma(x)e^{-Kx} \le \sigma(a)e^{-Ka} \implies \sigma(x) \le \sigma(a)e^{K(x-a)}$. As $x-a = |x-a|$, we have $\sigma(x) \le \sigma(a)e^{K|x-a|}$.
+	    \item Since $h(x)$ is non-decreasing, $h(x) \ge h(a) \implies \sigma(x)e^{Kx} \ge \sigma(a)e^{Ka} \implies \sigma(x) \ge \sigma(a)e^{-K(x-a)}$. As $x-a = |x-a|$, we have $\sigma(x) \ge \sigma(a)e^{-K|x-a|}$.
+	\end{itemize}
+
+	\textbf{Case 2: $x < a$}.
+	\begin{itemize}
+	    \item Since $g(x)$ is non-increasing, $g(x) \ge g(a) \implies \sigma(x)e^{-Kx} \ge \sigma(a)e^{-Ka} \implies \sigma(x) \ge \sigma(a)e^{K(x-a)}$. As $x-a = -|x-a|$, we have $\sigma(x) \ge \sigma(a)e^{-K|x-a|}$.
+	    \item Since $h(x)$ is non-decreasing, $h(x) \le h(a) \implies \sigma(x)e^{Kx} \le \sigma(a)e^{Ka} \implies \sigma(x) \le \sigma(a)e^{-K(x-a)}$. As $x-a = -|x-a|$, we have $\sigma(x) \le \sigma(a)e^{K|x-a|}$.
+	\end{itemize}
+
+	Combining both cases establishes the desired inequality for all $x \in \mathbb{R}$:
+	$$ \sigma(a)e^{-K|x-a|} \le \sigma(x) \le \sigma(a)e^{K|x-a|} $$
+
+	\hrulefill
+
+	\subsection*{(b) Uniqueness of Solution for a Lipschitz IVP}
+	Let $y_1(x)$ and $y_2(x)$ be two solutions to the IVP on an interval $I$ containing $x_0$.
+	Let $\sigma(x) = (y_1(x) - y_2(x))^2$. Then $\sigma(x)$ is a non-negative $C^1$ function.
+	Its derivative is $\sigma'(x) = 2(y_1 - y_2)(y_1' - y_2') = 2(y_1 - y_2)(f(x, y_1) - f(x, y_2))$.
+	Using the global Lipschitz condition on $f$:
+	\begin{align*}
+	    |\sigma'(x)| &= 2|y_1 - y_2| \cdot |f(x, y_1) - f(x, y_2)| \\
+	    &\le 2|y_1 - y_2| \cdot (K|y_1 - y_2|) = 2K (y_1 - y_2)^2 = 2K \sigma(x)
+	\end{align*}
+	This is the inequality from part (a) with constant $2K$. Applying the result with $a=x_0$:
+	$$ \sigma(x_0)e^{-2K|x-x_0|} \le \sigma(x) \le \sigma(x_0)e^{2K|x-x_0|} $$
+	By the initial condition, $y_1(x_0) = y_2(x_0) = y_0$, so $\sigma(x_0) = (y_0 - y_0)^2 = 0$.
+	The inequality becomes $0 \le \sigma(x) \le 0$, which implies $\sigma(x) \equiv 0$.
+	Since $\sigma(x) = (y_1(x) - y_2(x))^2 = 0$, it follows that $y_1(x) = y_2(x)$ for all $x \in I$. The solution is unique.
+
+	\hrulefill
+
+	\subsection*{(c) Existence and Uniqueness under a Weaker Condition}
+	We are given the condition $|f(x, y_1) - f(x, y_2)| \le K|y_1 - y_2||\log|y_1 - y_2||$.
+
+	\textbf{Existence}:
+	Since $\lim_{r\to 0^+} r|\log r| = 0$, the condition implies that $f$ is continuous in its second variable $y$. Given that $f$ is also continuous in $x$, it follows that $f(x,y)$ is a continuous function on $\mathbb{R} \times \mathbb{R}$. By **Peano's Existence Theorem**, the continuity of $f$ is sufficient to guarantee the local existence of a solution to the IVP.
+
+	\textbf{Uniqueness}:
+	We use Theorem 6.3 (Osgood uniqueness) from Prof. Mukherjee's Notes. The theorem states that if $|f(x, y_1) - f(x, y_2)| [cite_start]\le \omega(|y_1 - y_2|)$, where $\omega$ is a modulus of continuity, then the solution is unique if the Osgood condition $\int_{0^+} \frac{dr}{\omega(r)} = \infty$ holds.
+
+	\begin{enumerate}
+	    \item \textbf{Identify the modulus of continuity $\omega$}.
+	    From the given inequality, we can identify $\omega(r) = K r |\log r|$ for $r = |y_1 - y_2| > 0$. We define $\omega(0) = 0$.
+
+	    \item \textbf{Verify properties of $\omega$}.
+	    The theorem requires $\omega$ to be continuous, increasing on some interval $[0, \delta)$, and $\omega(0)=0$.
+	    \begin{itemize}
+	        \item $\omega(0) = \lim_{r\to 0^+} K r |\log r| = 0$, so $\omega$ is continuous at $r=0$. It is clearly continuous for $r>0$.
+	        \item To check if it is increasing, we compute its derivative for small $r>0$, where $|\log r| = -\log r$:
+	        $$ \omega'(r) = \frac{d}{dr}(-Kr\log r) = -K(\log r + 1) $$
+	        This derivative is positive when $\log r + 1 < 0$, which means $r < e^{-1}$. So, $\omega(r)$ is strictly increasing on the interval $(0, e^{-1})$. We can choose $\delta = e^{-1}$.
+	    \end{itemize}
+
+	    \item \textbf{Check the Osgood condition}.
+	    We must evaluate the integral $\int_{0^+} \frac{dr}{\omega(r)}$.
+	    $$ \int_{0^+} \frac{dr}{K r |\log r|} = \frac{1}{K} \lim_{\delta \to 0^+} \int_{\delta}^{\epsilon} \frac{dr}{r(-\log r)} $$
+	    for some small $\epsilon \in (0, 1)$. We use the substitution $u = \log r$, so $du = \frac{1}{r} dr$.
+	    \begin{align*}
+	        \int_{\delta}^{\epsilon} \frac{dr}{r(-\log r)} &= \int_{\log\delta}^{\log\epsilon} \frac{du}{-u} = -[\log|u|]_{\log\delta}^{\log\epsilon} \\
+	        &= -(\log|\log\epsilon| - \log|\log\delta|) \\
+	        &= \log|\log\delta| - \log|\log\epsilon|
+	    \end{align*}
+	    Taking the limit as $\delta \to 0^+$:
+	    $$ \lim_{\delta \to 0^+} (\log|\log\delta| - \log|\log\epsilon|) = \infty $$
+	    since $\log\delta \to -\infty$ and thus $\log|\log\delta| \to \infty$.
+	\end{enumerate}
+
+	The integral diverges. Since all conditions of Theorem 6.3 (Osgood uniqueness) are satisfied, the solution to the IVP is unique.
+
+	\textbf{Conclusion for (c)}: The IVP is guaranteed to have a solution (by Peano's Theorem) and this solution is unique (by Osgood's Theorem).
+\end{proof}
+
+\begin{question*}[3]
+
+\end{question*}
+
+
+\begin{question*}[4]
+
+\end{question*}
+
+
+\begin{question*}[5]
+
+\end{question*}
+
+
+\begin{question*}[6]
+
+\end{question*}
+
+
+\begin{question*}[7]
+
+\end{question*}
+
+\end{document}
