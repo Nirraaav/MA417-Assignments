@@ -278,7 +278,7 @@ We will first establish the local existence of a solution for each IVP using Pea
 	\end{align*}
 	This gives an implicit definition of any solution $y(x)$:
 	$$ x = g(y) \quad \text{where} \quad g(y) = 3(y^{\frac{1}{3}} - \arctan(y^{\frac{1}{3}})) $$
-	For this equation to define a unique function $y(x)$, the function $g(y)$ must be invertible. A strictly monotonic function is always invertible. We check the derivative of $g(y)$:
+	For this equation to define a unique function $y(x)$, the function $g(y)$ must be invertible. Note that a strictly monotonic function is always invertible. We check the derivative of $g(y)$:
 	$$ g'(y) = \frac{d}{dy} \left[ 3(y^{\frac{1}{3}} - \arctan(y^{\frac{1}{3}})) \right] $$
 	Using the chain rule, $\frac{dg}{dy} = \frac{dg}{du} \frac{du}{dy}$ where $u=y^{\frac{1}{3}}$. We have $\frac{dg}{du} = 3(1 - \frac{1}{1+u^2}) = \frac{3u^2}{1+u^2}$ and $\frac{du}{dy} = \frac{1}{3}y^{-\frac{2}{3}} = \frac{1}{3u^2}$.
 	$$ g'(y) = \left( \frac{3u^2}{1+u^2} \right) \cdot \left( \frac{1}{3u^2} \right) = \frac{1}{1+u^2} = \frac{1}{1+y^{\frac{2}{3}}} $$
@@ -398,24 +398,84 @@ We will first establish the local existence of a solution for each IVP using Pea
 	\end{align*}
 	Now, we must examine the behavior of $f'(x)$ as $x \to 0$. The first term, $\sin(\frac{1}{x})$, oscillates between $-1$ and $1$. However, the second term, $-\frac{1}{x}\cos(\frac{1}{x})$, is unbounded. For example, consider the sequence $x_n = \frac{1}{2n\pi}$ for $n \in \mathbb{N}$. As $n \to \infty$, $x_n \to 0$.
 	$$ f'(x_n) = \sin(2n\pi) - 2n\pi \cos(2n\pi) = 0 - 2n\pi(1) = -2n\pi $$
-	As $n \to \infty$, $f'(x_n) \to -\infty$. Since we can find a sequence of points approaching $0$ for which the derivative is unbounded, $f'(x)$ is not bounded in any neighborhood of $x=0$.
+	As $n \to \infty$, $f'(x_n) \to -\infty$. Since we can find a sequence of points approaching $0$ for which the derivative is unbounded, $f'(x)$ is not bounded in any neighborhood of $x=0$. \\
 
-	Because the derivative $f'(x)$ is unbounded near $x=0$, the function $f(x)$ is **not locally Lipschitz** at $x=0$.
+	Because the derivative $f'(x)$ is unbounded near $x=0$, the function $f(x)$ is not locally Lipschitz at $x=0$. \\
 
-	Therefore, the conditions for the **Picard-Lindelöf Theorem are not satisfied**, and this theorem \textbf{cannot be used to guarantee the uniqueness} of the solution.
+	Therefore, the conditions for the Picard-Lindelöf Theorem are not satisfied, and this theorem {cannot be used to guarantee the uniqueness} of the solution. \\
 
-	\hrulefill
-
-	\subsection*{Conclusion}
-	We can say the following about the solution to the given ODE:
+	Hence, we can say the following about the solution to the given ODE (using only Peano's Existence Theorem and Picard-Lindelöf Theorem):
 	\begin{itemize}
 	    \item \textbf{Existence}: A solution is guaranteed to exist by Peano's Existence Theorem, as the function $f(x)$ is continuous at the initial point.
 	    \item \textbf{Uniqueness}: The uniqueness of the solution cannot be guaranteed by the Picard-Lindelöf Theorem, as the function $f(x)$ is not locally Lipschitz at the initial point.
 	\end{itemize}
+
+	Despite the failure of the Lipschitz condition, we can prove uniqueness directly. Let $x(t)$ be any solution to the IVP. By definition, it must satisfy the integral equation:
+	$$ x(t) = x(0) + \int_0^t f(x(s)) ds = \int_0^t f(x(s)) ds $$
+	Taking the absolute value (for $t \ge 0$, a similar argument holds for $t<0$):
+	$$ |x(t)| = \left| \int_0^t f(x(s)) ds \right| \le \int_0^t |f(x(s))| ds $$
+	Now, we find a bound for $|f(x)|$. For any $x \neq 0$:
+	$$ |f(x)| = \left|x \sin\left(\frac{1}{x}\right)\right| = |x| \cdot \left|\sin\left(\frac{1}{x}\right)\right| $$
+	Since $|\sin(\theta)| \le 1$ for any $\theta$, we have the crucial inequality:
+	$$ |f(x)| \le |x| $$
+	This also holds for $x=0$, since $f(0)=0$. Substituting this into our integral inequality:
+	$$ |x(t)| \le \int_0^t |x(s)| ds $$
+	This inequality is of the form required by the Integral Grönwall Inequality. We can write it as $$|x(t)| \le 0 + \int_0^t 1 \cdot |x(s)| ds$$ Let $u(t) = |x(t)|$, $A=0$, and $B(s)=1$. The lemma states that $$u(t) \le A \exp(\int_0^t B(s)ds)$$ Applying this:
+	$$ |x(t)| \le 0 \cdot \exp\left(\int_0^t 1 ds\right) = 0 \cdot e^t = 0 $$
+	So, we have shown that for any solution $x(t)$, it must satisfy $|x(t)| \le 0$. Since the absolute value must also be non-negative, $|x(t)| \ge 0$, the only possibility is $|x(t)| = 0$ for all $t$. This implies that $x(t) \equiv 0$.
 \end{proof}
 
 \begin{question*}[7]
-
+	Show that the equation
+	$$ y' = p(t)\cos y + q(t)\sin y, $$
+	where $p,q$ are continuous functions on $-\infty < t < +\infty$, has a unique solution $\phi$ on $-\infty < t < +\infty$, satisfying an arbitrary initial condition $\phi(t_0) = y_0$.
 \end{question*}
+
+\begin{proof}
+	Let $f(t,y) = p(t)\cos(y) + q(t)\sin(y)$. The domain of this function is $D = \mathbb{R} \times \mathbb{R}$. \\
+
+	Peano's Existence Theorem guarantees the existence of a local solution if the function $f(t,y)$ is continuous in a region containing the initial point $(t_0, y_0)$. \\
+
+	We verify the continuity of $f(t,y)$:
+	\begin{itemize}
+	    \item By hypothesis, the functions $p(t)$ and $q(t)$ are continuous for all $t \in \mathbb{R}$.
+	    \item The trigonometric functions $\cos(y)$ and $\sin(y)$ are continuous for all $y \in \mathbb{R}$.
+	\end{itemize}
+	Since products and sums of continuous functions are continuous, $f(t,y) = p(t)\cos(y) + q(t)\sin(y)$ is continuous on its entire domain $D = \mathbb{R} \times \mathbb{R}$. Therefore, for any arbitrary initial condition $(t_0, y_0)$, the conditions of Peano's Theorem are satisfied, and we can conclude that at least one local solution exists. \\
+
+	The Picard-Lindelöf Theorem guarantees the uniqueness of the local solution if $f(t,y)$ is also locally Lipschitz with respect to $y$. A sufficient condition for this is the continuity of the partial derivative $\frac{\partial f}{\partial y}$. \\
+
+	We compute the partial derivative:
+	\begin{align*}
+	    \frac{\partial f}{\partial y} &= \frac{\partial}{\partial y} \left( p(t)\cos(y) + q(t)\sin(y) \right) \\
+	    &= p(t)(-\sin(y)) + q(t)(\cos(y)) \\
+	    &= -p(t)\sin(y) + q(t)\cos(y)
+	\end{align*}
+	This derivative is also a sum of products of functions that are continuous on $\mathbb{R} \times \mathbb{R}$. Thus, $\frac{\partial f}{\partial y}$ is continuous everywhere. A function that is continuous on a compact set is bounded. For any point $(t_0, y_0)$, we can find a compact rectangle $[t_0 - a, t_0 + a] \times [y_0 - b, y_0 + b]$ on which $\frac{\partial f}{\partial y}$ is bounded. This implies that $f(t,y)$ is locally Lipschitz with respect to $y$ everywhere on its domain. \\
+
+	Since the conditions for the Picard-Lindelöf Theorem are met, the local solution is unique. \\
+
+	We have established that a unique local solution $\phi(t)$ exists. To show this solution is global, we use Theorem 7.5 (Maximal solution and blow-up/escape alternative) from Prof. Mukherjee's Notes. The domain of our function is $D = \mathbb{R} \times \mathbb{R}$, which has no boundary ($\partial D = \emptyset$). Therefore, the "escape to the boundary" scenario is impossible. The solution can fail to be global only if it "blows up" in finite time, i.e., $|\phi(t)| \to \infty$ as $t$ approaches some finite value.
+
+	We will show that finite-time blow-up is impossible by establishing an \textit{a priori} bound on the growth of the solution. Let's find a bound for $|f(t,y)|$:
+	\begin{align*}
+	    |y'| = |f(t,y)| &= |p(t)\cos(y) + q(t)\sin(y)| \\
+	    &\le |p(t)\cos(y)| + |q(t)\sin(y)| \tag*{(by the Triangle Inequality)} \\
+	    &= |p(t)||\cos(y)| + |q(t)||\sin(y)|
+	\end{align*}
+	Using the fact that $|\cos(y)| \le 1$ and $|\sin(y)| \le 1$ for all $y \in \mathbb{R}$, we get:
+	$$ |y'(t)| \le |p(t)|(1) + |q(t)|(1) = |p(t)| + |q(t)| $$
+	This inequality shows that the magnitude of the slope of any solution is bounded by a function that depends only on $t$. Let the solution be $\phi(t)$. For any $t$, we can integrate from $t_0$:
+	$$ \phi(t) - \phi(t_0) = \int_{t_0}^t \phi'(s) ds $$
+	Taking the absolute value:
+	$$ |\phi(t) - \phi(t_0)| = \left| \int_{t_0}^t \phi'(s) ds \right| \le \left| \int_{t_0}^t |\phi'(s)| ds \right| $$
+	Using our bound on $|\phi'(s)|$:
+	$$ |\phi(t) - \phi(t_0)| \le \left| \int_{t_0}^t (|p(s)| + |q(s)|) ds \right| $$
+	By the triangle inequality, $|\phi(t)| - |\phi(t_0)| \le |\phi(t) - \phi(t_0)|$. Recalling that $\phi(t_0)=y_0$:
+	$$ |\phi(t)| \le |\phi(t_0)| + |\phi(t) - \phi(t_0)| \le |y_0| + \left| \int_{t_0}^t (|p(s)| + |q(s)|) ds \right| $$
+	Since $p(s)$ and $q(s)$ are continuous functions on $\mathbb{R}$, the function $|p(s)|+|q(s)|$ is also continuous. The definite integral of a continuous function over any finite interval $[t_0, t]$ is a finite number. This means that for any finite time $t$, $|\phi(t)|$ is bounded by a finite value. Therefore, it is impossible for $|\phi(t)| \to \infty$ as $t$ approaches a finite time. \\
+
+	Since finite-time blow-up is ruled out and there is no boundary to escape to, Theorem 7.5 from Prof. Mukherjee's Notes implies that the solution must be global. The maximal interval of existence is $(-\infty, \infty)$, i.e., $\mathbb{R}$.
+\end{proof}
 
 \end{document}
