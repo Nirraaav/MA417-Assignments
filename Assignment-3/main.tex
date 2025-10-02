@@ -67,7 +67,7 @@ We will first establish the local existence of a solution for each IVP using Pea
 	    On this rectangle, we find the bound $M$:
 	    $$ M = \sup_{(t,y) \in \mathcal{R}} ||f(t,y)|| = \sup_{y \in [\frac{1}{2}, \frac{3}{2}]} y^{\frac{1}{3}} = \left(\frac{3}{2}\right)^{\frac{1}{3}} $$
 	    A solution is guaranteed to exist for the time interval $h = \min\{a, \frac{b}{M}\}$.
-	    $$ h = \min\left\{1, \frac{\frac{1}{2}}{(\frac{3}{2})^{1/3}}\right\} = \frac{1}{2(\frac{3}{2})^{1/3}} $$
+	    $$ h = \min\left\{1, \frac{\frac{1}{2}}{(\frac{3}{2})^{\frac{1}{3}}}\right\} = \frac{1}{2(\frac{3}{2})^{\frac{1}{3}}} $$
 	    Thus, existence is guaranteed on $[-h, h]$.
 
 	    \item \textbf{Uniqueness}: The partial derivative is $\frac{\partial f}{\partial y} = \frac{1}{3}y^{-\frac{2}{3}}$, which is continuous and bounded on $\mathcal{R}$ since $y$ is bounded away from $0$. Therefore, $f$ is locally Lipschitz, and by the Picard-Lindelöf Theorem, the local solution is unique.
@@ -82,6 +82,8 @@ We will first establish the local existence of a solution for each IVP using Pea
 
 	The domain where $f$ is locally Lipschitz is $D = \mathbb{R} \times (\mathbb{R} \; \setminus \; \{0\})$. The solution is real and positive for $t > -\frac{3}{2}$. As $t \to (-\frac{3}{2})^+$, the solution $y(t)$ approaches $0$, so the trajectory approaches the boundary of the domain component $\mathbb{R} \times (0, \infty)$. By Theorem 7.5 of Prof. Mukherjee's Notes (escape to the boundary), $\alpha = -\frac{3}{2}$. The solution does not blow up for finite $t>0$, so $\beta = \infty$. The maximal interval of existence is $(-\frac{3}{2}, \infty)$.
 \end{proof}
+
+\clearpage
 
 \begin{question*}[2]
 	\begin{enumerate}
@@ -130,9 +132,7 @@ We will first establish the local existence of a solution for each IVP using Pea
 \end{proof}
 
 \begin{proof}[Proof for part (b)]
-	Let $y_1(x)$ and $y_2(x)$ be two solutions to the IVP on an interval $I$ containing $x_0$.
-	Let $\sigma(x) = (y_1(x) - y_2(x))^2$. Then $\sigma(x)$ is a non-negative $C^1$ function.
-	Its derivative is $\sigma'(x) = 2(y_1 - y_2)(y_1' - y_2') = 2(y_1 - y_2)(f(x, y_1) - f(x, y_2))$.
+	Let $y_1(x)$ and $y_2(x)$ be two solutions to the IVP on an interval $I$ containing $x_0$. Let $$\sigma(x) = (y_1(x) - y_2(x))^2$$ Then $\sigma(x)$ is a non-negative $C^1$ function. Its derivative is $$\sigma'(x) = 2(y_1 - y_2)(y_1' - y_2') = 2(y_1 - y_2)(f(x, y_1) - f(x, y_2))$$
 	Using the global Lipschitz condition on $f$:
 	\begin{align*}
 	    |\sigma'(x)| &= 2|y_1 - y_2| \cdot |f(x, y_1) - f(x, y_2)| \\
@@ -142,22 +142,19 @@ We will first establish the local existence of a solution for each IVP using Pea
 	$$ \sigma(x_0)e^{-2K|x-x_0|} \le \sigma(x) \le \sigma(x_0)e^{2K|x-x_0|} $$
 	By the initial condition, $y_1(x_0) = y_2(x_0) = y_0$, so $\sigma(x_0) = (y_0 - y_0)^2 = 0$.
 	The inequality becomes $0 \le \sigma(x) \le 0$, which implies $\sigma(x) \equiv 0$.
-	Since $\sigma(x) = (y_1(x) - y_2(x))^2 = 0$, it follows that $y_1(x) = y_2(x)$ for all $x \in I$. The solution is unique.
+	Since $\sigma(x) = (y_1(x) - y_2(x))^2 = 0$, it follows that $y_1(x) = y_2(x)$ for all $x \in I$. Hence the solution is unique.
+\end{proof}
 
-	\hrulefill
+\begin{proof}[Proof for part (c)]
+	We are given the condition $|f(x, y_1) - f(x, y_2)| \le K|y_1 - y_2||\log|y_1 - y_2||$. \\
 
-	\subsection*{(c) Existence and Uniqueness under a Weaker Condition}
-	We are given the condition $|f(x, y_1) - f(x, y_2)| \le K|y_1 - y_2||\log|y_1 - y_2||$.
+	First we prove the existence. Since $$\lim_{r\to 0^+} r|\log r| = 0$$ the condition implies that $f$ is continuous in its second variable $y$. Given that $f$ is also continuous in $x$, it follows that $f(x,y)$ is a continuous function on $\mathbb{R} \times \mathbb{R}$. By Peano's Existence Theorem, the continuity of $f$ is sufficient to guarantee the local existence of a solution to the IVP. \\
 
-	\textbf{Existence}:
-	Since $\lim_{r\to 0^+} r|\log r| = 0$, the condition implies that $f$ is continuous in its second variable $y$. Given that $f$ is also continuous in $x$, it follows that $f(x,y)$ is a continuous function on $\mathbb{R} \times \mathbb{R}$. By **Peano's Existence Theorem**, the continuity of $f$ is sufficient to guarantee the local existence of a solution to the IVP.
-
-	\textbf{Uniqueness}:
-	We use Theorem 6.3 (Osgood uniqueness) from Prof. Mukherjee's Notes. The theorem states that if $|f(x, y_1) - f(x, y_2)| [cite_start]\le \omega(|y_1 - y_2|)$, where $\omega$ is a modulus of continuity, then the solution is unique if the Osgood condition $\int_{0^+} \frac{dr}{\omega(r)} = \infty$ holds.
+	Now we prove the uniqueness. We use Theorem 6.3 (Osgood uniqueness) from Prof. Mukherjee's Notes. The theorem states that if $|f(x, y_1) - f(x, y_2)| \le \omega(|y_1 - y_2|)$, where $\omega$ is a modulus of continuity, then the solution is unique if the Osgood condition $$\int_{0^+}^{\infty} \frac{dr}{\omega(r)} = \infty$$ holds.
 
 	\begin{enumerate}
 	    \item \textbf{Identify the modulus of continuity $\omega$}.
-	    From the given inequality, we can identify $\omega(r) = K r |\log r|$ for $r = |y_1 - y_2| > 0$. We define $\omega(0) = 0$.
+	    From the given inequality, we can identify $\omega(r) = K r |\log r|$ for $r = |y_1 - y_2| > 0$. We define $\omega(0) = 0$, satisfying the continuity condition for the modulus of continuity.
 
 	    \item \textbf{Verify properties of $\omega$}.
 	    The theorem requires $\omega$ to be continuous, increasing on some interval $[0, \delta)$, and $\omega(0)=0$.
@@ -169,43 +166,253 @@ We will first establish the local existence of a solution for each IVP using Pea
 	    \end{itemize}
 
 	    \item \textbf{Check the Osgood condition}.
-	    We must evaluate the integral $\int_{0^+} \frac{dr}{\omega(r)}$.
-	    $$ \int_{0^+} \frac{dr}{K r |\log r|} = \frac{1}{K} \lim_{\delta \to 0^+} \int_{\delta}^{\epsilon} \frac{dr}{r(-\log r)} $$
-	    for some small $\epsilon \in (0, 1)$. We use the substitution $u = \log r$, so $du = \frac{1}{r} dr$.
+	    We must evaluate the integral $\displaystyle\int_{0^+} \frac{dr}{\omega(r)}$.
+	    $$ \int_{0^+} \frac{dr}{K r |\log r|} = \frac{1}{K} \lim_{\theta \to 0^+} \int_{\theta}^{\varepsilon} \frac{dr}{r(-\log r)} $$
+	    for some $\varepsilon \in (0, 1)$. We use the substitution $u = \log r$, so $du = \frac{1}{r} dr$.
 	    \begin{align*}
-	        \int_{\delta}^{\epsilon} \frac{dr}{r(-\log r)} &= \int_{\log\delta}^{\log\epsilon} \frac{du}{-u} = -[\log|u|]_{\log\delta}^{\log\epsilon} \\
-	        &= -(\log|\log\epsilon| - \log|\log\delta|) \\
-	        &= \log|\log\delta| - \log|\log\epsilon|
+	        \int_{\theta}^{\epsilon} \frac{dr}{r(-\log r)} &= \int_{\log\theta}^{\log\varepsilon} \frac{du}{-u} = -[\log|u|]_{\log\theta}^{\log\varepsilon} \\
+	        &= -(\log|\log\varepsilon| - \log|\log\theta|) \\
+	        &= \log|\log\theta| - \log|\log\varepsilon|
 	    \end{align*}
-	    Taking the limit as $\delta \to 0^+$:
-	    $$ \lim_{\delta \to 0^+} (\log|\log\delta| - \log|\log\epsilon|) = \infty $$
-	    since $\log\delta \to -\infty$ and thus $\log|\log\delta| \to \infty$.
+	    Taking the limit as $\theta \to 0^+$:
+	    $$ \lim_{\theta \to 0^+} (\log|\log\theta| - \log|\log\epsilon|) = \infty $$
+	    since $\log\theta \to -\infty$ and thus $\log|\log\theta| \to \infty$.
 	\end{enumerate}
 
-	The integral diverges. Since all conditions of Theorem 6.3 (Osgood uniqueness) are satisfied, the solution to the IVP is unique.
+	The integral diverges. Since all conditions of Theorem 6.3 (Osgood uniqueness) are satisfied, the solution to the IVP is unique. \\
 
-	\textbf{Conclusion for (c)}: The IVP is guaranteed to have a solution (by Peano's Theorem) and this solution is unique (by Osgood's Theorem).
+	Hence, the IVP is guaranteed to have a solution (by Peano's Theorem) and this solution is unique (by Osgood's Theorem).
 \end{proof}
 
 \begin{question*}[3]
-
+	Consider the ODE $y' = 3y^{\frac{2}{3}}$ with $y(0)=0$. Show that the Lipschitz condition is not necessary to have the existence of a solution. Is the solution unique? What happens if $y(0)=1$?
 \end{question*}
 
+\begin{proof}[Proof for Case 1: Initial Condition $y(0)=0$]
+	% \paragraph{Analysis of the Lipschitz Condition and Existence}
+	First we do an analysis of the Lipschitz Condition and the Existence. The function is $f(y) = 3y^{\frac{2}{3}}$. To check if this function is locally Lipschitz with respect to $y$ in a neighborhood of $y_0 = 0$, we can examine its partial derivative with respect to $y$:
+	$$ \frac{\partial f}{\partial y} = \frac{\partial}{\partial y} (3y^{\frac{2}{3}}) = 3 \cdot \frac{2}{3} y^{-\frac{1}{3}} = \frac{2}{y^{\frac{1}{3}}} $$
+
+	The function $f(y) = 3y^{\frac{2}{3}}$ is continuous for all $y \in \mathbb{R}$. Peano's Existence Theorem states that continuity of the right-hand side of the ODE is sufficient for the local existence of at least one solution. Since $f$ is continuous at $(0,0)$, a solution to the IVP $y'=3y^{\frac{2}{3}}$, $y(0)=0$ is guaranteed to exist. \\
+
+	However, as $y \to 0$, the absolute value of this derivative, $\left|\frac{\partial f}{\partial y}\right|$, approaches infinity. This means the derivative is not bounded in any neighborhood of $y=0$. Therefore, the function $f(y)=3y^{\frac{2}{3}}$ is {not locally Lipschitz} at $y=0$. This means the Picard-Lindelöf Theorem cannot be applied to guarantee uniqueness. \\
+
+	This explicitly shows that the Lipschitz condition is not necessary for the existence of a solution.
+
+	\paragraph{Analysis of Uniqueness}
+	Since the Lipschitz condition is not met, uniqueness is not guaranteed. We test this rigorously by first checking the Osgood condition and then by constructing multiple distinct solutions.
+
+	\begin{enumerate}
+	    \item \textbf{Osgood's Uniqueness Criterion (Theorem 6.3)}: The modulus of continuity is $\omega(r) = 3r^{\frac{2}{3}}$. The Osgood condition requires the divergence of the integral $$\int_{0^+} \frac{dr}{\omega(r)}$$ Let's evaluate it:
+	    $$ \int_{0^+} \frac{dr}{3r^{\frac{2}{3}}} = \frac{1}{3} \int_{0^+} r^{-\frac{2}{3}} dr = \frac{1}{3} \left[ 3r^{\frac{1}{3}} \right]_{0^+}^\epsilon = \epsilon^{\frac{1}{3}} - 0 = \epsilon^{\frac{1}{3}} $$
+	    Since the integral converges to a finite value, the Osgood condition for uniqueness is not met. This strongly suggests that the solution is not unique.
+
+	    \item \textbf{Construction of Multiple Solutions}: We can prove non-uniqueness by finding at least two different solutions that satisfy the IVP.
+	    \begin{itemize}
+	        \item \textbf{Solution 1 (The trivial solution)}: Let $y_1(x) = 0$ for all $x$. Then $y_1'(x) = 0$. The right-hand side of the ODE is $3(y_1(x))^{\frac{2}{3}} = 3(0)^{\frac{2}{3}} = 0$. The initial condition is also satisfied, as $y_1(0)=0$. Thus, $y_1(x)=0$ is a valid solution.
+	        
+	        \item \textbf{Solution 2 (By separation of variables)}: For $y \neq 0$:
+	        \begin{align*}
+	            \frac{dy}{dx} &= 3y^{\frac{2}{3}} \\
+	            \int y^{-\frac{2}{3}} dy &= \int 3 dx \\
+	            3y^{\frac{1}{3}} &= 3x + C \\
+	            y^{\frac{1}{3}} &= x + \frac{C}{3} \\
+	            y(x) &= \left(x + C'\right)^3 \quad (\text{where } C' = \frac{C}{3})
+	        \end{align*}
+	        Applying the initial condition $y(0)=0$:
+	        $$ 0 = (0+C')^3 \implies C' = 0 $$
+	        This gives another potential solution, $y_2(x) = x^3$. Let's check it. $y_2'(x)=3x^2$. The right-hand side is $3(y_2(x))^{\frac{2}{3}} = 3(x^3)^{\frac{2}{3}} = 3x^2$. The initial condition $y_2(0)=0^3=0$ is also satisfied.
+	    \end{itemize}
+	\end{enumerate}
+	Since we have found at least two distinct solutions, $y_1(x)=0$ and $y_2(x)=x^3$, that both satisfy the initial value problem, the solution is \textbf{not unique}.
+\end{proof}
+
+\begin{proof}[Case 2: Initial Condition $y(0)=1$]
+	We now consider the IVP $y'=3y^{\frac{2}{3}}$, $y(0)=1$. The initial point is $(x_0, y_0) = (0,1)$.
+	\begin{itemize}
+	    \item \textbf{Existence}: Since $f(y)=3y^{\frac{2}{3}}$ is continuous everywhere, Peano's theorem guarantees local existence.
+	    \item \textbf{Uniqueness}: We check for the local Lipschitz condition in a neighborhood of $y_0=1$. The derivative is $\frac{\partial f}{\partial y} = \frac{2}{y^{\frac{1}{3}}}$. We can choose a neighborhood of $y=1$, for example the interval $\left[\frac{1}{2}, 2\right]$, where $y$ is bounded away from zero. On this interval, the derivative $\frac{\partial f}{\partial y}$ is continuous and bounded. For instance, for $y \in [\frac{1}{2}, 2]$, $$\left|\frac{\partial f}{\partial y}\right| \le \frac{2}{(1/2)^{\frac{1}{3}}} = 2\sqrt[3]{2}$$. Since the partial derivative is bounded, the function $f$ is locally Lipschitz around $y=1$.
+	\end{itemize}
+	Therefore, by the Picard-Lindelöf Theorem, a {unique local solution exists} for the IVP with $y(0)=1$. \\
+
+	Using the general solution from the separation of variables, $y(x) = (x+C')^3$, we apply the initial condition $y(0)=1$:
+	$$ 1 = (0+C')^3 \implies C' = 1 $$
+	The unique solution is $y(x) = (x+1)^3$. \\
+
+	To find the maximal interval of existence, we use Theorem 7.5 (Maximal solution and blow-up/escape alternative) from Prof. Mukherjee's Notes. The domain $D$ where $f$ is locally Lipschitz is $\mathbb{R} \times (\mathbb{R} \; \setminus \; \{0\})$. Our solution starts in the component $D_+ = \mathbb{R} \times (0, \infty)$. The boundary of this component is the line $y=0$. \\
+
+	The solution $y(x)=(x+1)^3$ is defined for all $x \in \mathbb{R}$. However, it hits the boundary of $D_+$ when $y(x)=0$, which occurs at $x=-1$. As $t \downarrow -1$, the solution trajectory $(x, y(x))$ approaches the point $(-1,0)$, which is on the boundary of our domain of guaranteed uniqueness. This is an "escape to the boundary". Thus, the maximal interval cannot extend to times earlier than $x=-1$, so its start is $\alpha=-1$.
+	For $x > -1$, the solution $y(x)$ is a polynomial that never blows up in finite time and never returns to the boundary $y=0$. Thus, the interval extends to $\beta=\infty$. \\
+
+	The unique solution is $y(x)=(x+1)^3$ and its maximal interval of existence is $(-1, \infty)$.
+\end{proof}
 
 \begin{question*}[4]
-
+	Consider the ODE $y' = 1 + y^{\frac{2}{3}}$ with $y(0)=0$. Show that the Lipschitz condition is not necessary for uniqueness of solution.
 \end{question*}
 
+\begin{proof}
+	Let $f(x,y) = 1 + y^{\frac{2}{3}}$. To check for the local Lipschitz condition with respect to $y$ in a neighborhood of the initial point $(x_0, y_0) = (0,0)$, we examine the partial derivative of $f$ with respect to $y$:
+	$$ \frac{\partial f}{\partial y} = \frac{\partial}{\partial y} \left(1 + y^{\frac{2}{3}}\right) = \frac{2}{3}y^{-\frac{1}{3}} = \frac{2}{3\sqrt[3]{y}} $$
+	We evaluate the limit of the magnitude of this derivative as $y \to 0$:
+	$$ \lim_{y \to 0} \left| \frac{\partial f}{\partial y} \right| = \lim_{y \to 0} \left| \frac{2}{3\sqrt[3]{y}} \right| = \infty $$
+	Since the partial derivative is unbounded in any neighborhood of $y=0$, the function $f$ is \textbf{not locally Lipschitz} at $y=0$. Consequently, the Picard-Lindelöf Theorem cannot be applied to guarantee the uniqueness of the solution. \\
+
+	Despite the failure of the Lipschitz condition, we can prove uniqueness by constructing the solution and showing that it is the only possible one. \\
+
+	First, we note that the function $f(y) = 1+y^{\frac{2}{3}}$ is continuous on all of $\mathbb{R}$. By Peano's Existence Theorem, this continuity guarantees the local existence of at least one solution. \\
+
+	Since $y'(0) = 1 + y(0)^{\frac{2}{3}} = 1 > 0$, any solution $y(x)$ must be strictly increasing in a neighborhood of $x=0$. The ODE is separable. For a solution $y(x)$, we can write:
+	$$ \frac{dy}{dx} = 1 + y^{\frac{2}{3}} \implies \frac{dy}{1+y^{\frac{2}{3}}} = dx $$
+	We can integrate both sides. Integrating from the initial condition $(0,0)$ to a point $(x,y(x))$:
+	$$ \int_0^{y(x)} \frac{d\eta}{1+\eta^{\frac{2}{3}}} = \int_0^x d\xi $$
+	$$ x = \int_0^{y} \frac{d\eta}{1+\eta^{\frac{2}{3}}} $$
+	To evaluate the integral, let's perform the substitution $\eta = u^3$, so $d\eta = 3u^2 du$. The limits of integration change from $\eta=0 \to y$ to $u=0 \to y^{\frac{1}{3}}$ \\
+	\begin{align*}
+	    x &= \int_0^{y^{\frac{1}{3}}} \frac{3u^2}{1+(u^3)^{\frac{2}{3}}} du = \int_0^{y^{\frac{1}{3}}} \frac{3u^2}{1+u^2} du \\
+	    &= 3 \int_0^{y^{\frac{1}{3}}} \frac{u^2+1-1}{1+u^2} du \\
+	    &= 3 \int_0^{y^{\frac{1}{3}}} \left(1 - \frac{1}{1+u^2}\right) du \\
+	    &= 3 \left[ u - \arctan(u) \right]_0^{y^{\frac{1}{3}}} \\
+	    &= 3 \left( (y^{\frac{1}{3}} - \arctan(y^{\frac{1}{3}})) - (0 - \arctan(0)) \right) \\
+	    &= 3(y^{\frac{1}{3}} - \arctan(y^{\frac{1}{3}}))
+	\end{align*}
+	This gives an implicit definition of any solution $y(x)$:
+	$$ x = g(y) \quad \text{where} \quad g(y) = 3(y^{\frac{1}{3}} - \arctan(y^{\frac{1}{3}})) $$
+	For this equation to define a unique function $y(x)$, the function $g(y)$ must be invertible. A strictly monotonic function is always invertible. We check the derivative of $g(y)$:
+	$$ g'(y) = \frac{d}{dy} \left[ 3(y^{\frac{1}{3}} - \arctan(y^{\frac{1}{3}})) \right] $$
+	Using the chain rule, $\frac{dg}{dy} = \frac{dg}{du} \frac{du}{dy}$ where $u=y^{\frac{1}{3}}$. We have $\frac{dg}{du} = 3(1 - \frac{1}{1+u^2}) = \frac{3u^2}{1+u^2}$ and $\frac{du}{dy} = \frac{1}{3}y^{-\frac{2}{3}} = \frac{1}{3u^2}$.
+	$$ g'(y) = \left( \frac{3u^2}{1+u^2} \right) \cdot \left( \frac{1}{3u^2} \right) = \frac{1}{1+u^2} = \frac{1}{1+y^{\frac{2}{3}}} $$
+	Since $y^{\frac{2}{3}} = (\sqrt[3]{y})^2 \ge 0$ for all $y \in \mathbb{R}$, the denominator $1+y^{\frac{2}{3}} \ge 1$. Thus,
+	$$ g'(y) = \frac{1}{1+y^{\frac{2}{3}}} > 0 \quad \text{for all } y \in \mathbb{R} $$
+	Because its derivative is strictly positive, $g(y)$ is a strictly increasing function on all of $\mathbb{R}$. A strictly increasing function has a unique inverse function, $y(x) = g^{-1}(x)$. Therefore, there is only one function $y(x)$ that satisfies the integral form of the ODE and the initial condition. \\
+
+	Hence we have shown that:
+	\begin{enumerate}
+	    \item The function $f(y) = 1+y^{\frac{2}{3}}$ is not locally Lipschitz at the initial point $y=0$.
+	    \item Despite this, the solution to the IVP is unique, as proven by constructing a unique implicit solution.
+	\end{enumerate}
+	This demonstrates that the Lipschitz condition is a {sufficient} condition for uniqueness, but it is {not a necessary} one.
+\end{proof}
+
+\clearpage
 
 \begin{question*}[5]
-
+	Prove that the equation
+	$$ y'(t) = \frac{e^{-y^2(t)}\sin^2 t}{1+t^2}, \quad y(0)=1, $$
+	has a unique solution. Also show that the maximal interval of existence is $\mathbb{R}$.
 \end{question*}
 
+\begin{proof}
+	We are asked to prove that the initial value problem (IVP)
+	$$ y'(t) = \frac{e^{-y^2(t)}\sin^2 t}{1+t^2}, \quad y(0)=1, $$
+	has a unique solution. We will prove existence and uniqueness separately. \\
+
+	Peano's Existence Theorem states that a solution to the IVP $y'=f(t,y)$, $y(t_0)=y_0$, is guaranteed to exist in a local neighborhood of $t_0$ if the function $f(t,y)$ is continuous in a region containing the initial point $(t_0, y_0)$.
+
+	Let's define our function:
+	$$ f(t, y) = \frac{e^{-y^2}\sin^2 t}{1+t^2} $$
+	The initial point is $(t_0, y_0) = (0,1)$. We check the continuity of $f(t,y)$:
+	\begin{itemize}
+	    \item The exponential function $e^{-y^2}$ is continuous for all $y \in \mathbb{R}$.
+	    \item The trigonometric function $\sin^2 t$ is continuous for all $t \in \mathbb{R}$.
+	    \item The polynomial function $1+t^2$ is continuous for all $t \in \mathbb{R}$ and is never zero.
+	\end{itemize}
+	Since $f(t,y)$ is a composition, product, and quotient of continuous functions, it is continuous on its entire domain, $\mathbb{R} \times \mathbb{R}$. As the function is continuous everywhere, it is certainly continuous in any region containing the initial point $(0,1)$. Therefore, by Peano's Existence Theorem, at least one solution to the IVP exists on a local interval around $t=0$. \\
+
+	Now, the Picard-Lindelöf Theorem states that a unique solution exists if, in addition to being continuous, the function $f(t,y)$ is also locally Lipschitz with respect to $y$. A sufficient condition for this is the continuity of the partial derivative $\frac{\partial f}{\partial y}$, as a continuous partial derivative implies local Lipschitz continuity. \\
+
+	Let's compute the partial derivative of $f$ with respect to $y$:
+	\begin{align*}
+	    \frac{\partial f}{\partial y} &= \frac{\partial}{\partial y} \left( \frac{e^{-y^2}\sin^2 t}{1+t^2} \right) \\
+	    &= \frac{\sin^2 t}{1+t^2} \cdot \frac{\partial}{\partial y} (e^{-y^2}) \\
+	    &= \frac{\sin^2 t}{1+t^2} \cdot e^{-y^2}(-2y) \\
+	    &= -2y e^{-y^2} \frac{\sin^2 t}{1+t^2}
+	\end{align*}
+	The resulting function, $\frac{\partial f}{\partial y}(t,y)$, is a product of functions ($ -2y $, $ e^{-y^2} $, $ \sin^2 t $, and $ \frac{1}{1+t^2} $) which are all continuous on $\mathbb{R} \times \mathbb{R}$. Therefore, $\frac{\partial f}{\partial y}$ is continuous everywhere. \\
+
+	Since $\frac{\partial f}{\partial y}$ is continuous on $\mathbb{R} \times \mathbb{R}$, it is bounded on any compact (closed and bounded) rectangle containing the initial point $(0,1)$. This implies that $f(t,y)$ is locally Lipschitz with respect to $y$ everywhere. \\
+
+	Because the conditions for the Picard-Lindelöf Theorem are satisfied, we can conclude that the solution to the IVP is unique. \\
+
+	Now, to show that the solution is global (i.e., its maximal interval of existence is $\mathbb{R}$), we use Theorem 7.5 (Maximal solution and blow-up/escape alternative) from Prof. Mukherjee's Notes. The domain $D$ on which $f$ satisfies the conditions for local existence and uniqueness is $D = \mathbb{R} \times \mathbb{R}$. This domain has no boundary ($\partial D = \emptyset$), so the "escape to the boundary" scenario is impossible. Therefore, a solution can fail to be global only if it "blows up" in finite time, meaning $|y(t)| \to \infty$ as $t$ approaches some finite value. \\
+
+	We will show that blow-up is impossible by establishing an \textit{a priori} bound on the solution $y(t)$. Let's analyze the magnitude of the derivative, $y'(t)$:
+	$$ |y'(t)| = \left| \frac{e^{-y^2}\sin^2 t}{1+t^2} \right| = \frac{e^{-y^2}|\sin^2 t|}{1+t^2} $$
+	We can bound the terms on the right-hand side:
+	\begin{itemize}
+	    \item $0 < e^{-y^2} \le 1$ for all $y \in \mathbb{R}$.
+	    \item $0 \le \sin^2 t \le 1$ for all $t \in \mathbb{R}$.
+	\end{itemize}
+	Combining these, we get a bound on the derivative:
+	$$ 0 \le y'(t) \le \frac{1}{1+t^2} $$
+	Since $y'(t) \ge 0$, the solution $y(t)$ is non-decreasing. \\
+
+	Now we integrate this differential inequality. For any $t > 0$:
+	$$ \int_0^t y'(s) ds \le \int_0^t \frac{1}{1+s^2} ds $$
+	$$ y(t) - y(0) \le \left[ \arctan(s) \right]_0^t $$
+	$$ y(t) - 1 \le \arctan(t) - 0 \implies y(t) \le 1 + \arctan(t) $$
+	Since $\arctan(t) < \pi/2$ for all $t$, we have $y(t) < 1 + \pi/2$ for all $t>0$. Also, since $y(t)$ is non-decreasing and $y(0)=1$, we have $y(t) \ge 1$ for $t>0$. \\
+
+	For any $t < 0$:
+	$$ \int_t^0 y'(s) ds \le \int_t^0 \frac{1}{1+s^2} ds $$
+	$$ y(0) - y(t) \le \left[ \arctan(s) \right]_t^0 $$
+	$$ 1 - y(t) \le 0 - \arctan(t) \implies y(t) \ge 1 + \arctan(t) $$
+	Since $\arctan(t) > -\pi/2$ for all $t$, we have $y(t) > 1 - \pi/2$ for all $t<0$. Also, since $y(t)$ is non-decreasing, $y(t) \le 1$ for $t<0$. \\
+
+	Combining these results, the solution is bounded for all $t \in \mathbb{R}$:
+	$$ 1 - \frac{\pi}{2} < y(t) < 1 + \frac{\pi}{2} $$
+	Since the solution $y(t)$ is bounded for all time, it cannot blow up. As neither blow-up nor escape to the boundary can occur in finite time, Theorem 7.5 from Prof. Mukherjee's Notes implies that the solution must be global. Therefore, the maximal interval of existence is $\mathbb{R}$.
+\end{proof}
+
+\clearpage
 
 \begin{question*}[6]
-
+	Can you say anything about the uniqueness and existence of solutions to the following ODE?
+	$$ x' = \begin{cases} x \sin(\frac{1}{x}), & x \neq 0, \\ 0, & x=0, \end{cases} \quad x(0)=0. $$
 \end{question*}
 
+\begin{proof}
+	Peano's Existence Theorem states that a local solution to the IVP is guaranteed to exist if the function $f$ is continuous at the initial point. In this autonomous case, the initial state is $x_0 = 0$, so we must verify the continuity of $f(x)$ at $x=0$. \\
+
+	For $f(x)$ to be continuous at $x=0$, we must show that $\lim_{x \to 0} f(x) = f(0)$.
+	By definition, $f(0)=0$. Now we evaluate the limit:
+	$$ \lim_{x \to 0} f(x) = \lim_{x \to 0} x \sin\left(\frac{1}{x}\right) $$
+	We know that for any non-zero argument, the sine function is bounded:
+	$$ -1 \le \sin\left(\frac{1}{x}\right) \le 1, \quad \text{for all } x \neq 0 $$
+	Multiplying through by $x$, we must consider two cases:
+	\begin{itemize}
+	    \item If $x > 0$, the inequalities remain: $-x \le x \sin(\frac{1}{x}) \le x$.
+	    \item If $x < 0$, the inequalities reverse: $-x \ge x \sin(\frac{1}{x}) \ge x$. This is equivalent to $x \le x \sin(\frac{1}{x}) \le -x$, or $|x| \ge x \sin(\frac{1}{x}) \ge -|x|$.
+	\end{itemize}
+	In both cases, we have $-|x| \le x \sin(\frac{1}{x}) \le |x|$.
+	Since $\lim_{x \to 0} (-|x|) = 0$ and $\lim_{x \to 0} |x| = 0$, by the Squeeze Theorem we can conclude that:
+	$$ \lim_{x \to 0} x \sin\left(\frac{1}{x}\right) = 0 $$
+	Since $\lim_{x \to 0} f(x) = 0 = f(0)$, the function $f(x)$ is continuous at $x=0$.
+	Therefore, by Peano's Existence Theorem, we can conclude that a local solution to the IVP exists. \\
+
+	Now, for the uniqueness of the solution, Picard-Lindelöf Theorem guarantees the uniqueness of a local solution if the function $f$ is locally Lipschitz continuous at the initial point. A sufficient condition for a differentiable function to be locally Lipschitz is that its derivative is bounded in a neighborhood of the point. Let's analyze the derivative of $f(x)$ for $x \neq 0$:
+	\begin{align*}
+	    f'(x) &= \frac{d}{dx} \left(x \sin\left(\frac{1}{x}\right)\right) \\
+	    &= (1) \cdot \sin\left(\frac{1}{x}\right) + x \cdot \left(\cos\left(\frac{1}{x}\right) \cdot \left(-\frac{1}{x^2}\right)\right) \\
+	    &= \sin\left(\frac{1}{x}\right) - \frac{1}{x}\cos\left(\frac{1}{x}\right)
+	\end{align*}
+	Now, we must examine the behavior of $f'(x)$ as $x \to 0$. The first term, $\sin(\frac{1}{x})$, oscillates between $-1$ and $1$. However, the second term, $-\frac{1}{x}\cos(\frac{1}{x})$, is unbounded. For example, consider the sequence $x_n = \frac{1}{2n\pi}$ for $n \in \mathbb{N}$. As $n \to \infty$, $x_n \to 0$.
+	$$ f'(x_n) = \sin(2n\pi) - 2n\pi \cos(2n\pi) = 0 - 2n\pi(1) = -2n\pi $$
+	As $n \to \infty$, $f'(x_n) \to -\infty$. Since we can find a sequence of points approaching $0$ for which the derivative is unbounded, $f'(x)$ is not bounded in any neighborhood of $x=0$.
+
+	Because the derivative $f'(x)$ is unbounded near $x=0$, the function $f(x)$ is **not locally Lipschitz** at $x=0$.
+
+	Therefore, the conditions for the **Picard-Lindelöf Theorem are not satisfied**, and this theorem \textbf{cannot be used to guarantee the uniqueness} of the solution.
+
+	\hrulefill
+
+	\subsection*{Conclusion}
+	We can say the following about the solution to the given ODE:
+	\begin{itemize}
+	    \item \textbf{Existence}: A solution is guaranteed to exist by Peano's Existence Theorem, as the function $f(x)$ is continuous at the initial point.
+	    \item \textbf{Uniqueness}: The uniqueness of the solution cannot be guaranteed by the Picard-Lindelöf Theorem, as the function $f(x)$ is not locally Lipschitz at the initial point.
+	\end{itemize}
+\end{proof}
 
 \begin{question*}[7]
 
