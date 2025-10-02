@@ -107,11 +107,11 @@ We will first establish the local existence of a solution for each IVP using Pea
 	    \sigma'(x) &\ge -K\sigma(x) \label{eq:a2}
 	\end{align}
 
-	From \eqref{eq:a1}, we have $\sigma'(x) - K\sigma(x) \le 0$. Multiplying by the integrating factor $e^{-Kx}$ gives $$\frac{d}{dx} \left( \sigma(x)e^{-Kx} \right) \le 0$$. This implies that the function $g(x) = \sigma(x)e^{-Kx}$ is non-increasing. \\
+	From \eqref{eq:a1}, we have $\sigma'(x) - K\sigma(x) \le 0$. Multiplying by the integrating factor $e^{-Kx}$ gives $$\frac{d}{dx} \left( \sigma(x)e^{-Kx} \right) \le 0$$ This implies that the function $g(x) = \sigma(x)e^{-Kx}$ is non-increasing. \\
 
-	From \eqref{eq:a2}, we have $\sigma'(x) + K\sigma(x) \ge 0$. Multiplying by the integrating factor $e^{Kx}$ gives $$\frac{d}{dx} \left( \sigma(x)e^{Kx} \right) \ge 0$$. This implies that the function $h(x) = \sigma(x)e^{Kx}$ is non-decreasing. \\
+	From \eqref{eq:a2}, we have $\sigma'(x) + K\sigma(x) \ge 0$. Multiplying by the integrating factor $e^{Kx}$ gives $$\frac{d}{dx} \left( \sigma(x)e^{Kx} \right) \ge 0$$ This implies that the function $h(x) = \sigma(x)e^{Kx}$ is non-decreasing. \\
 
-	We now consider two cases for any $a \in \mathbb{R}$.
+	We now consider two cases for any $a \in \mathbb{R}$. \\
 
 	\textbf{Case 1: $x \ge a$}.
 	\begin{itemize}
@@ -127,10 +127,9 @@ We will first establish the local existence of a solution for each IVP using Pea
 
 	Combining both cases establishes the desired inequality for all $x \in \mathbb{R}$:
 	$$ \sigma(a)e^{-K|x-a|} \le \sigma(x) \le \sigma(a)e^{K|x-a|} $$
+\end{proof}
 
-	\hrulefill
-
-	\subsection*{(b) Uniqueness of Solution for a Lipschitz IVP}
+\begin{proof}[Proof for part (b)]
 	Let $y_1(x)$ and $y_2(x)$ be two solutions to the IVP on an interval $I$ containing $x_0$.
 	Let $\sigma(x) = (y_1(x) - y_2(x))^2$. Then $\sigma(x)$ is a non-negative $C^1$ function.
 	Its derivative is $\sigma'(x) = 2(y_1 - y_2)(y_1' - y_2') = 2(y_1 - y_2)(f(x, y_1) - f(x, y_2))$.
