@@ -1,0 +1,775 @@
+\documentclass{article}
+
+\newcommand{\myname}{Nirav Rajendra Bhattad}
+\newcommand{\myrollnumber}{23B3307}
+\newcommand{\topicname}{MA417: Assignment 4}
+
+\title{MA417: Assignment 4}
+\author{Nirav Rajendra Bhattad (23B3307)}
+\date{\today}
+
+\usepackage{nirav-cs409}
+
+\setitemize{itemsep=3pt, topsep=5pt}
+\setenumerate{itemsep=3pt, topsep=5pt}
+
+\begin{document}
+
+\renewcommand{\theequation}{\arabic{equation}} % Reset equation numbering
+\setcounter{equation}{0} % Start equation numbering from 1
+
+\thispagestyle{empty}
+
+\maketitle
+% \tableofcontents
+
+\begin{question*}[1]
+	Find the eigenvalues and eigenfunctions of the following Boundary Value Problems:
+	\begin{itemize}
+		\item[(a)] $y''(t) + \lambda y(t) = 0$ on $(0, 1)$ with Boundary Conditions $y(0) = 0$ and $y(1) + y'(1) = 0$
+		\item[(b)] $y''(t) + \lambda y(t) = 0$ on $(0, 2\pi)$ with Boundary Conditions $y(0) = y(2\pi)$ and $y'(0) = y'(2\pi)$
+	\end{itemize}
+\end{question*}
+
+\begin{proof}[Solution for Part (a)]
+We analyze the three possible cases for the eigenvalue $\lambda$.
+
+\subsubsection*{Case 1: $\lambda < 0$}
+Let $\lambda = -\mu^2$ where $\mu > 0$. The ODE becomes $y'' - \mu^2 y = 0$. The general solution is $y(t) = C_1 e^{\mu t} + C_2 e^{-\mu t}$. The derivative is $y'(t) = C_1 \mu e^{\mu t} - C_2 \mu e^{-\mu t}$. \\
+
+First boundary condition, $y(0) = 0$:
+$$ y(0) = C_1 e^0 + C_2 e^0 = C_1 + C_2 = 0 $$
+This implies $C_2 = -C_1$. The solution becomes $y(t) = C_1(e^{\mu t} - e^{-\mu t})$. The derivative is $y'(t) = C_1 \mu e^{\mu t} - (-C_1) \mu e^{-\mu t} = C_1 \mu (e^{\mu t} + e^{-\mu t})$. \\
+
+Second boundary condition, $y(1) + y'(1) = 0$:
+\begin{align*}
+    y(1) &= C_1(e^{\mu} - e^{-\mu}) \\
+    y'(1) &= C_1 \mu (e^{\mu} + e^{-\mu})
+\end{align*}
+Substituting these in:
+$$ C_1(e^{\mu} - e^{-\mu}) + C_1 \mu (e^{\mu} + e^{-\mu}) = 0 $$
+$$ C_1 \left( (e^{\mu} - e^{-\mu}) + \mu (e^{\mu} + e^{-\mu}) \right) = 0 $$
+For a non-trivial solution, we need $C_1 \neq 0$. This requires:
+$$ (e^{\mu} - e^{-\mu}) + \mu (e^{\mu} + e^{-\mu}) = 0 $$
+$$ e^{\mu}(1 + \mu) + e^{-\mu}(\mu - 1) = 0 $$
+$$ e^{\mu}(1 + \mu) = -e^{-\mu}(\mu - 1) = e^{-\mu}(1 - \mu) $$
+$$ e^{2\mu} = \frac{1 - \mu}{1 + \mu} $$
+Since we assumed $\mu > 0$, the left side $e^{2\mu} > 1$. We analyze the right side, $f(\mu) = \frac{1 - \mu}{1 + \mu}$:
+\begin{itemize}
+    \item If $0 < \mu < 1$, then $1-\mu > 0$ and $1+\mu > 1-\mu$, so $0 < f(\mu) < 1$.
+    \item If $\mu = 1$, then $f(\mu) = 0$.
+    \item If $\mu > 1$, then $1-\mu < 0$, so $f(\mu) < 0$.
+\end{itemize}
+In all possible cases for $\mu > 0$, the right side is $\le 1$. Since $e^{2\mu} > 1$, the equation $e^{2\mu} = \frac{1 - \mu}{1 + \mu}$ has no solution for $\mu > 0$. The only possibility is that $C_1 = 0$, which also implies $C_2 = 0$. This leads to the trivial solution $y(t) = 0$. \\
+
+Therefore, {there are no negative eigenvalues}.
+
+\subsubsection*{Case 2: $\lambda = 0$}
+The ODE becomes $y'' = 0$. The general solution is $y(t) = C_1 t + C_2$. First boundary condition, $y(0) = 0$:
+$$ y(0) = C_1(0) + C_2 = C_2 $$
+So, $C_2 = 0$. The solution simplifies to $y(t) = C_1 t$. The derivative is $y'(t) = C_1$. \\
+
+Second boundary condition, $y(1) + y'(1) = 0$:
+$$ y(1) + y'(1) = (C_1 \cdot 1) + C_1 = 2C_1 = 0 $$
+This implies $C_1 = 0$. Since $C_1 = 0$ and $C_2 = 0$, we only get the trivial solution. Therefore, {$\lambda = 0$ is not an eigenvalue}.
+
+\subsubsection*{Case 3: $\lambda > 0$}
+Let $\lambda = \mu^2$ where $\mu > 0$. The ODE becomes $y'' + \mu^2 y = 0$.
+The general solution is $y(t) = C_1 \cos(\mu t) + C_2 \sin(\mu t)$. \\
+
+First boundary condition, $y(0) = 0$:
+$$ y(0) = C_1 \cos(0) + C_2 \sin(0) = C_1 $$
+So, $C_1 = 0$. The solution simplifies to $y(t) = C_2 \sin(\mu t)$. The derivative is $y'(t) = C_2 \mu \cos(\mu t)$. \\
+
+Second boundary condition, $y(1) + y'(1) = 0$:
+% \begin{align*}
+%     y(1) + y'(1) &= C_2 \sin(\mu) + C_2 \mu \cos(\mu) = 0 \implies C_2 (\sin(\mu) + \mu \cos(\mu)) = 0
+% \end{align*}
+\[
+	y(1) + y'(1) = C_2 \sin(\mu) + C_2 \mu \cos(\mu) = 0 \implies C_2 (\sin(\mu) + \mu \cos(\mu)) = 0
+\]
+For a non-trivial solution, we need $C_2 \neq 0$. This requires the characteristic equation:
+$$ \sin(\mu) + \mu \cos(\mu) = 0 $$
+Assuming $\cos(\mu) \neq 0$ (if $\cos(\mu) = 0$, then $\mu = \frac{\pi}{2} + n\pi$, which means $\sin(\mu) = \pm 1$. The equation would be $\pm 1 + 0 = 0$, a contradiction), we can divide by $\cos(\mu)$:
+$$ \tan(\mu) = -\mu $$
+This is a transcendental equation. Let $\mu_n$ for $n=1, 2, 3, \dots$ be the positive roots of the equation $\tan(x) = -x$. There are infinitely many such positive roots, with the first root $\mu_1 \in (\frac{\pi}{2}, \pi)$, the second $\mu_2 \in (\frac{3\pi}{2}, 2\pi)$, and so on. \\
+
+Hence, the eigenvalues are $\lambda_n = \mu_n^2$, where $\{\mu_n\}_{n=1}^{\infty}$ are the positive roots of the equation $\tan(\mu) = -\mu$. The corresponding eigenfunctions are $y_n(t) = \sin(\mu_n t)$.
+\end{proof}
+
+\begin{proof}[Solution for Part (b)]
+We again analyze the three cases for $\lambda$.
+
+\subsubsection*{Case 1: $\lambda < 0$}
+Let $\lambda = -\mu^2$ where $\mu > 0$. The general solution is $y(t) = C_1 e^{\mu t} + C_2 e^{-\mu t}$.
+The derivative is $y'(t) = C_1 \mu e^{\mu t} - C_2 \mu e^{-\mu t}$. \\
+
+Applying the boundary conditions:
+\begin{align*}
+    y(0) = y(2\pi) &\implies C_1 + C_2 = C_1 e^{2\pi\mu} + C_2 e^{-2\pi\mu} \\
+    y'(0) = y'(2\pi) &\implies C_1 \mu - C_2 \mu = C_1 \mu e^{2\pi\mu} - C_2 \mu e^{-2\pi\mu}
+\end{align*}
+Rearranging these gives a system of linear equations for $C_1$ and $C_2$:
+\begin{equation} \label{eq:e1}
+	(1 - e^{2\pi\mu}) C_1 + (1 - e^{-2\pi\mu}) C_2 = 0
+\end{equation}
+\begin{equation} \label{eq:e2}
+ 	\mu(1 - e^{2\pi\mu}) C_1 - \mu(1 - e^{-2\pi\mu}) C_2 = 0
+\end{equation}
+Dividing Equation~\ref{eq:e2} by $\mu$ (since $\mu \neq 0$):
+\begin{equation} \label{eq:e3}
+	(1 - e^{2\pi\mu}) C_1 - (1 - e^{-2\pi\mu}) C_2 = 0
+\end{equation}
+Now we add Equation~\ref{eq:e1} and Equation~\ref{eq:e1}:
+$$ 2(1 - e^{2\pi\mu}) C_1 = 0 $$
+Since $\mu > 0$, $e^{2\pi\mu} \neq 1$, so $(1 - e^{2\pi\mu}) \neq 0$. This forces $C_1 = 0$.
+Substituting $C_1 = 0$ back into Equation~\ref{eq:e1}:
+$$ (1 - e^{-2\pi\mu}) C_2 = 0 $$
+Similarly, since $\mu > 0$, $e^{-2\pi\mu} \neq 1$, so $(1 - e^{-2\pi\mu}) \neq 0$. This forces $C_2 = 0$.
+We only get the trivial solution $y(t) = 0$.
+Therefore, {there are no negative eigenvalues}.
+
+\subsubsection*{Case 2: $\lambda = 0$}
+The ODE becomes $y'' = 0$. The general solution is $y(t) = C_1 t + C_2$. The derivative is $y'(t) = C_1$. \\
+
+Applying the boundary conditions:
+\begin{align*}
+    y(0) = y(2\pi) &\implies C_2 = C_1(2\pi) + C_2 \\
+    &\implies 2\pi C_1 = 0 \implies C_1 = 0
+\end{align*}
+The solution becomes $y(t) = C_2$.
+Let's check the second boundary condition:
+$$ y'(0) = y'(2\pi) \implies C_1 = C_1 \implies 0 = 0 $$
+This condition is automatically satisfied.
+Since $C_1 = 0$, the solution is $y(t) = C_2$. We can choose $C_2 \neq 0$ (e.g., $C_2 = 1$) to get a non-trivial solution.
+Therefore, {$\lambda_0 = 0$ is an eigenvalue} with corresponding eigenfunction $y_0(t) = 1$.
+
+\subsubsection*{Case 3: $\lambda > 0$}
+Let $\lambda = \mu^2$ where $\mu > 0$. The general solution is $y(t) = C_1 \cos(\mu t) + C_2 \sin(\mu t)$. The derivative is $y'(t) = -C_1 \mu \sin(\mu t) + C_2 \mu \cos(\mu t)$. \\
+
+Applying the boundary conditions:
+\begin{align*}
+    y(0) = y(2\pi) &\implies C_1 = C_1 \cos(2\pi\mu) + C_2 \sin(2\pi\mu) \\
+    y'(0) = y'(2\pi) &\implies C_2 \mu = -C_1 \mu \sin(2\pi\mu) + C_2 \mu \cos(2\pi\mu)
+\end{align*}
+We can divide the second equation by $\mu \neq 0$. Rearranging both gives the system:
+\begin{align*}
+    (1 - \cos(2\pi\mu)) C_1 - \sin(2\pi\mu) C_2 = 0 \\
+    \sin(2\pi\mu) C_1 + (1 - \cos(2\pi\mu)) C_2 = 0
+\end{align*}
+This homogeneous system has a non-trivial solution ($C_1, C_2$ not both zero) if and only if the determinant of the coefficient matrix is zero.
+\begin{align*}
+    D &= \det \begin{pmatrix} 1 - \cos(2\pi\mu) & -\sin(2\pi\mu) \\ \sin(2\pi\mu) & 1 - \cos(2\pi\mu) \end{pmatrix} \\
+    &= (1 - \cos(2\pi\mu))^2 + \sin^2(2\pi\mu) \\
+    &= (1 - 2\cos(2\pi\mu) + \cos^2(2\pi\mu)) + \sin^2(2\pi\mu) \\
+    &= 1 - 2\cos(2\pi\mu) + (\cos^2(2\pi\mu) + \sin^2(2\pi\mu)) \\
+    &= 1 - 2\cos(2\pi\mu) + 1 \\
+    &= 2(1 - \cos(2\pi\mu))
+\end{align*}
+We set $D=0$ to find the eigenvalues:
+$$ 2(1 - \cos(2\pi\mu)) = 0 \implies \cos(2\pi\mu) = 1 $$
+This condition is satisfied when $2\pi\mu = 2n\pi$ for any integer $n$. Since we assumed $\mu > 0$, we must have $n = 1, 2, 3, \dots$. This gives $\mu = n$ for $n \in \{1, 2, 3, \dots\}$. The positive eigenvalues are $\lambda_n = \mu^2 = n^2$ for $n=1, 2, 3, \dots$. \\
+
+To find the eigenfunctions, we substitute $\mu = n$ back into the system of equations. Since $\cos(2\pi n) = 1$ and $\sin(2\pi n) = 0$, both equations become:
+$$ (1 - 1) C_1 - (0) C_2 = 0 \implies 0 = 0 $$
+$$ (0) C_1 + (1 - 1) C_2 = 0 \implies 0 = 0 $$
+This means that for $\mu=n$, both equations are satisfied for \emph{any} choice of $C_1$ and $C_2$. The coefficients are not constrained relative to each other.
+Therefore, for each eigenvalue $\lambda_n = n^2$ (where $n \ge 1$), the general solution
+$$ y_n(t) = C_1 \cos(nt) + C_2 \sin(nt) $$
+is an eigenfunction. This implies that for each $n \ge 1$, there are two linearly independent eigenfunctions. We can choose them as a basis:
+$$ y_{n,1}(t) = \cos(nt) \quad \text{and} \quad y_{n,2}(t) = \sin(nt) $$
+These eigenvalues have a multiplicity of 2. \\
+
+Hence, combining all cases, we get:
+\begin{itemize}
+    \item \textbf{Eigenvalue $\lambda_0 = 0$:} (from Case 2)
+    \begin{itemize}
+        \item Eigenfunction: $y_0(t) = 1$ (Multiplicity 1)
+    \end{itemize}
+    \item \textbf{Eigenvalues $\lambda_n = n^2$}, for $n = 1, 2, 3, \dots$ (from Case 3)
+    \begin{itemize}
+        \item Eigenfunctions: $\{ \cos(nt), \sin(nt) \}$ (Multiplicity 2)
+    \end{itemize}
+\end{itemize}
+This complete set $\{1, \cos(t), \sin(t), \cos(2t), \sin(2t), \dots \}$ forms the basis for the Fourier series on $(0, 2\pi)$.
+\end{proof}
+
+\clearpage
+
+\begin{question*}[2]
+Show that the boundary value problem $y''(t) + \lambda y(t) = 0$ with $y(0) - y(\pi) = 0$ and $y'(0) + y'(\pi) = 0$ is not self-adjoint and every complex number $\lambda$ is an eigenvalue of this problem.
+\end{question*}
+
+\begin{proof}
+We will prove the two parts of the statement separately.
+
+\subsubsection*{Part 1: The Boundary Value Problem is not self-adjoint}
+
+Let $L = \frac{d^2}{dt^2}$ be the differential operator defined on the interval $[0, \pi]$. The domain of $L$, $D(L)$, consists of twice-differentiable functions $y(t)$ on $[0, \pi]$ that satisfy the given boundary conditions (BCs):
+\begin{enumerate}
+    \item $y(0) - y(\pi) = 0 \implies y(0) = y(\pi)$
+    \item $y'(0) + y'(\pi) = 0 \implies y'(0) = -y'(\pi)$
+\end{enumerate}
+We consider the standard $L^2$ inner product for complex-valued functions on $[0, \pi]$:
+$$ \langle u, v \rangle = \int_0^\pi u(t) \overline{v(t)} dt $$
+An operator $L$ is self-adjoint if its domain $D(L)$ is identical to the domain of its adjoint $D(L^*)$, and $L=L^*$ on that domain. For a differential operator, this is equivalent to the condition $\langle Lu, v \rangle = \langle u, Lv \rangle$ for all $u, v \in D(L)$. \\
+
+Let's compute $\langle Lu, v \rangle$ using integration by parts (Green's Identity) for any $u, v \in C^2([0, \pi])$:
+\begin{align*}
+    \langle Lu, v \rangle &= \int_0^\pi u''(t) \overline{v(t)} dt \\
+    &= \left[ u'(t) \overline{v(t)} \right]_0^\pi - \int_0^\pi u'(t) \overline{v'(t)} dt \\
+    &= \left[ u'(t) \overline{v(t)} \right]_0^\pi - \left( \left[ u(t) \overline{v'(t)} \right]_0^\pi - \int_0^\pi u(t) \overline{v''(t)} dt \right) \\
+    &= \left[ u'(t) \overline{v(t)} - u(t) \overline{v'(t)} \right]_0^\pi + \int_0^\pi u(t) \overline{v''(t)} dt \\
+    &= \left[ u'(t) \overline{v(t)} - u(t) \overline{v'(t)} \right]_0^\pi + \langle u, Lv \rangle
+\end{align*}
+Rearranging, we get the boundary term $J(u,v)$:
+$$ \langle Lu, v \rangle - \langle u, Lv \rangle = \left[ u'(t) \overline{v(t)} - u(t) \overline{v'(t)} \right]_0^\pi $$
+
+\[
+J(u,v):=\bigl[u'(\pi)\,\overline{v(\pi)} - u(\pi)\,\overline{v'(\pi)}\bigr]
+- \bigl[u'(0)\,\overline{v(0)} - u(0)\,\overline{v'(0)}\bigr].
+\]
+The adjoint domain \(D(L^*)\) consists of those \(v\) for which \(J(u,v)=0\)
+for every \(u\in D(L)\). \\
+
+Assume the original domain \(D(L)\) is given by
+\[
+u(0)=u(\pi),\qquad u'(\pi)=-u'(0).
+\]
+Substituting these into \(J(u,v)\) gives
+\[
+\begin{aligned}
+J(u,v)
+&= u'(\pi)\,\overline{v(\pi)} - u(\pi)\,\overline{v'(\pi)} - u'(0)\,\overline{v(0)} + u(0)\,\overline{v'(0)} \\
+&= (-u'(0))\,\overline{v(\pi)} - u(0)\,\overline{v'(\pi)} - u'(0)\,\overline{v(0)} + u(0)\,\overline{v'(0)} \\
+&= u(0)\bigl(\overline{v'(0)}-\overline{v'(\pi)}\bigr) + u'(0)\bigl(-\overline{v(\pi)}-\overline{v(0)}\bigr).
+\end{aligned}
+\]
+Because \(J(u,v)=0\) must hold for every \(u\in D(L)\), and since \(u(0)\)
+and \(u'(0)\) can be prescribed independently by choosing appropriate \(u\in D(L)\),
+the coefficients of \(u(0)\) and \(u'(0)\) must each vanish. Hence
+\[
+\overline{v'(0)}-\overline{v'(\pi)}=0,\qquad -\overline{v(\pi)}-\overline{v(0)}=0,
+\]
+which are equivalent to
+\[
+v'(0)=v'(\pi),\qquad v(\pi)=-v(0).
+\]
+Thus
+\[
+D(L^*)=\{\,v:\ v(0)+v(\pi)=0,\; v'(0)-v'(\pi)=0\,\}.
+\]
+
+Since
+\[
+D(L)=\{\,u:\ u(0)-u(\pi)=0,\; u'(0)+u'(\pi)=0\,\}
+\quad\text{and}\quad
+D(L^*)=\{\,v:\ v(0)+v(\pi)=0,\; v'(0)-v'(\pi)=0\,\},
+\]
+% we have \(D(L)\neq D(L^*)\). Therefore \(L\) with domain \(D(L)\) is not self-adjoint.
+Since the set of original boundary conditions is not identical to the set of adjoint boundary conditions ($D(L) \neq D(L^*)$), the boundary value problem is {not self-adjoint}.
+
+\subsubsection*{Part 2: Every $\lambda \in \C$ is an eigenvalue}
+
+We need to show that for any complex number $\lambda$, there exists a non-trivial solution $y(t) \not\equiv 0$ (an eigenfunction) that satisfies $y'' + \lambda y = 0$ and the boundary conditions.
+
+\subsubsection*{Case 1: $\lambda = 0$}
+The differential equation becomes $y'' = 0$.
+The general solution is $y(t) = c_1 t + c_2$, for constants $c_1, c_2 \in \mathbb{C}$. The derivative is $y'(t) = c_1$. \\
+
+Now, we apply the boundary conditions:
+\begin{enumerate}
+    \item $y(0) - y(\pi) = 0 \implies (c_1(0) + c_2) - (c_1 \pi + c_2) = 0 \implies c_2 - c_1 \pi - c_2 = 0 \implies -c_1 \pi = 0 \implies c_1 = 0$.
+    \item $y'(0) + y'(\pi) = 0 \implies (c_1) + (c_1) = 0 \implies 2c_1 = 0 \implies c_1 = 0$.
+\end{enumerate}
+Both conditions require $c_1 = 0$. The constant $c_2$ is left unconstrained.
+The solution is $y(t) = c_2$. To find an eigenfunction, we need a non-trivial solution, so we can choose any $c_2 \neq 0$. \\
+
+For example, $y(t) = 1$ is a non-trivial solution:
+\begin{itemize}
+    \item $y(t) = 1 \implies y''(t) = 0$. So $y'' + 0 \cdot y = 0$ is satisfied.
+    \item Boundary Condition 1: $y(0) - y(\pi) = 1 - 1 = 0$. (Satisfied)
+    \item Boundary Condition 2: $y'(0) + y'(\pi) = 0 + 0 = 0$. (Satisfied)
+\end{itemize}
+Thus, $\lambda = 0$ is an eigenvalue with eigenfunction $y(t) = 1$.
+
+\subsubsection*{Case 2: $\lambda \neq 0$}
+The differential equation is $y'' + \lambda y = 0$.
+Let $k$ be a complex number such that $k^2 = -\lambda$. Since $\lambda \neq 0$, we have $k \neq 0$. The equation becomes $y'' - k^2 y = 0$. The characteristic equation is $r^2 - k^2 = 0$, with roots $r = \pm k$. The general solution is $y(t) = c_1 e^{kt} + c_2 e^{-kt}$. The derivative is $y'(t) = k c_1 e^{kt} - k c_2 e^{-kt}$. \\
+
+We apply the boundary conditions to find $c_1$ and $c_2$:
+\begin{enumerate}
+    \item $y(0) - y(\pi) = 0 \implies (c_1 e^0 + c_2 e^0) - (c_1 e^{k\pi} + c_2 e^{-k\pi}) = 0$
+    $$ (c_1 + c_2) - (c_1 e^{k\pi} + c_2 e^{-k\pi}) = 0 $$
+    \begin{equation} \label{eq:a}
+    c_1 (1 - e^{k\pi}) + c_2 (1 - e^{-k\pi}) = 0
+    \end{equation}
+    
+    \item $y'(0) + y'(\pi) = 0 \implies (k c_1 e^0 - k c_2 e^0) + (k c_1 e^{k\pi} - k c_2 e^{-k\pi}) = 0$
+    $$ (k c_1 - k c_2) + (k c_1 e^{k\pi} - k c_2 e^{-k\pi}) = 0 $$
+    Since $k \neq 0$, we can divide the entire equation by $k$:
+    $$ (c_1 - c_2) + (c_1 e^{k\pi} - c_2 e^{-k\pi}) = 0 $$
+    $$ c_1 (1 + e^{k\pi}) + c_2 (-1 - e^{-k\pi}) = 0 $$
+    \begin{equation} \label{eq:b}
+    c_1 (1 + e^{k\pi}) - c_2 (1 + e^{-k\pi}) = 0
+    \end{equation}
+\end{enumerate}
+We have a homogeneous system of linear equations for $c_1$ and $c_2$:
+$$ \begin{pmatrix} 1 - e^{k\pi} & 1 - e^{-k\pi} \\ 1 + e^{k\pi} & -(1 + e^{-k\pi}) \end{pmatrix} \begin{pmatrix} c_1 \\ c_2 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} $$
+A non-trivial solution $(c_1, c_2) \neq (0, 0)$ exists if and only if the determinant of the coefficient matrix is zero. Let's calculate the determinant:
+\begin{align*}
+    \det(M) &= (1 - e^{k\pi}) \cdot (-(1 + e^{-k\pi})) - (1 - e^{-k\pi}) \cdot (1 + e^{k\pi}) \\
+    &= -(1 - e^{k\pi})(1 + e^{-k\pi}) - (1 - e^{-k\pi})(1 + e^{k\pi}) \\
+    &= -(1 + e^{-k\pi} - e^{k\pi} - e^{k\pi}e^{-k\pi}) - (1 + e^{k\pi} - e^{-k\pi} - e^{-k\pi}e^{k\pi}) \\
+    &= -(1 + e^{-k\pi} - e^{k\pi} - 1) - (1 + e^{k\pi} - e^{-k\pi} - 1) \\
+    &= -(e^{-k\pi} - e^{k\pi}) - (e^{k\pi} - e^{-k\pi}) \\
+    &= (e^{k\pi} - e^{-k\pi}) - (e^{k\pi} - e^{-k\pi}) \\
+    &= 0
+\end{align*}
+The determinant is identically zero for {any} $k \neq 0$. Since $k^2 = -\lambda$, this means the determinant is zero for any $\lambda \neq 0$. \\
+
+Because the determinant is always zero, the two linear equations Equation~\ref{eq:a} and Equation~\ref{eq:b} are always linearly dependent. This guarantees that there is always a non-trivial (non-zero) solution for $(c_1, c_2)$. \\
+
+For example, from Equation~\ref{eq:b}, we have $c_1 (1 + e^{k\pi}) = c_2 (1 + e^{-k\pi})$.
+We can choose $c_1 = (1 + e^{-k\pi})$ and $c_2 = (1 + e^{k\pi})$. (If these are both zero, we can use Equation~\ref{eq:a} to find another non-trivial pair).
+This non-zero $(c_1, c_2)$ pair gives a non-trivial eigenfunction $y(t) = c_1 e^{kt} + c_2 e^{-kt}$. Therefore, every $\lambda \neq 0$ is an eigenvalue. \\
+
+Hence we have shown that $\lambda=0$ is an eigenvalue (Case 1) and that every $\lambda \neq 0$ is also an eigenvalue (Case 2). Therefore, {every complex number $\lambda \in \mathbb{C}$ is an eigenvalue} of this problem.
+\end{proof}
+
+\clearpage
+
+\begin{question*}[3]
+Consider the Sturm-Liouville differential equation
+$$ [p(x)y']' - q(x)y + \lambda r(x)y = 0, \quad 0 < x < 1, $$
+where the functions $p(x)$, $p'(x)$, $q(x)$, and $r(x)$ are real-valued and continuous on $[0,1]$. Assume that
+$$ p(x) > 0, \quad r(x) > 0 \quad \text{for all } x \in [0,1]. $$
+The boundary conditions are
+$$ \alpha_1 y(0) + \alpha_2 y'(0) = 0, \quad \beta_1 y(1) + \beta_2 y'(1) = 0, $$
+where $\alpha_1, \alpha_2, \beta_1, \beta_2$ are real constants such that
+$$ \alpha_1^2 + \alpha_2^2 \neq 0, \quad \beta_1^2 + \beta_2^2 \neq 0. $$
+\begin{enumerate}
+    \item[(a)] Check whether the boundary value problem is self-adjoint.
+    \item[(b)] Show that the eigenvalues $\lambda$ of the boundary value problem are all real and distinct.
+\end{enumerate}
+\end{question*}
+
+\begin{proof}[Proof for Part (a): Self-Adjointness]
+Let's define the differential operator $L$ as follows:
+$$ L(y) = -[p(x)y']' + q(x)y $$
+We can rewrite the original Sturm-Liouville equation:
+$$ [p(x)y']' - q(x)y + \lambda r(x)y = 0 $$
+$$ -(-[p(x)y']' + q(x)y) + \lambda r(x)y = 0 $$
+$$ -L(y) + \lambda r(x)y = 0 $$
+$$ L(y) = \lambda r(x)y $$
+The Sturm-Liouville equation can then be written as the eigenvalue problem $L(y) = \lambda r(x)y$. \\
+
+The domain of $L$, $D(L)$, is the set of twice-differentiable functions $y$ on $[0, 1]$ that satisfy the given boundary conditions. \\
+
+To check for self-adjointness, we must determine if $L$ is a self-adjoint operator with respect to the standard $L^2$ inner product, $\langle u, v \rangle = \displaystyle \int_0^1 u(x) \overline{v(x)} dx$. The operator $L$ is self-adjoint if $\langle Lu, v \rangle = \langle u, Lv \rangle$ for all $u, v \in D(L)$. \\
+
+Let's compute $\langle Lu, v \rangle$ for any $u, v \in D(L)$:
+\begin{align*}
+    \langle Lu, v \rangle &= \int_0^1 \left( -[p(x)u'(x)]' + q(x)u(x) \right) \overline{v(x)} dx \\
+    &= -\int_0^1 [p(x)u'(x)]' \overline{v(x)} dx + \int_0^1 q(x)u(x) \overline{v(x)} dx
+\end{align*}
+We apply integration by parts to the first term (as derived in the previous solution):
+$$ \int_0^1 [p u']' \overline{v} dx = \left[ p u' \overline{v} - p u \overline{v'} \right]_0^1 + \int_0^1 u [p \overline{v'}]' dx $$
+Now we substitute this back into the expression for $\langle Lu, v \rangle$:
+$$ \langle Lu, v \rangle = -\left( \left[ p (u' \overline{v} - u \overline{v'}) \right]_0^1 + \int_0^1 u [p \overline{v'}]' dx \right) + \int_0^1 q u \overline{v} dx $$
+$$ \langle Lu, v \rangle = -\left[ p (u' \overline{v} - u \overline{v'}) \right]_0^1 - \int_0^1 u [p \overline{v'}]' dx + \int_0^1 q u \overline{v} dx $$
+Since $p(x)$ and $q(x)$ are real-valued functions, $\overline{p(x)} = p(x)$ and $\overline{q(x)} = q(x)$. Thus,
+$$ \overline{Lv} = \overline{-[pv']' + qv} = -[p\overline{v'}]' + q\overline{v} $$
+So, we can rewrite the expression for $\langle Lu, v \rangle$ by grouping the integral terms:
+\begin{align*}
+    \langle Lu, v \rangle &= -\left[ p (u' \overline{v} - u \overline{v'}) \right]_0^1 + \int_0^1 u \left( -[p \overline{v'}]' + q \overline{v} \right) dx \\
+    \langle Lu, v \rangle &= -\left[ p (u' \overline{v} - u \overline{v'}) \right]_0^1 + \int_0^1 u \overline{Lv} dx \\
+    \langle Lu, v \rangle &= -\left[ p (u' \overline{v} - u \overline{v'}) \right]_0^1 + \langle u, Lv \rangle
+\end{align*}
+This gives us Lagrange's identity for this operator:
+$$ \langle Lu, v \rangle - \langle u, Lv \rangle = -\left[ p(x) \left( u'(x) \overline{v(x)} - u(x) \overline{v'(x)} \right) \right]_0^1 $$
+The operator $L$ is self-adjoint if and only if the boundary term on the right is zero for all $u, v \in D(L)$. Let $J(u,v)(x) = p(x) (u'(x) \overline{v(x)} - u(x) \overline{v'(x)})$. We need to show $-[J(u,v)(1) - J(u,v)(0)] = 0$, which is equivalent to showing $J(u,v)(1) - J(u,v)(0) = 0$.
+
+\subsubsection*{Check boundary at $x=0$:}
+Since $u, v \in D(L)$, they both satisfy the boundary conditions. The coefficients $\alpha_1, \alpha_2$ are real.
+\begin{enumerate}
+    \item $\alpha_1 u(0) + \alpha_2 u'(0) = 0$
+    \item $\alpha_1 v(0) + \alpha_2 v'(0) = 0 \implies \alpha_1 \overline{v(0)} + \alpha_2 \overline{v'(0)} = 0$
+\end{enumerate}
+We are given $\alpha_1^2 + \alpha_2^2 \neq 0$.
+\begin{itemize}
+    \item \textbf{Case 1: $\alpha_2 \neq 0$.} From (1), $u'(0) = -(\alpha_1/\alpha_2) u(0)$. From (2), $\overline{v'(0)} = -(\alpha_1/\alpha_2) \overline{v(0)}$.
+    Substituting into $J(u,v)(0)$:
+    \begin{align*}
+        J(u,v)(0) &= p(0) \left( \left(-\frac{\alpha_1}{\alpha_2} u(0)\right) \overline{v(0)} - u(0) \left(-\frac{\alpha_1}{\alpha_2} \overline{v(0)}\right) \right) \\
+        &= p(0) \left( -\frac{\alpha_1}{\alpha_2} u(0)\overline{v(0)} + \frac{\alpha_1}{\alpha_2} u(0)\overline{v(0)} \right) = 0.
+    \end{align*}
+    \item \textbf{Case 2: $\alpha_2 = 0$.} The condition $\alpha_1^2 + \alpha_2^2 \neq 0$ implies $\alpha_1 \neq 0$.
+    The Boundary Condition becomes $\alpha_1 y(0) = 0$, which means $y(0) = 0$.
+    Thus, $u(0) = 0$ and $v(0) = 0$.
+    Substituting into $J(u,v)(0)$:
+    $$ J(u,v)(0) = p(0) \left( u'(0) \overline{v(0)} - u(0) \overline{v'(0)} \right) = p(0) \left( u'(0) \cdot 0 - 0 \cdot \overline{v'(0)} \right) = 0. $$
+\end{itemize}
+In both possible cases, $J(u,v)(0) = 0$.
+
+\subsubsection*{Check boundary at $x=1$:}
+A perfectly analogous argument holds for the boundary at $x=1$.
+\begin{enumerate}
+    \item $\beta_1 u(1) + \beta_2 u'(1) = 0$
+    \item $\beta_1 \overline{v(1)} + \beta_2 \overline{v'(1)} = 0$
+\end{enumerate}
+We are given $\beta_1^2 + \beta_2^2 \neq 0$.
+\begin{itemize}
+    \item \textbf{Case 1: $\beta_2 \neq 0$.} $u'(1) = -(\beta_1/\beta_2) u(1)$ and $\overline{v'(1)} = -(\beta_1/\beta_2) \overline{v(1)}$.
+    This makes $J(u,v)(1) = p(1) \left( u'(1) \overline{v(1)} - u(1) \overline{v'(1)} \right) = 0$.
+    \item \textbf{Case 2: $\beta_2 = 0$.} This implies $\beta_1 \neq 0$, so the BC is $y(1) = 0$.
+    Thus, $u(1) = 0$ and $v(1) = 0$.
+    This makes $J(u,v)(1) = p(1) \left( u'(1) \cdot 0 - 0 \cdot \overline{v'(1)} \right) = 0$.
+\end{itemize}
+In both possible cases, $J(u,v)(1) = 0$. \\
+
+We have shown that $J(u,v)(1) = 0$ and $J(u,v)(0) = 0$. Therefore,
+$$ \langle Lu, v \rangle - \langle u, Lv \rangle = -[J(u,v)(1) - J(u,v)(0)] = -(0 - 0) = 0. $$
+This implies $\langle Lu, v \rangle = \langle u, Lv \rangle$, so the operator $L$ is self-adjoint. The boundary value problem is \textbf{self-adjoint}.
+\end{proof}
+
+\begin{proof}[Solution for Part (b): Proving Eigenvalues are real and distinct]
+
+We will prove this in $2$ parts.
+
+\subsubsection*{Part 1: Eigenvalues are real}
+Let $\lambda$ be an eigenvalue and $y(x)$ be its corresponding eigenfunction (which may be complex-valued). By definition, $y(x) \not\equiv 0$ and $y \in D(L)$.
+The eigenvalue equation is $L(y) = \lambda r y$.
+Since $L$ is self-adjoint, we know $\langle Ly, y \rangle = \langle y, Ly \rangle$.
+Let's compute both sides:
+
+\subsubsection*{Left-hand side (LHS):}
+$$ \langle Ly, y \rangle = \langle \lambda r y, y \rangle = \int_0^1 (\lambda r(x) y(x)) \overline{y(x)} dx = \lambda \int_0^1 r(x) |y(x)|^2 dx $$
+
+\subsubsection*{Right-hand side (RHS):}
+$$ \langle y, Ly \rangle = \int_0^1 y(x) \overline{(L y(x))} dx = \int_0^1 y(x) \overline{(\lambda r(x) y(x))} dx $$
+Since $r(x)$ is a real function, $\overline{r(x)} = r(x)$.
+$$ \langle y, Ly \rangle = \int_0^1 y(x) \left( \overline{\lambda} \overline{r(x)} \overline{y(x)} \right) dx = \overline{\lambda} \int_0^1 r(x) y(x) \overline{y(x)} dx = \overline{\lambda} \int_0^1 r(x) |y(x)|^2 dx $$
+
+\subsubsection*{Equating LHS and RHS:}
+$$ \lambda \int_0^1 r(x) |y(x)|^2 dx = \overline{\lambda} \int_0^1 r(x) |y(x)|^2 dx $$
+Let $||y||_r^2 = \displaystyle \int_0^1 r(x) |y(x)|^2 dx$. This is the square of the $r$-weighted norm.
+Since $y \not\equiv 0$ and $r(x) > 0$ on $[0, 1]$, $||y||_r^2$ is strictly positive ($||y||_r^2 > 0$).
+Our equation becomes:
+$$ \lambda ||y||_r^2 = \overline{\lambda} ||y||_r^2 $$
+We can divide both sides by the non-zero value $||y||_r^2$ to get:
+$$ \lambda = \overline{\lambda} $$
+A complex number is equal to its own conjugate if and only if it is real.
+Therefore, all eigenvalues $\lambda$ are {real}.
+
+\subsubsection*{Part 2: Eigenvalues are distinct (simple)}
+The term "distinct" in this context means that each eigenvalue is {simple}, i.e., it has a geometric multiplicity of one. We show this by proving that any two eigenfunctions corresponding to the same eigenvalue must be linearly dependent. \\
+
+Assume, for the sake of contradiction, that there exists an eigenvalue $\lambda$ (which we now know is real) that has two linearly independent eigenfunctions, $y_1(x)$ and $y_2(x)$.
+Both $y_1$ and $y_2$ are solutions to the same differential equation:
+$$ (py')' - qy + \lambda r y = 0 $$
+and both satisfy the same boundary conditions. \\
+
+Let's consider the boundary condition at $x=0$:
+\begin{enumerate}
+    \item $\alpha_1 y_1(0) + \alpha_2 y_1'(0) = 0$
+    \item $\alpha_1 y_2(0) + \alpha_2 y_2'(0) = 0$
+\end{enumerate}
+This can be viewed as a homogeneous linear system for the constants $\alpha_1$ and $\alpha_2$:
+$$ \begin{pmatrix} y_1(0) & y_1'(0) \\ y_2(0) & y_2'(0) \end{pmatrix} \begin{pmatrix} \alpha_1 \\ \alpha_2 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} $$
+We are given that $\alpha_1^2 + \alpha_2^2 \neq 0$, which means a non-trivial solution $(\alpha_1, \alpha_2)$ exists.
+For a homogeneous system to have a non-trivial solution, the determinant of its coefficient matrix must be zero.
+$$ \det \begin{pmatrix} y_1(0) & y_1'(0) \\ y_2(0) & y_2'(0) \end{pmatrix} = y_1(0) y_2'(0) - y_1'(0) y_2(0) = 0 $$
+This determinant is precisely the {Wronskian} of $y_1$ and $y_2$, $W(y_1, y_2)$, evaluated at $x=0$.
+So, we have shown that $W(0) = 0$. \\
+
+Now, we use Abel's Identity for the Sturm-Liouville equation. For two solutions $y_1, y_2$ of $L(y) - \lambda r y = 0$, the Wronskian satisfies:
+$$ \frac{d}{dx} \left[ p(x) W(x) \right] = 0 $$
+This implies that $p(x)W(x) = K$ for some constant $K$.
+(This identity is derived by multiplying $L(y_1) - \lambda r y_1 = 0$ by $y_2$, multiplying $L(y_2) - \lambda r y_2 = 0$ by $y_1$, and subtracting. This gives $y_2 L(y_1) - y_1 L(y_2) = 0$, which simplifies to $y_1(py_2')' - y_2(py_1')' = 0$, which is $\frac{d}{dx}[pW] = 0$). \\
+
+We evaluate this at $x=0$:
+$$ p(0) W(0) = K $$
+Since we found $W(0) = 0$, this gives $p(0) \cdot 0 = K$, so $K=0$.
+Thus, $p(x)W(x) = 0$ for all $x \in [0, 1]$.
+We are given that $p(x) > 0$ for all $x \in [0, 1]$. This forces the Wronskian to be zero everywhere:
+$$ W(x) = W(y_1, y_2)(x) = 0 \quad \text{for all } x \in [0, 1]. $$
+A Wronskian of zero implies that the two solutions, $y_1$ and $y_2$, are {linearly dependent}. This contradicts our initial assumption that $y_1$ and $y_2$ were linearly independent. Therefore, it is impossible for an eigenvalue $\lambda$ to have two linearly independent eigenfunctions. Every eigenvalue is simple (has multiplicity one). This implies that all eigenvalues are {distinct} (in the sense that they are simple, and any two different eigenvalues $\lambda_m \neq \lambda_n$ are, by definition, distinct).
+\end{proof}
+
+\clearpage
+
+\begin{question*}[4]
+Reduce the BVP in self-adjoint BVP form:
+\begin{enumerate}
+    \item[(a)] Hermite equation: $y''(t) - 2ty'(t) + \lambda y(t) = 0$ with $y(0) = 0$ and $y(1) = 0$.
+    \item[(b)] Euler equation: $t^2y''(t) + ty'(t) + \lambda y(t) = 0$ with $y(1) = 0$ and $y(e) = 0$.
+\end{enumerate}
+\end{question*}
+
+\subsubsection*{General Theory: Conversion to Self-Adjoint Form}
+
+A general second-order linear differential equation is given by:
+$$ A(t)y'' + B(t)y' + C(t)y + \lambda D(t)y = 0 $$
+The self-adjoint (or Sturm-Liouville with Dirichlet Boundary Conditions) form is:
+$$ [p(t)y']' + q(t)y + \lambda r(t)y = 0 $$
+Our goal is to find an {integrating factor} $\mu(t)$ that transforms the general equation into the self-adjoint form. \\
+
+The procedure is as follows:
+\begin{enumerate}
+    \item \textbf{Normalize the $y''$ term.} Divide the entire equation by $A(t)$:
+    $$ y'' + \frac{B(t)}{A(t)}y' + \frac{C(t)}{A(t)}y + \lambda \frac{D(t)}{A(t)}y = 0 $$
+    Let $P(t) = \frac{B(t)}{A(t)}$.
+    
+    \item \textbf{Find the integrating factor $\mu(t)$.} We want to find $\mu(t)$ such that the first two terms $\mu(t)y'' + \mu(t)P(t)y'$ become the derivative of a single expression. We want:
+    $$ \mu(t)y'' + \mu(t)P(t)y' = [\mu(t)y']' $$
+    Expanding the right-hand side using the product rule gives:
+    $$ [\mu(t)y']' = \mu(t)y'' + \mu'(t)y' $$
+    Comparing the two expressions, we see we need to satisfy the condition $\mu'(t)y' = \mu(t)P(t)y'$. This gives the separable differential equation:
+    $$ \mu'(t) = \mu(t)P(t) \implies \frac{\mu'(t)}{\mu(t)} = P(t) \implies \int \frac{1}{\mu} d\mu = \int P(t) dt \implies \ln|\mu(t)| = \int P(t) dt \implies \mu(t) = \exp\left( \int P(t) dt \right) $$
+    (We can omit the constant of integration as we only need one such factor).
+    
+    \item \textbf{Multiply and transform.} Multiply the normalized equation from Step 1 by this $\mu(t)$:
+    $$ \underbrace{\mu(t)y'' + \mu(t)P(t)y'}_{\text{This is } [\mu(t)y']'} + \mu(t)\frac{C(t)}{A(t)}y + \lambda \mu(t)\frac{D(t)}{A(t)}y = 0 $$
+    
+    \item \textbf{Identify coefficients.} The equation is now in self-adjoint form:
+    $$ [\mu(t)y']' + \left(\mu(t)\frac{C(t)}{A(t)}\right)y + \lambda \left(\mu(t)\frac{D(t)}{A(t)}\right)y = 0 $$
+    Comparing this to the standard $[p(t)y']' + q(t)y + \lambda r(t)y = 0$, we can identify:
+    \begin{itemize}
+        \item $p(t) = \mu(t)$
+        \item $q(t) = \mu(t) \frac{C(t)}{A(t)}$
+        \item $r(t) = \mu(t) \frac{D(t)}{A(t)}$
+    \end{itemize}
+\end{enumerate}
+The boundary conditions $y(a)=0, y(b)=0$ are Dirichlet conditions, which are a standard type of self-adjoint boundary condition.
+
+\clearpage
+
+\begin{proof}[Solution for Part (a)]
+The given equation is:
+$$ y''(t) - 2ty'(t) + \lambda y(t) = 0 $$
+The boundary conditions are $y(0) = 0$ and $y(1) = 0$.
+
+\begin{enumerate}
+    \item \textbf{Normalize.} The equation is already in normalized form, as the coefficient of $y''$ is $A(t)=1$.
+    
+    \item \textbf{Find $\mu(t)$.} We identify $P(t) = \frac{B(t)}{A(t)} = \frac{-2t}{1} = -2t$.
+    The integrating factor is:
+    $$ \mu(t) = \exp\left( \int -2t dt \right) = e^{-t^2} $$
+    
+    \item \textbf{Multiply and transform.} Multiply the original equation by $\mu(t) = e^{-t^2}$:
+    $$ e^{-t^2}(y'' - 2ty') + e^{-t^2}(\lambda y) = 0 $$
+    $$ e^{-t^2}y'' - 2te^{-t^2}y' + \lambda e^{-t^2}y = 0 $$
+    Let's verify the first two terms. By the product rule:
+    $$ \frac{d}{dt}[e^{-t^2} y'] = \frac{d}{dt}[e^{-t^2}] \cdot y' + e^{-t^2} \cdot y'' = (-2te^{-t^2})y' + e^{-t^2}y'' $$
+    This exactly matches the first two terms of our multiplied equation.
+    
+    \item \textbf{Identify coefficients.} We can rewrite the equation as:
+    $$ [e^{-t^2} y']' + \lambda e^{-t^2} y = 0 $$
+    This is the self-adjoint form. The BVP is:
+    $$ [e^{-t^2} y']' + \lambda e^{-t^2} y = 0, \quad y(0) = 0, \quad y(1) = 0 $$
+    The coefficients are:
+    \begin{itemize}
+        \item $p(t) = e^{-t^2}$
+        \item $q(t) = 0$
+        \item $r(t) = e^{-t^2}$
+    \end{itemize}
+\end{enumerate}
+\end{proof}
+
+\begin{proof}[Solution for Part (b)]
+The given equation is:
+$$ t^2y''(t) + ty'(t) + \lambda y(t) = 0 $$
+The boundary conditions are $y(1) = 0$ and $y(e) = 0$. The BVP is defined on the interval $[1, e]$.
+
+\begin{enumerate}
+    \item \textbf{Normalize.} We identify $A(t) = t^2$. Divide by $t^2$:
+    $$ y'' + \frac{t}{t^2}y' + \frac{\lambda}{t^2}y = 0 $$
+    $$ y'' + \frac{1}{t}y' + \lambda \frac{1}{t^2}y = 0 $$
+    
+    \item \textbf{Find $\mu(t)$.} We identify $P(t) = \frac{1}{t}$.
+    The integrating factor is:
+    $$ \mu(t) = \exp\left( \int \frac{1}{t} dt \right) = e^{\ln|t|} = |t| $$
+    Since the problem is defined on the interval $[1, e]$, $t$ is strictly positive, so $|t| = t$.
+    Thus, $\mu(t) = t$.
+    
+    \item \textbf{Multiply and transform.} Multiply the \textit{normalized} equation from Step 1 by $\mu(t) = t$:
+    $$ t \left( y'' + \frac{1}{t}y' \right) + t \left( \lambda \frac{1}{t^2}y \right) = 0 $$
+    $$ ty'' + y' + \lambda \frac{1}{t}y = 0 $$
+    Let's verify the first two terms. By the product rule:
+    $$ \frac{d}{dt}[t y'] = \frac{d}{dt}[t] \cdot y' + t \cdot y'' = (1)y' + ty'' $$
+    This exactly matches the first two terms.
+    
+    \item \textbf{Identify coefficients.} We can rewrite the equation as:
+    $$ [t y']' + \lambda \frac{1}{t} y = 0 $$
+    This is the self-adjoint form. The BVP is:
+    $$ [t y']' + \lambda \frac{1}{t} y = 0, \quad y(1) = 0, \quad y(e) = 0 $$
+    The coefficients are:
+    \begin{itemize}
+        \item $p(t) = t$
+        \item $q(t) = 0$
+        \item $r(t) = \frac{1}{t}$
+    \end{itemize}
+\end{enumerate}
+\end{proof}
+
+\clearpage
+
+\begin{question*}[5]
+Consider the boundary value problem $y'' + \lambda y = 0$ in $[0, \pi]$ with the boundary condition
+$$ m_{11}y(0) + m_{12}y'(0) + n_{11}y(\pi) + n_{12}y'(\pi) = 0 $$
+and
+$$ m_{21}y(0) + m_{22}y'(0) + n_{21}y(\pi) + n_{22}y'(\pi) = 0, $$
+where $m_{ij}$ and $n_{ij}$ are real constants such that $m_{11}m_{22} - m_{12}m_{21} \neq 0$ or $n_{11}n_{22} - n_{12}n_{21} \neq 0$.
+\begin{enumerate}
+    \item[(a)] Show that this boundary value problem is self-adjoint if and only if the following condition is satisfied
+    $$ m_{11}m_{22} - m_{12}m_{21} = n_{11}n_{22} - n_{12}n_{21}. $$
+    \item[(b)] Under the same condition, show that the problem has no complex eigenvalues.
+\end{enumerate}
+\end{question*}
+
+\begin{proof}[Proof of Part (a)]
+Let the differential operator be $L = \frac{d^2}{dt^2}$. The BVP is $L(y) = -\lambda y$. The domain $D(L)$ consists of functions $y \in C^2([0, \pi])$ that satisfy the two given boundary conditions. The BVP is self-adjoint if the operator $L$ is self-adjoint. This requires $\langle Lu, v \rangle = \langle u, Lv \rangle$ for all $u, v \in D(L)$, using the $L^2$ inner product:
+$$ \langle u, v \rangle = \int_0^\pi u(t) \overline{v(t)} dt $$
+We compute $\langle Lu, v \rangle$ using integration by parts (Green's Identity):
+\begin{align*}
+    \langle Lu, v \rangle &= \int_0^\pi u''(t) \overline{v(t)} dt \\
+    &= \left[ u'(t) \overline{v(t)} \right]_0^\pi - \int_0^\pi u'(t) \overline{v'(t)} dt \\
+    &= \left[ u'(t) \overline{v(t)} \right]_0^\pi - \left( \left[ u(t) \overline{v'(t)} \right]_0^\pi - \int_0^\pi u(t) \overline{v''(t)} dt \right) \\
+    &= \left[ u'(t) \overline{v(t)} - u(t) \overline{v'(t)} \right]_0^\pi + \int_0^\pi u(t) \overline{v''(t)} dt \\
+    &= \left[ u'(t) \overline{v(t)} - u(t) \overline{v'(t)} \right]_0^\pi + \langle u, Lv \rangle
+\end{align*}
+This gives us Lagrange's identity:
+$$ \langle Lu, v \rangle - \langle u, Lv \rangle = \left[ u'(t) \overline{v(t)} - u(t) \overline{v'(t)} \right]_0^\pi $$
+Let's define the boundary term $J(u, v)(t) = u'(t) \overline{v(t)} - u(t) \overline{v'(t)}$. The BVP is self-adjoint if and only if the boundary term vanishes for all $u, v \in D(L)$:
+$$ J(u, v)(\pi) - J(u, v)(0) = 0 \quad \iff \quad J(u, v)(\pi) = J(u, v)(0) $$
+
+\textbf{2. Relating the Boundary Conditions}
+
+Let $u, v \in D(L)$. Since $m_{ij}, n_{ij}$ are real, $u$ and $v$ satisfy:
+\begin{align*}
+    m_{11}u(0) + m_{12}u'(0) &= -n_{11}u(\pi) - n_{12}u'(\pi) \quad &(\text{BC1}_u) \\
+    m_{21}u(0) + m_{22}u'(0) &= -n_{21}u(\pi) - n_{22}u'(\pi) \quad &(\text{BC2}_u) \\
+    m_{11}\overline{v(0)} + m_{12}\overline{v'(0)} &= -n_{11}\overline{v(\pi)} - n_{12}\overline{v'(\pi)} \quad &(\text{BC1}_v) \\
+    m_{21}\overline{v(0)} + m_{22}\overline{v'(0)} &= -n_{21}\overline{v(\pi)} - n_{22}\overline{v'(\pi)} \quad &(\text{BC2}_v)
+\end{align*}
+Let $D_M = m_{11}m_{22} - m_{12}m_{21}$ and $D_N = n_{11}n_{22} - n_{12}n_{21}$.
+The problem states $D_M \neq 0$ or $D_N \neq 0$.
+
+\textbf{Case 1: Assume $D_N \neq 0$}.
+We can solve for $u(\pi), u'(\pi)$ in terms of $u(0), u'(0)$ using $(\text{BC1}_u)$ and $(\text{BC2}_u)$ (by treating the left side as known constants).
+Let $LHS_1 = m_{11}u(0) + m_{12}u'(0)$ and $LHS_2 = m_{21}u(0) + m_{22}u'(0)$.
+\begin{align*}
+    -n_{11}u(\pi) - n_{12}u'(\pi) &= LHS_1 \\
+    -n_{21}u(\pi) - n_{22}u'(\pi) &= LHS_2
+\end{align*}
+By Cramer's rule:
+$u(\pi) = \frac{-n_{22} LHS_1 + n_{12} LHS_2}{-D_N}$ and $u'(\pi) = \frac{n_{21} LHS_1 - n_{11} LHS_2}{-D_N}$.
+Similarly, for $v$, let $LHS_3 = m_{11}\overline{v(0)} + m_{12}\overline{v'(0)}$ and $LHS_4 = m_{21}\overline{v(0)} + m_{22}\overline{v'(0)}$.
+$\overline{v(\pi)} = \frac{-n_{22} LHS_3 + n_{12} LHS_4}{-D_N}$ and $\overline{v'(\pi)} = \frac{n_{21} LHS_3 - n_{11} LHS_4}{-D_N}$.
+
+Now compute $J(u, v)(\pi) = u'(\pi) \overline{v(\pi)} - u(\pi) \overline{v'(\pi)}$:
+$$ (-D_N)^2 J(u,v)(\pi) = (n_{21} LHS_1 - n_{11} LHS_2)(-n_{22} LHS_3 + n_{12} LHS_4) - (-n_{22} LHS_1 + n_{12} LHS_2)(n_{21} LHS_3 - n_{11} LHS_4) $$
+We expand this expression and collect terms based on $LHS_i \cdot LHS_j$:
+\begin{itemize}
+    \item $LHS_1 \cdot LHS_3$: $-n_{21}n_{22} - (-n_{22}n_{21}) = 0$
+    \item $LHS_1 \cdot LHS_4$: $n_{21}n_{12} - (-n_{22}(-n_{11})) = n_{21}n_{12} - n_{22}n_{11} = -D_N$
+    \item $LHS_2 \cdot LHS_3$: $(-n_{11})(-n_{22}) - n_{12}n_{21} = n_{11}n_{22} - n_{12}n_{21} = D_N$
+    \item $LHS_2 \cdot LHS_4$: $(-n_{11})(n_{12}) - n_{12}(-n_{11}) = 0$
+\end{itemize}
+So, $D_N^2 J(u,v)(\pi) = -D_N (LHS_1 \cdot LHS_4) + D_N (LHS_2 \cdot LHS_3)$.
+Dividing by $D_N$ (which is non-zero):
+$$ D_N J(u,v)(\pi) = (LHS_2 \cdot LHS_3) - (LHS_1 \cdot LHS_4) $$
+Now substitute the $LHS$ definitions:
+$$ D_N J(u,v)(\pi) = (m_{21}u(0) + m_{22}u'(0))(m_{11}\overline{v(0)} + m_{12}\overline{v'(0)}) - (m_{11}u(0) + m_{12}u'(0))(m_{21}\overline{v(0)} + m_{22}\overline{v'(0)}) $$
+Expand and collect terms based on $u \cdot \overline{v}$:
+\begin{itemize}
+    \item $u(0)\overline{v(0)}$: $m_{21}m_{11} - m_{11}m_{21} = 0$
+    \item $u(0)\overline{v'(0)}$: $m_{21}m_{12} - m_{11}m_{22} = -D_M$
+    \item $u'(0)\overline{v(0)}$: $m_{22}m_{11} - m_{12}m_{21} = D_M$
+    \item $u'(0)\overline{v'(0)}$: $m_{22}m_{12} - m_{12}m_{22} = 0$
+\end{itemize}
+This gives:
+$$ D_N J(u,v)(\pi) = -D_M u(0)\overline{v'(0)} + D_M u'(0)\overline{v(0)} $$
+$$ D_N J(u,v)(\pi) = D_M (u'(0)\overline{v(0)} - u(0)\overline{v'(0)}) $$
+$$ D_N J(u,v)(\pi) = D_M J(u,v)(0) $$
+This relation holds for all $u, v \in D(L)$.
+(Note: If we had assumed $D_M \neq 0$ instead, the same derivation would yield the same result.)
+
+\textbf{3. The "If and Only If" Logic}
+
+We have established the key relation: $D_M J(u,v)(0) = D_N J(u,v)(\pi)$.
+The BVP is self-adjoint $\iff J(u,v)(0) = J(u,v)(\pi)$ for all $u, v \in D(L)$.
+
+($\implies$) \textbf{"Only if" part}: Assume the BVP is self-adjoint.
+Then $J(u,v)(0) = J(u,v)(\pi)$. Substituting this into our key relation:
+$$ D_M J(u,v)(\pi) = D_N J(u,v)(\pi) \implies (D_M - D_N) J(u,v)(\pi) = 0 $$
+This must hold for all $u, v \in D(L)$. By assumption, either $D_M \neq 0$ or $D_N \neq 0$.
+\begin{itemize}
+    \item If $D_N \neq 0$, we can choose $u, v$ such that they have non-zero values/derivatives at $t=0$ (e.g., $u(0)=1, u'(0)=0, v(0)=0, v'(0)=1$) and solve for their $t=\pi$ values. These choices will, in general, produce a non-zero $J(u,v)(\pi)$. Thus, the term $(D_M - D_N)$ must be zero.
+    \item If $D_M \neq 0$, a similar argument (solving backwards from $t=\pi$) shows $J(u,v)(0)$ is not always zero, which implies $J(u,v)(\pi)$ is not always zero, so $(D_M - D_N)$ must be zero.
+\end{itemize}
+In all permitted cases, we must have $D_M - D_N = 0$, so $D_M = D_N$.
+
+($\impliedby$) \textbf{"If" part}: Assume the condition $D_M = D_N$ holds.
+Our key relation is $D_M J(u,v)(0) = D_N J(u,v)(\pi)$.
+Since $D_M = D_N$, this becomes:
+$$ D_M J(u,v)(0) = D_M J(u,v)(\pi) \implies D_M (J(u,v)(0) - J(u,v)(\pi)) = 0 $$
+By assumption, $D_M \neq 0$ or $D_N \neq 0$. Since $D_M = D_N$, this means $D_M = D_N \neq 0$.
+Since $D_M \neq 0$, we can divide by it to get:
+$$ J(u,v)(0) - J(u,v)(\pi) = 0 \quad \implies \quad J(u,v)(0) = J(u,v)(\pi) $$
+This is the condition for self-adjointness. Therefore, the BVP is self-adjoint.
+This completes the proof for part (a).
+\end{proof}
+
+\begin{proof}[Proof of Part (b)]
+We are given the condition $m_{11}m_{22} - m_{12}m_{21} = n_{11}n_{22} - n_{12}n_{21}$.
+From part (a), we know that this condition implies the boundary value problem is \textbf{self-adjoint}.
+
+Let $\lambda$ be an eigenvalue of the BVP and let $y(t)$ be its corresponding eigenfunction.
+By definition, $y(t) \not\equiv 0$, $y \in D(L)$, and $L(y) = -\lambda y$.
+
+Since the operator $L$ is self-adjoint on $D(L)$, we have the property:
+$$ \langle Lu, v \rangle = \langle u, Lv \rangle \quad \text{for all } u, v \in D(L) $$
+Let's apply this property with $u = y$ and $v = y$:
+$$ \langle Ly, y \rangle = \langle y, Ly \rangle $$
+Now, we substitute $L(y) = -\lambda y$ into both sides.
+
+\textbf{Left-Hand Side (LHS):}
+$$ \langle Ly, y \rangle = \langle -\lambda y, y \rangle = \int_0^\pi \left( -\lambda y(t) \right) \overline{y(t)} dt = -\lambda \int_0^\pi |y(t)|^2 dt $$
+
+\textbf{Right-Hand Side (RHS):}
+$$ \langle y, Ly \rangle = \langle y, -\lambda y \rangle = \int_0^\pi y(t) \overline{\left( -\lambda y(t) \right)} dt $$
+Since $\lambda$ is a scalar, $\overline{-\lambda y(t)} = -\overline{\lambda} \overline{y(t)}$.
+$$ \langle y, Ly \rangle = \int_0^\pi y(t) \left( -\overline{\lambda} \overline{y(t)} \right) dt = -\overline{\lambda} \int_0^\pi y(t) \overline{y(t)} dt = -\overline{\lambda} \int_0^\pi |y(t)|^2 dt $$
+
+\textbf{Equating LHS and RHS:}
+$$ -\lambda \int_0^\pi |y(t)|^2 dt = -\overline{\lambda} \int_0^\pi |y(t)|^2 dt $$
+Let $||y||^2 = \int_0^\pi |y(t)|^2 dt$. This is the square of the $L^2$-norm of $y$.
+Since $y(t)$ is an eigenfunction, it is non-trivial ($y \not\equiv 0$), which means $||y||^2 > 0$.
+Our equation becomes:
+$$ -\lambda ||y||^2 = -\overline{\lambda} ||y||^2 $$
+We can divide both sides by $-||y||^2$ (which is a non-zero real number):
+$$ \lambda = \overline{\lambda} $$
+A complex number $\lambda$ is equal to its own complex conjugate $\overline{\lambda}$ if and only if its imaginary part is zero.
+Therefore, $\lambda$ must be a real number.
+This shows that under the given condition, all eigenvalues of the boundary value problem are real, and thus, the problem has no complex eigenvalues.
+\end{proof}
+
+\begin{question*}[6]
+	
+\end{question*}
+
+\begin{proof}
+
+\end{proof}
+
+\begin{question*}[7]
+	
+\end{question*}
+
+\begin{proof}
+
+\end{proof}
+
+\end{document}
