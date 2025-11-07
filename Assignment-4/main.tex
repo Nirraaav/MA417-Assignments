@@ -510,7 +510,7 @@ Reduce the BVP in self-adjoint BVP form:
 A general second-order linear differential equation is given by:
 $$ A(t)y'' + B(t)y' + C(t)y + \lambda D(t)y = 0 $$
 The self-adjoint (or Sturm-Liouville with Dirichlet Boundary Conditions) form is:
-$$ [p(t)y']' + q(t)y + \lambda r(t)y = 0 $$
+$$ [p(t)y']' - q(t)y + \lambda r(t)y = 0 $$
 Our goal is to find an {integrating factor} $\mu(t)$ that transforms the general equation into the self-adjoint form. \\
 
 The procedure is as follows:
@@ -532,10 +532,10 @@ The procedure is as follows:
     
     \item \textbf{Identify coefficients.} The equation is now in self-adjoint form:
     $$ [\mu(t)y']' + \left(\mu(t)\frac{C(t)}{A(t)}\right)y + \lambda \left(\mu(t)\frac{D(t)}{A(t)}\right)y = 0 $$
-    Comparing this to the standard $[p(t)y']' + q(t)y + \lambda r(t)y = 0$, we can identify:
+    Comparing this to the standard $[p(t)y']' - q(t)y + \lambda r(t)y = 0$, we can identify:
     \begin{itemize}
         \item $p(t) = \mu(t)$
-        \item $q(t) = \mu(t) \frac{C(t)}{A(t)}$
+        \item $q(t) = - \mu(t) \frac{C(t)}{A(t)}$
         \item $r(t) = \mu(t) \frac{D(t)}{A(t)}$
     \end{itemize}
 \end{enumerate}
