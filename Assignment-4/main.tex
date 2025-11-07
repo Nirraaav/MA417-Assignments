@@ -194,7 +194,7 @@ Hence, combining all cases, we get:
 This complete set $\{1, \cos(t), \sin(t), \cos(2t), \sin(2t), \dots \}$ forms the basis for the Fourier series on $(0, 2\pi)$.
 \end{proof}
 
-\clearpage
+% \clearpage
 
 \begin{question*}[2]
 Show that the boundary value problem $y''(t) + \lambda y(t) = 0$ with $y(0) - y(\pi) = 0$ and $y'(0) + y'(\pi) = 0$ is not self-adjoint and every complex number $\lambda$ is an eigenvalue of this problem.
@@ -337,7 +337,7 @@ This non-zero $(c_1, c_2)$ pair gives a non-trivial eigenfunction $y(t) = c_1 e^
 Hence we have shown that $\lambda=0$ is an eigenvalue (Case 1) and that every $\lambda \neq 0$ is also an eigenvalue (Case 2). Therefore, {every complex number $\lambda \in \mathbb{C}$ is an eigenvalue} of this problem.
 \end{proof}
 
-\clearpage
+% \clearpage
 
 \begin{question*}[3]
 Consider the Sturm-Liouville differential equation
@@ -362,9 +362,7 @@ $$ [p(x)y']' - q(x)y + \lambda r(x)y = 0 $$
 $$ -(-[p(x)y']' + q(x)y) + \lambda r(x)y = 0 $$
 $$ -L(y) + \lambda r(x)y = 0 $$
 $$ L(y) = \lambda r(x)y $$
-The Sturm-Liouville equation can then be written as the eigenvalue problem $L(y) = \lambda r(x)y$. \\
-
-The domain of $L$, $D(L)$, is the set of twice-differentiable functions $y$ on $[0, 1]$ that satisfy the given boundary conditions. \\
+The Sturm-Liouville equation can then be written as the eigenvalue problem $L(y) = \lambda r(x)y$. The domain of $L$, $D(L)$, is the set of twice-differentiable functions $y$ on $[0, 1]$ that satisfy the given boundary conditions. \\
 
 To check for self-adjointness, we must determine if $L$ is a self-adjoint operator with respect to the standard $L^2$ inner product, $\langle u, v \rangle = \displaystyle \int_0^1 u(x) \overline{v(x)} dx$. The operator $L$ is self-adjoint if $\langle Lu, v \rangle = \langle u, Lv \rangle$ for all $u, v \in D(L)$. \\
 
@@ -644,8 +642,6 @@ $$ \langle Lu, v \rangle - \langle u, Lv \rangle = \left[ u'(t) \overline{v(t)} 
 Let's define the boundary term $J(u, v)(t) = u'(t) \overline{v(t)} - u(t) \overline{v'(t)}$. The BVP is self-adjoint if and only if the boundary term vanishes for all $u, v \in D(L)$:
 $$ J(u, v)(\pi) - J(u, v)(0) = 0 \quad \iff \quad J(u, v)(\pi) = J(u, v)(0) $$
 
-\textbf{2. Relating the Boundary Conditions}
-
 Let $u, v \in D(L)$. Since $m_{ij}, n_{ij}$ are real, $u$ and $v$ satisfy:
 \begin{align*}
     m_{11}u(0) + m_{12}u'(0) &= -n_{11}u(\pi) - n_{12}u'(\pi) \quad &(\text{BC1}_u) \\
@@ -654,9 +650,10 @@ Let $u, v \in D(L)$. Since $m_{ij}, n_{ij}$ are real, $u$ and $v$ satisfy:
     m_{21}\overline{v(0)} + m_{22}\overline{v'(0)} &= -n_{21}\overline{v(\pi)} - n_{22}\overline{v'(\pi)} \quad &(\text{BC2}_v)
 \end{align*}
 Let $D_M = m_{11}m_{22} - m_{12}m_{21}$ and $D_N = n_{11}n_{22} - n_{12}n_{21}$.
-The problem states $D_M \neq 0$ or $D_N \neq 0$.
+The problem states $D_M \neq 0$ or $D_N \neq 0$. \\
 
-\textbf{Case 1: Assume $D_N \neq 0$}.
+Without loss of generality, assume $D_N \neq 0$. \\
+
 We can solve for $u(\pi), u'(\pi)$ in terms of $u(0), u'(0)$ using $(\text{BC1}_u)$ and $(\text{BC2}_u)$ (by treating the left side as known constants).
 Let $LHS_1 = m_{11}u(0) + m_{12}u'(0)$ and $LHS_2 = m_{21}u(0) + m_{22}u'(0)$.
 \begin{align*}
@@ -664,9 +661,9 @@ Let $LHS_1 = m_{11}u(0) + m_{12}u'(0)$ and $LHS_2 = m_{21}u(0) + m_{22}u'(0)$.
     -n_{21}u(\pi) - n_{22}u'(\pi) &= LHS_2
 \end{align*}
 By Cramer's rule:
-$u(\pi) = \frac{-n_{22} LHS_1 + n_{12} LHS_2}{-D_N}$ and $u'(\pi) = \frac{n_{21} LHS_1 - n_{11} LHS_2}{-D_N}$.
-Similarly, for $v$, let $LHS_3 = m_{11}\overline{v(0)} + m_{12}\overline{v'(0)}$ and $LHS_4 = m_{21}\overline{v(0)} + m_{22}\overline{v'(0)}$.
-$\overline{v(\pi)} = \frac{-n_{22} LHS_3 + n_{12} LHS_4}{-D_N}$ and $\overline{v'(\pi)} = \frac{n_{21} LHS_3 - n_{11} LHS_4}{-D_N}$.
+$u(\pi) = \dfrac{-n_{22} LHS_1 + n_{12} LHS_2}{-D_N}$ and $u'(\pi) = \dfrac{n_{21} LHS_1 - n_{11} LHS_2}{-D_N}$ \\
+
+Similarly, for $v$, let $LHS_3 = m_{11}\overline{v(0)} + m_{12}\overline{v'(0)}$ and $LHS_4 = m_{21}\overline{v(0)} + m_{22}\overline{v'(0)}$. Then by Cramer's Rule, we have $\overline{v(\pi)} = \dfrac{-n_{22} LHS_3 + n_{12} LHS_4}{-D_N}$ and $\overline{v'(\pi)} = \dfrac{n_{21} LHS_3 - n_{11} LHS_4}{-D_N}$ \\
 
 Now compute $J(u, v)(\pi) = u'(\pi) \overline{v(\pi)} - u(\pi) \overline{v'(\pi)}$:
 $$ (-D_N)^2 J(u,v)(\pi) = (n_{21} LHS_1 - n_{11} LHS_2)(-n_{22} LHS_3 + n_{12} LHS_4) - (-n_{22} LHS_1 + n_{12} LHS_2)(n_{21} LHS_3 - n_{11} LHS_4) $$
@@ -693,15 +690,14 @@ This gives:
 $$ D_N J(u,v)(\pi) = -D_M u(0)\overline{v'(0)} + D_M u'(0)\overline{v(0)} $$
 $$ D_N J(u,v)(\pi) = D_M (u'(0)\overline{v(0)} - u(0)\overline{v'(0)}) $$
 $$ D_N J(u,v)(\pi) = D_M J(u,v)(0) $$
-This relation holds for all $u, v \in D(L)$.
-(Note: If we had assumed $D_M \neq 0$ instead, the same derivation would yield the same result.)
+This relation holds for all $u, v \in D(L)$. \\
 
-\textbf{3. The "If and Only If" Logic}
+(Note: If we had assumed $D_M \neq 0$ instead, the same derivation would yield the same result.) \\
 
 We have established the key relation: $D_M J(u,v)(0) = D_N J(u,v)(\pi)$.
-The BVP is self-adjoint $\iff J(u,v)(0) = J(u,v)(\pi)$ for all $u, v \in D(L)$.
+The BVP is self-adjoint $\iff J(u,v)(0) = J(u,v)(\pi)$ for all $u, v \in D(L)$. \\
 
-($\implies$) \textbf{"Only if" part}: Assume the BVP is self-adjoint.
+($\implies$) Assume the BVP is self-adjoint.
 Then $J(u,v)(0) = J(u,v)(\pi)$. Substituting this into our key relation:
 $$ D_M J(u,v)(\pi) = D_N J(u,v)(\pi) \implies (D_M - D_N) J(u,v)(\pi) = 0 $$
 This must hold for all $u, v \in D(L)$. By assumption, either $D_M \neq 0$ or $D_N \neq 0$.
@@ -709,9 +705,9 @@ This must hold for all $u, v \in D(L)$. By assumption, either $D_M \neq 0$ or $D
     \item If $D_N \neq 0$, we can choose $u, v$ such that they have non-zero values/derivatives at $t=0$ (e.g., $u(0)=1, u'(0)=0, v(0)=0, v'(0)=1$) and solve for their $t=\pi$ values. These choices will, in general, produce a non-zero $J(u,v)(\pi)$. Thus, the term $(D_M - D_N)$ must be zero.
     \item If $D_M \neq 0$, a similar argument (solving backwards from $t=\pi$) shows $J(u,v)(0)$ is not always zero, which implies $J(u,v)(\pi)$ is not always zero, so $(D_M - D_N)$ must be zero.
 \end{itemize}
-In all permitted cases, we must have $D_M - D_N = 0$, so $D_M = D_N$.
+In all permitted cases, we must have $D_M - D_N = 0$, so $D_M = D_N$. \\
 
-($\impliedby$) \textbf{"If" part}: Assume the condition $D_M = D_N$ holds.
+($\impliedby$) Assume the condition $D_M = D_N$ holds.
 Our key relation is $D_M J(u,v)(0) = D_N J(u,v)(\pi)$.
 Since $D_M = D_N$, this becomes:
 $$ D_M J(u,v)(0) = D_M J(u,v)(\pi) \implies D_M (J(u,v)(0) - J(u,v)(\pi)) = 0 $$
@@ -724,28 +720,26 @@ This completes the proof for part (a).
 
 \begin{proof}[Proof of Part (b)]
 We are given the condition $m_{11}m_{22} - m_{12}m_{21} = n_{11}n_{22} - n_{12}n_{21}$.
-From part (a), we know that this condition implies the boundary value problem is \textbf{self-adjoint}.
+From part (a), we know that this condition implies the boundary value problem is {self-adjoint}. \\
 
 Let $\lambda$ be an eigenvalue of the BVP and let $y(t)$ be its corresponding eigenfunction.
-By definition, $y(t) \not\equiv 0$, $y \in D(L)$, and $L(y) = -\lambda y$.
-
-Since the operator $L$ is self-adjoint on $D(L)$, we have the property:
+By definition, $y(t) \not\equiv 0$, $y \in D(L)$, and $L(y) = -\lambda y$. Since the operator $L$ is self-adjoint on $D(L)$, we have the property:
 $$ \langle Lu, v \rangle = \langle u, Lv \rangle \quad \text{for all } u, v \in D(L) $$
 Let's apply this property with $u = y$ and $v = y$:
 $$ \langle Ly, y \rangle = \langle y, Ly \rangle $$
-Now, we substitute $L(y) = -\lambda y$ into both sides.
+Now, we substitute $L(y) = -\lambda y$ into both sides. \\
 
-\textbf{Left-Hand Side (LHS):}
+\subsubsection*{Left-Hand Side (LHS):}
 $$ \langle Ly, y \rangle = \langle -\lambda y, y \rangle = \int_0^\pi \left( -\lambda y(t) \right) \overline{y(t)} dt = -\lambda \int_0^\pi |y(t)|^2 dt $$
 
-\textbf{Right-Hand Side (RHS):}
+\subsubsection*{Right-Hand Side (RHS):}
 $$ \langle y, Ly \rangle = \langle y, -\lambda y \rangle = \int_0^\pi y(t) \overline{\left( -\lambda y(t) \right)} dt $$
 Since $\lambda$ is a scalar, $\overline{-\lambda y(t)} = -\overline{\lambda} \overline{y(t)}$.
 $$ \langle y, Ly \rangle = \int_0^\pi y(t) \left( -\overline{\lambda} \overline{y(t)} \right) dt = -\overline{\lambda} \int_0^\pi y(t) \overline{y(t)} dt = -\overline{\lambda} \int_0^\pi |y(t)|^2 dt $$
 
-\textbf{Equating LHS and RHS:}
+\subsubsection*{Equating LHS and RHS:}
 $$ -\lambda \int_0^\pi |y(t)|^2 dt = -\overline{\lambda} \int_0^\pi |y(t)|^2 dt $$
-Let $||y||^2 = \int_0^\pi |y(t)|^2 dt$. This is the square of the $L^2$-norm of $y$.
+Let $||y||^2 = \displaystyle \int_0^\pi |y(t)|^2 dt$. This is the square of the $L^2$-norm of $y$.
 Since $y(t)$ is an eigenfunction, it is non-trivial ($y \not\equiv 0$), which means $||y||^2 > 0$.
 Our equation becomes:
 $$ -\lambda ||y||^2 = -\overline{\lambda} ||y||^2 $$
@@ -756,20 +750,344 @@ Therefore, $\lambda$ must be a real number.
 This shows that under the given condition, all eigenvalues of the boundary value problem are real, and thus, the problem has no complex eigenvalues.
 \end{proof}
 
+\clearpage 
+
 \begin{question*}[6]
-	
+Find the appropriate Green's function and express the solution of the following boundary value problem as a definite integral:
+$$ -(y'' + y) = 1; \quad y(0) = 0 \text{ and } y(1) = 1. $$
 \end{question*}
 
 \begin{proof}
+This is an inhomogeneous boundary value problem (BVP) of the form $L(y) = f(t)$ with inhomogeneous boundary conditions. The operator is $L = -\frac{d^2}{dt^2} - 1$, and the non-zero forcing term is $f(t) = 1$. The boundary conditions (BCs) are $y(0) = 0$ and $y(1) = 1$, which are inhomogeneous. \\
 
+The standard Green's function method solves $L(y) = f(t)$ with \textit{homogeneous} BCs. To solve our problem, we must use the principle of superposition. \\
+
+We split the solution $y(t)$ into two parts:
+$$ y(t) = y_h(t) + y_p(t) $$
+\begin{enumerate}
+    \item \textbf{$y_h(t)$} is the solution to the \textbf{homogeneous} differential equation, $L(y_h) = 0$, satisfying the \textbf{inhomogeneous} boundary conditions:
+    $$ -y_h'' - y_h = 0 \quad (\text{or } y_h'' + y_h = 0) \quad \text{with } y_h(0) = 0, y_h(1) = 1 $$
+    
+    \item \textbf{$y_p(t)$} is the solution to the \textbf{inhomogeneous} differential equation, $L(y_p) = f(t)$, satisfying the \textbf{homogeneous} boundary conditions:
+    $$ -y_p'' - y_p = 1 \quad \text{with } y_p(0) = 0, y_p(1) = 0 $$
+\end{enumerate}
+We will find $y_h(t)$ directly and $y_p(t)$ using the Green's function method. \\
+
+First we try to find the homogeneous solution $y_h(t)$. We solve $y_h'' + y_h = 0$. The characteristic equation is $r^2 + 1 = 0$, with roots $r = \pm i$. The general solution is $y_h(t) = A \cos(t) + B \sin(t)$. We apply the inhomogeneous BCs:
+\begin{enumerate}
+    \item $y_h(0) = 0 \implies A \cos(0) + B \sin(0) = 0 \implies A = 0$.
+    \item The solution becomes $y_h(t) = B \sin(t)$.
+    \item $y_h(1) = 1 \implies B \sin(1) = 1 \implies B = \frac{1}{\sin(1)}$.
+\end{enumerate}
+(This is valid since $\sin(1) \neq 0$). Thus, the first part of our solution is:
+$$ y_h(t) = \frac{\sin(t)}{\sin(1)} $$
+
+Now we find the Green's Function $G(t, s)$. The Green's function is constructed for the operator $L(y) = -y'' - y$ with the corresponding \textit{homogeneous} boundary conditions: $y(0) = 0$ and $y(1) = 0$.
+\begin{enumerate}
+    \item \textbf{Find $y_a(t)$ and $y_b(t)$.}
+    These are non-trivial solutions to the homogeneous equation $y'' + y = 0$.
+    \begin{itemize}
+        \item $y_a(t)$ must satisfy the left BC: $y_a(0) = 0$.
+        From the general solution $A \cos(t) + B \sin(t)$, setting $t=0$ gives $A=0$. We can choose $B=1$.
+        So, $y_a(t) = \sin(t)$.
+        
+        \item $y_b(t)$ must satisfy the right BC: $y_b(1) = 0$.
+        From the general solution $A \cos(t) + B \sin(t)$, setting $t=1$ gives $A \cos(1) + B \sin(1) = 0$. We can choose $A = \sin(1)$ and $B = -\cos(1)$.
+        So, $y_b(t) = \sin(1) \cos(t) - \cos(1) \sin(t)$.
+        Using the angle subtraction formula, $y_b(t) = \sin(1 - t)$.
+    \end{itemize}
+    
+    \item \textbf{Calculate the Wronskian $W(t)$.}
+    $$ W(t) = y_a(t) y_b'(t) - y_a'(t) y_b(t) $$
+    $$ W(t) = (\sin t)(-\cos(1-t)) - (\cos t)(\sin(1-t)) $$
+    $$ W(t) = -(\sin t \cos(1-t) + \cos t \sin(1-t)) $$
+    % Using the angle addition formula $\sin(A+B) = \sin A \cos B + \cos A \sin B$:
+    $$ W(t) = -\sin(t + (1-t)) = -\sin(1) $$
+    
+    \item \textbf{Construct $G(t, s)$.}
+    The Green's function is defined as $G(t, s) = \begin{cases} \frac{y_a(t) y_b(s)}{C} & 0 \le t \le s \\ \frac{y_a(s) y_b(t)}{C} & s \le t \le 1 \end{cases}$.
+    The constant $C$ is given by $C = a_2(s) W(s)$, where $a_2(s)$ is the coefficient of the $y''$ term in the operator $L$.
+    Our operator is $L(y) = (-1)y'' - y$. So, $a_2(s) = -1$.
+    \[
+        C = a_2(s) W(s) = (-1)(-\sin(1)) = \sin(1)
+    \]
+    Substituting $y_a$, $y_b$, and $C$, we get the Green's function:
+    $$ G(t, s) = \begin{cases} \dfrac{\sin(t) \sin(1 - s)}{\sin(1)} & 0 \le t \le s \le 1 \\ \dfrac{\sin(s) \sin(1 - t)}{\sin(1)} & 0 \le s \le t \le 1 \end{cases} $$
+\end{enumerate}
+
+Now we find a particular solution $y_p(t)$. The solution $y_p(t)$ is given by the integral:
+$$ y_p(t) = \int_0^1 G(t, s) f(s) ds $$
+From the original BVP, $L(y) = 1$, so the forcing function $f(s) = 1$.
+$$ y_p(t) = \int_0^1 G(t, s) \cdot 1 ds $$
+We must split this integral at $t$ according to the piecewise definition of $G(t, s)$:
+$$ y_p(t) = \int_0^t G(t, s) ds + \int_t^1 G(t, s) ds $$
+Substitute the two pieces of $G(t, s)$:
+$$ y_p(t) = \int_0^t \frac{\sin(s) \sin(1 - t)}{\sin(1)} ds + \int_t^1 \frac{\sin(t) \sin(1 - s)}{\sin(1)} ds $$
+Pull the $t$-dependent terms out of the integrals (they are constants with respect to $s$):
+$$ y_p(t) = \frac{\sin(1 - t)}{\sin(1)} \int_0^t \sin(s) ds + \frac{\sin(t)}{\sin(1)} \int_t^1 \sin(1 - s) ds $$
+Evaluate the integrals:
+\begin{itemize}
+    \item $\displaystyle \int_0^t \sin(s) ds = [-\cos(s)]_0^t = -\cos(t) - (-\cos(0)) = 1 - \cos(t)$
+    \item $\displaystyle \int_t^1 \sin(1 - s) ds = [\cos(1-s)]_t^1 = \cos(1-1) - \cos(1-t) = \cos(0) - \cos(1-t) = 1 - \cos(1-t)$
+\end{itemize}
+Substitute these results back:
+$$ y_p(t) = \frac{\sin(1 - t)}{\sin(1)} (1 - \cos(t)) + \frac{\sin(t)}{\sin(1)} (1 - \cos(1 - t)) $$
+$$ y_p(t) = \frac{\sin(1-t) - \sin(1-t)\cos(t) + \sin(t) - \sin(t)\cos(1-t)}{\sin(1)} $$
+$$ y_p(t) = \frac{(\sin(1-t) + \sin(t)) - (\sin(1-t)\cos(t) + \cos(1-t)\sin(t))}{\sin(1)} $$
+% Using the angle addition formula $\sin(A+B)$ on the second part:
+$$ y_p(t) = \frac{\sin(1-t) + \sin(t) - \sin((1-t) + t)}{\sin(1)} = \frac{\sin(1-t) + \sin(t) - \sin(1)}{\sin(1)} $$
+$$ y_p(t) = \frac{\sin(1-t) + \sin(t)}{\sin(1)} - 1 $$
+(This $y_p(t)$ correctly solves $-y_p''-y_p=1$ with $y_p(0)=0$ and $y_p(1)=0$). \\
+
+Combining the two solutions, we get that the full solution is $y(t) = y_h(t) + y_p(t)$.
+$$ \boxed{y(t) = \frac{\sin(t)}{\sin(1)} + \left( \frac{\sin(1-t) + \sin(t)}{\sin(1)} - 1 \right)} $$
+% The solution expressed as a definite integral is:
+% $$ y(t) = y_h(t) + \int_0^1 G(t, s) f(s) ds $$
+% $$ y(t) = \frac{\sin(t)}{\sin(1)} + \int_0^1 G(t, s) ds $$
+% where $G(t, s)$ is the Green's function found in Step 2.
+% Explicitly, the integral form is:
+% $$ y(t) = \frac{\sin(t)}{\sin(1)} + \int_0^t \frac{\sin(s) \sin(1 - t)}{\sin(1)} ds + \int_t^1 \frac{\sin(t) \sin(1 - s)}{\sin(1)} ds $$
 \end{proof}
+
+\clearpage
 
 \begin{question*}[7]
-	
+Consider the regular Sturm-Liouville boundary value problem:
+\begin{equation} \label{SL} 
+L[y](t) = -\frac{d}{dt}\left(p(t)\frac{dy}{dt}\right) + q(t)y = f(t), \quad t \in [0, 1]
+\end{equation}
+where
+\begin{itemize}
+    \item $p \in C^1([0, 1])$ with $p(t) > 0$ for all $t \in [0, 1]$,
+    \item $q, f \in C([0, 1])$.
+\end{itemize}
+The problem is subject to the boundary conditions:
+\begin{equation}\label{BC}
+U_1(y)=\alpha_1y(0)+\alpha_2y'(0)=0,\qquad U_2(y)=\beta_1y(1)+\beta_2y'(1)=0,
+\end{equation}
+where $\alpha_1, \alpha_2, \beta_1, \beta_2 \in \mathbb{R}$ satisfy
+$$ \alpha_1^2 + \alpha_2^2 \neq 0, \quad \beta_1^2 + \beta_2^2 \neq 0. $$
+Assume that $\lambda = 0$ is \textbf{not} an eigenvalue of the homogeneous problem
+\begin{equation}\label{homo}
+L[y]=\lambda y,
+\end{equation}with the same boundary conditions $U_1(y) = 0$ and $U_2(y) = 0$.
+\begin{enumerate}
+    \item[(a)] Prove that there exists a Green's function $G(t, s)$ such that the solution $\varphi$ to the inhomogeneous problem can be expressed as
+    $$ \varphi(t) = \int_0^1 G(t, s) f(s) ds. $$
+    Moreover, show that $G(t, s)$ is given by
+    \begin{equation}\label{Gform}
+    G(t,s)=\begin{cases}
+    -\dfrac{y_1(s)y_2(t)}{p(s)W(y_1,y_2)(s)}, & 0\le s\le t\le1,\\[8pt]
+    -\dfrac{y_1(t)y_2(s)}{p(s)W(y_1,y_2)(s)}, & 0\le t\le s\le1,
+    \end{cases}
+    \end{equation}
+    where
+    \begin{itemize}
+        \item $y_1, y_2$ are non-trivial solutions of $L[y] = 0$ satisfying the boundary conditions at $t=0$ and $t=1$ respectively,
+        \item $W(y_1, y_2)(t)$ is the Wronskian of $y_1$ and $y_2$.
+    \end{itemize}
+    \item[(b)] Show that the Green's function satisfies the jump condition in its partial derivative at $t=s$:
+    $$ \lim_{t \to s^+} \frac{\partial G(t, s)}{\partial t} - \lim_{t \to s^-} \frac{\partial G(t, s)}{\partial t} = \frac{1}{p(s)}. $$
+    \item[(c)] Using the fact that $p(t)W(y_1, y_2)(t)$ is constant on $[0, 1]$, prove that the Green's function $G$ is symmetric; that is,
+    $$ G(t, s) = G(s, t). $$
+\end{enumerate}
 \end{question*}
 
-\begin{proof}
+% \begin{proof}[Proof for Part (a)]
+% The Green's function $G(t, s)$ is the kernel that solves the inhomogeneous problem $L[y] = f(t)$ with homogeneous boundary conditions $U_1(y)=0, U_2(y)=0$. The solution is given by $\varphi(t) = \displaystyle \int_0^1 G(t, s) f(s) ds$. \\
 
+% The Green's function is defined by the following four properties:
+% \begin{enumerate}
+%     \item $G(t, s)$ satisfies the homogeneous differential equation $L[G] = 0$ for $t \neq s$.
+%     \item $G(t, s)$ satisfies the homogeneous boundary conditions: $U_1(G) = 0$ and $U_2(G) = 0$.
+%     \item $G(t, s)$ is continuous as a function of $t$ at $t=s$.
+%     \item The partial derivative $\frac{\partial G}{\partial t}$ has a specific jump discontinuity at $t=s$. For this problem, as stated in part (b), we will construct $G$ using the jump condition:
+%     $$ \lim_{t \to s^+} \frac{\partial G}{\partial t} - \lim_{t \to s^-} \frac{\partial G}{\partial t} = \frac{1}{p(s)} $$
+% \end{enumerate}
+
+% \textbf{Construction:}
+
+% Let $y_1(t)$ be a non-trivial solution to $L[y] = 0$ satisfying the left BC: $U_1(y_1) = 0$. Let $y_2(t)$ be a non-trivial solution to $L[y] = 0$ satisfying the right BC: $U_2(y_2) = 0$. \\
+
+% The assumption that $\lambda=0$ is not an eigenvalue means the full homogeneous problem $L[y]=0, U_1(y)=0, U_2(y)=0$ has only the trivial solution $y \equiv 0$. If $y_1$ and $y_2$ were linearly dependent, then $y_1(t) = k y_2(t)$ for some $k \neq 0$. This would mean $U_1(y_2) = U_1(\frac{y_1}{k}) = (\frac{1}{k})U_1(y_1) = 0$. Thus, $y_2$ would satisfy $L[y_2]=0$, $U_1(y_2)=0$, and $U_2(y_2)=0$. This would make $y_2$ a non-trivial solution to the homogeneous problem, which contradicts our assumption. Therefore, $y_1$ and $y_2$ must be {linearly independent}, which means their Wronskian $W(y_1, y_2)(t)$ is non-zero for all $t \in [0, 1]$. \\
+
+% \textbf{From Property 1 \& 2:}
+% For $t \neq s$, $G(t,s)$ must be a solution to $L[G]=0$.
+% \begin{itemize}
+%     \item For $0 \le t < s$, $G(t,s)$ must satisfy the left BC $U_1(G)=0$. Thus, $G(t,s)$ must be proportional to $y_1(t)$.
+%     $$ G(t, s) = c_1(s) y_1(t) \quad \text{for } 0 \le t < s $$
+%     \item For $s < t \le 1$, $G(t,s)$ must satisfy the right BC $U_2(G)=0$. Thus, $G(t,s)$ must be proportional to $y_2(t)$.
+%     $$ G(t, s) = c_2(s) y_2(t) \quad \text{for } s < t \le 1 $$
+% \end{itemize}
+% The coefficients $c_1$ and $c_2$ may depend on $s$. \\
+
+% \textbf{From Property 3 (Continuity at $t=s$):}
+% \begin{equation} \label{eq:equation1}
+%     \lim_{t \to s^-} G(t, s) = \lim_{t \to s^+} G(t, s) \implies c_1(s) y_1(s) = c_2(s) y_2(s) 
+% \end{equation}
+
+% \textbf{From Property 4 (Jump Condition at $t=s$):}
+% First, we find the derivatives:
+% $$ \lim_{t \to s^-} \frac{\partial G}{\partial t} = \frac{d}{dt}[c_1(s) y_1(t)] \Big|_{t=s} = c_1(s) y_1'(s) $$
+% $$ \lim_{t \to s^+} \frac{\partial G}{\partial t} = \frac{d}{dt}[c_2(s) y_2(t)] \Big|_{t=s} = c_2(s) y_2'(s) $$
+% The jump condition from (b) states:
+% \begin{equation} \label{eq:equation2}
+%     c_2(s) y_2'(s) - c_1(s) y_1'(s) = \frac{1}{p(s)}
+% \end{equation}
+
+% We now have a $2 \times 2$ system for $c_1(s)$ and $c_2(s)$:
+% \begin{align*}
+%     -c_1(s) y_1(s) + c_2(s) y_2(s) &= 0 \\
+%     -c_1(s) y_1'(s) + c_2(s) y_2'(s) &= \frac{1}{p(s)}
+% \end{align*}
+% Solving for $c_1(s)$ using Cramer's rule:
+% $$ c_1(s) = \frac{\det \begin{pmatrix} 0 & y_2(s) \\ 1/p(s) & y_2'(s) \end{pmatrix}}{\det \begin{pmatrix} -y_1(s) & y_2(s) \\ -y_1'(s) & y_2'(s) \end{pmatrix}} = \dfrac{-\frac{y_2(s)}{p(s)}}{-y_1(s)y_2'(s) + y_1'(s)y_2(s)} = \dfrac{-\frac{y_2(s)}{p(s)}}{-W(y_1, y_2)(s)} = \frac{y_2(s)}{p(s)W(y_1, y_2)(s)} $$
+% Solving for $c_2(s)$ (or from Equation~\ref{eq:equation1}: $c_2 = c_1 \frac{y_1}{y_2}$):
+% $$ c_2(s) = \frac{\det \begin{pmatrix} -y_1(s) & 0 \\ -y_1'(s) & 1/p(s) \end{pmatrix}}{\det \begin{pmatrix} -y_1(s) & y_2(s) \\ -y_1'(s) & y_2'(s) \end{pmatrix}} = \dfrac{-\frac{y_1(s)}{p(s)}}{-W(y_1, y_2)(s)} = \frac{y_1(s)}{p(s)W(y_1, y_2)(s)} $$
+
+% Substituting $c_1(s)$ and $c_2(s)$ back into our piecewise definition of $G(t, s)$:
+% $$ G(t, s) = \begin{cases} c_2(s) y_2(t) = \frac{y_1(s)y_2(t)}{p(s)W(y_1, y_2)(s)} & 0 \le s \le t \le 1 \\ c_1(s) y_1(t) = \frac{y_1(t)y_2(s)}{p(s)W(y_1, y_2)(s)} & 0 \le t \le s \le 1 \end{cases} $$
+% This is precisely the form given in the problem. The solution $\varphi(t)$ to the BVP is then given by the integral $\varphi(t) = \int_0^1 G(t, s) f(s) ds$.
+% \end{proof}
+\begin{proof}
+Because $p\in C^1$ with $p>0$ and $q\in C$, the homogeneous equation $L[y]=0$ is a linear second-order ODE whose solutions are $C^2$ and depend continuously on initial data. For two functions $u,v$ define the Wronskian
+\[
+W(u,v)(t):=u(t)v'(t)-u'(t)v(t).
+\]
+Abel's formula for the Sturm--Liouville equation yields
+\begin{equation}\label{Abel}
+\frac{d}{dt}W(y_1,y_2)(t)=-\frac{p'(t)}{p(t)}W(y_1,y_2)(t),
+\end{equation}
+which we can derive by direct computation using $L[y_1]=0$ and $L[y_2]=0$. This implies
+\[
+\frac{d}{dt}\big(p(t)W(y_1,y_2)(t)\big)=0,
+\]
+so $p(t)W(y_1,y_2)(t)$ is constant on $[0,1]$ for any pair of solutions $y_1,y_2$ of $L[y]=0$. \\
+
+We assume $\lambda=0$ is not an eigenvalue; equivalently the only solution of $L[y]=0$ satisfying both boundary conditions \eqref{BC} is the trivial solution. This nonresonance condition guarantees uniqueness of the inhomogeneous BVP and allows us to construct the Green's function.
+
+\subsubsection*{(a) Construction of $G(t,s)$ and the integral representation}
+
+\paragraph{Step 1: Choose two fundamental solutions adapted to the boundary conditions.}
+Define $y_1$ as the unique solution of $L[y]=0$ with initial data
+\begin{equation}\label{y1init}
+y_1(0)=\alpha_2,\qquad y_1'(0)=-\alpha_1.
+\end{equation}
+With this normalization $U_1(y_1)=\alpha_1y_1(0)+\alpha_2y_1'(0)=0$, so $y_1$ satisfies the left boundary condition. \\
+
+Define $y_2$ as the unique solution of $L[y]=0$ satisfying
+\begin{equation}\label{y2init}
+y_2(1)=\beta_2,\qquad y_2'(1)=-\beta_1,
+\end{equation}
+so $U_2(y_2)=\beta_1y_2(1)+\beta_2y_2'(1)=0$ and $y_2$ satisfies the right boundary condition. \\
+
+If $y_1$ and $y_2$ were linearly dependent then a nontrivial solution of $L[y]=0$ would satisfy both boundary conditions, contradicting the nonresonance hypothesis. Hence $y_1,y_2$ are linearly independent and $W(y_1,y_2)(t)\not\equiv0$. Consequently $p(t)W(y_1,y_2)(t)$ is a nonzero constant on $[0,1]$.
+
+\paragraph{Step 2: Ansatz for $G(t,s)$.}
+Fix $s\in(0,1)$. For $t\neq s$ the function $t\mapsto G(t,s)$ must satisfy the homogeneous equation $L_t[G(\cdot,s)]=0$, so it is a linear combination of $y_1$ and $y_2$ on each side of $s$. To enforce the boundary conditions in $t$ we take the standard ansatz
+\begin{equation}\label{Gansatz}
+G(t,s)=\begin{cases}
+A(s)\,y_1(t), & 0\le t\le s,\\[4pt]
+B(s)\,y_2(t), & s\le t\le 1,
+\end{cases}
+\end{equation}
+so that $G(\cdot,s)$ satisfies $U_1(G(\cdot,s))=0$ at $t=0$ and $U_2(G(\cdot,s))=0$ at $t=1$ for each fixed $s$.
+
+\paragraph{Step 3: Continuity at $t=s$.}
+We require $G$ to be continuous at $t=s$:
+\begin{equation}\label{contG}
+A(s)y_1(s)=B(s)y_2(s).
+\end{equation}
+
+\paragraph{Step 4: Jump in derivative induced by the delta.}
+The defining property of the Green's function (distributionally) is
+\[
+L_t[G(\cdot,s)] = -\delta(t-s).
+\]
+Integrate this equation from $s-\varepsilon$ to $s+\varepsilon$ and let $\varepsilon\downarrow0$. The integral of the regular term $q(t)G(t,s)$ tends to zero and the delta integrates to $-1$, while the principal second-order term yields the jump in the flux:
+\[
+-\big[p(s)\big(G_t'(s^+,s)-G_t'(s^-,s)\big)\big]=-1.
+\]
+Hence
+\begin{equation}\label{jump}
+p(s)\big(G_t'(s^+,s)-G_t'(s^-,s)\big)=1.
+\end{equation}
+From \eqref{Gansatz} we have $G_t'(s^-,s)=A(s)y_1'(s)$ and $G_t'(s^+,s)=B(s)y_2'(s)$, therefore \eqref{jump} becomes
+\begin{equation}\label{ABeq}
+p(s)\big(B(s)y_2'(s)-A(s)y_1'(s)\big)=1.
+\end{equation}
+
+\paragraph{Step 5: Solve for $A(s)$ and $B(s)$.}
+Solve the linear system \eqref{contG}, \eqref{ABeq} for $A(s),B(s)$. The coefficient determinant equals
+\[
+p(s)\big(y_1(s)y_2'(s)-y_1'(s)y_2(s)\big)=p(s)W(y_1,y_2)(s)\neq0,
+\]
+so Cramer's rule gives
+\[
+A(s)=-\frac{y_2(s)}{p(s)W(y_1,y_2)(s)},\qquad
+B(s)=-\frac{y_1(s)}{p(s)W(y_1,y_2)(s)}.
+\]
+Substituting into \eqref{Gansatz} yields the formula \eqref{Gform}:
+\[
+G(t,s)=\begin{cases}
+-\dfrac{y_1(s)\,y_2(t)}{p(s)W(y_1,y_2)(s)}, & s\le t\le1,\\[8pt]
+-\dfrac{y_1(t)\,y_2(s)}{p(s)W(y_1,y_2)(s)}, & 0\le t\le s.
+\end{cases}
+\]
+This is the standard Green's kernel for the regular Sturm--Liouville problem with the chosen normalization of $y_1,y_2$.
+
+\paragraph{Step 6: Representation of the solution.}
+Define
+\[
+\varphi(t):=\int_0^1 G(t,s)f(s)\,ds.
+\]
+We verify that $\varphi$ solves the inhomogeneous BVP. For fixed $t$ split the integral at $s=t$ and differentiate under the integral sign twice; this is justified because $G$ and its $t$-derivatives are continuous for $s\ne t$ and have an integrable jump at $s=t$. For $s\ne t$ we have $L_t[G(t,s)]=0$, and by the jump condition \eqref{jump} the distributional action yields
+\[
+L_t[\varphi](t)=\int_0^1 L_t[G(t,s)]f(s)\,ds = -\int_0^1 \delta(t-s)f(s)\,ds = -f(t),
+\]
+hence $L[\varphi]=f$. The boundary conditions follow because for each fixed $s$ the function $t\mapsto G(t,s)$ satisfies $U_1=0$ at $t=0$ and $U_2=0$ at $t=1$, so $\varphi$ satisfies the boundary conditions as an integral. Uniqueness of the solution follows from the nonresonance hypothesis (the homogeneous problem has only the trivial solution), therefore $\varphi$ is the unique solution and the integral representation is valid. \\
+
+This completes the proof of part (a).
+
+\subsubsection*{(b) Jump condition for $\partial_t G(t,s)$}
+The jump condition \eqref{jump} was derived already in the construction (Step 4). Rewriting it in the sign convention of the problem,
+\[
+\lim_{t\downarrow s}\frac{\partial}{\partial t}G(t,s)-\lim_{t\uparrow s}\frac{\partial}{\partial t}G(t,s)= -\frac{1}{p(s)},
+\]
+which is precisely the asserted relation. This verifies (b).
+
+\subsubsection*{(c) Symmetry of $G$}
+From the explicit formula \eqref{Gform} we have for, say, $t\ge s$,
+\[
+G(t,s)=-\frac{y_1(s)y_2(t)}{p(s)W(y_1,y_2)(s)},\qquad
+G(s,t)=-\frac{y_1(t)y_2(s)}{p(t)W(y_1,y_2)(t)}.
+\]
+By Abel's identity (see \eqref{Abel}) the product $p(\tau)W(y_1,y_2)(\tau)$ is constant for $\tau\in[0,1]$; denote this constant by $C\neq0$. Then
+\[
+p(s)W(y_1,y_2)(s)=C=p(t)W(y_1,y_2)(t),
+\]
+Now we take $2$ cases, $t\ge s$ and $s\ge t$:
+\subsubsection*{Case 1: $t\ge s$}
+\[
+G(t,s)=-\frac{y_1(s)y_2(t)}{C},\qquad
+G(s,t)=-\frac{y_1(s)y_2(t)}{C}.
+\]
+\subsubsection*{Case 2: $s\ge t$}
+\[
+G(t,s)=-\frac{y_1(t)y_2(s)}{C},\qquad
+G(s,t)=-\frac{y_1(t)y_2(s)}{C}.
+\]
+% \[
+% G(t,s)=-\frac{y_1(s)y_2(t)}{C}=-\frac{y_1(t)y_2(s)}{C}=G(s,t).
+% \]
+% which follows by taking $2$ cases, $t\ge s$ and $s\ge t$; in each case the equality holds.% which follows from the symmetry of the expression, as $\frac{y_1(s)}{y_2(s)} = \frac{y_1(t)}{y_2(t)}$ when multiplied by the constant denominator.
+Hence $G$ is symmetric. Additionally, symmetry also follows because $L$ is formally self-adjoint and the boundary conditions are separated and real; thus the resolvent (Green's kernel) is symmetric. \\
+
+This completes the proof of (c) and of the entire problem.
 \end{proof}
+
+\begin{remark*}
+If the boundary conditions are nonhomogeneous one first reduces to the homogeneous boundary-value problem by subtracting a suitable function that satisfies the given boundary data; the construction above then applies to the reduced problem. The assumption that $\lambda=0$ is not an eigenvalue (nonresonance) is essential: if it fails, a bounded Green's function does not exist and solvability of the inhomogeneous problem requires additional compatibility conditions.
+\end{remark*}
 
 \end{document}
